@@ -1,0 +1,2661 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources>
+    <DataSource Name="eGlobal">
+      <DataSourceReference>DBA_USER</DataSourceReference>
+      <rd:SecurityType>None</rd:SecurityType>
+      <rd:DataSourceID>00491e6d-01a3-48fa-8792-169c819ae5fc</rd:DataSourceID>
+    </DataSource>
+  </DataSources>
+  <DataSets>
+    <DataSet Name="eGlobalInsurerClosing">
+      <Query>
+        <DataSourceName>eGlobal</DataSourceName>
+        <CommandText>=Code.GetInsurerClosingData_PCDG("NZ",Parameters!MainClientNo.Value,  Parameters!PlyInvoiceNo.Value, Parameters!InsCode.Value, Parameters!InsBranch.Value)</CommandText>
+        <rd:UseGenericDesigner>true</rd:UseGenericDesigner>
+      </Query>
+      <Fields>
+        <Field Name="CLI_NAME">
+          <DataField>CLI_NAME</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="CLI_ABBRNAME">
+          <DataField>CLI_ABBRNAME</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="CLI_CLIENTNUMBER">
+          <DataField>CLI_CLIENTNUMBER</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="CLI_COMPANY">
+          <DataField>CLI_COMPANY</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="CLI_BRANCH">
+          <DataField>CLI_BRANCH</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="CLI_DEPARTMENT">
+          <DataField>CLI_DEPARTMENT</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="CLI_EMAILADDRESS">
+          <DataField>CLI_EMAILADDRESS</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="SERVICER">
+          <DataField>SERVICER</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="SERVICER_NAME">
+          <DataField>SERVICER_NAME</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="SERVICER_EMAIL">
+          <DataField>SERVICER_EMAIL</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="USR_PHONENUMBER1">
+          <DataField>USR_PHONENUMBER1</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="CLI_ADDRESSEE">
+          <DataField>CLI_ADDRESSEE</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="CLI_POSTALLINE1">
+          <DataField>CLI_POSTALLINE1</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="CLI_POSTALLINE2">
+          <DataField>CLI_POSTALLINE2</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="CLI_POSTALLINE3">
+          <DataField>CLI_POSTALLINE3</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="CLI_POSTALLINE4">
+          <DataField>CLI_POSTALLINE4</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="CLI_POSTALSTATE">
+          <DataField>CLI_POSTALSTATE</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="CLI_POSTALPOSTCODE">
+          <DataField>CLI_POSTALPOSTCODE</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="PLY_COVERNUMBER">
+          <DataField>PLY_COVERNUMBER</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="PLY_VERNO">
+          <DataField>PLY_VERNO</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="PLY_SUBCOVER">
+          <DataField>PLY_SUBCOVER</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="PLY_TRANSACTIONTYPE">
+          <DataField>PLY_TRANSACTIONTYPE</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="PLY_TRANIDENT">
+          <DataField>PLY_TRANIDENT</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="PLY_LASTRENDATE">
+          <DataField>PLY_LASTRENDATE</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="PLY_EXPIRYDATE">
+          <DataField>PLY_EXPIRYDATE</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="PLY_EFFDATE">
+          <DataField>PLY_EFFDATE</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="PLY_INVOICEDATE">
+          <DataField>PLY_INVOICEDATE</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="PLY_INVOICENO">
+          <DataField>PLY_INVOICENO</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="PLY_RISKCODE">
+          <DataField>PLY_RISKCODE</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="TOTGST">
+          <DataField>TOTGST</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="PLY_DESCRIPTION">
+          <DataField>PLY_DESCRIPTION</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="PLY_BILLINGCURR">
+          <DataField>PLY_BILLINGCURR</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="PLY_CLIENTPAYMENTSTATUS">
+          <DataField>PLY_CLIENTPAYMENTSTATUS</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="IAC_POLICYNUMBER">
+          <DataField>IAC_POLICYNUMBER</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="IAC_INSURERPROPORTION">
+          <DataField>IAC_INSURERPROPORTION</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="IBO_NAME">
+          <DataField>IBO_NAME</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="IBO_ADDR1">
+          <DataField>IBO_ADDR1</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="IBO_ADDR2">
+          <DataField>IBO_ADDR2</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="IBO_ADDR3">
+          <DataField>IBO_ADDR3</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="IBO_ADDR4">
+          <DataField>IBO_ADDR4</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="IBO_POSTALSTATE">
+          <DataField>IBO_POSTALSTATE</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="IBO_POSTALCODE">
+          <DataField>IBO_POSTALCODE</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="BCH_STATEMENTNAME1">
+          <DataField>BCH_STATEMENTNAME1</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="BCH_FULLNAME">
+          <DataField>BCH_FULLNAME</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="BCH_STREETADDR1">
+          <DataField>BCH_STREETADDR1</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="BCH_STREETADDR2">
+          <DataField>BCH_STREETADDR2</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="BCH_STREETADDR3">
+          <DataField>BCH_STREETADDR3</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="BCH_STREETADDR4">
+          <DataField>BCH_STREETADDR4</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="BCH_ADDR1">
+          <DataField>BCH_ADDR1</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="BCH_ADDR2">
+          <DataField>BCH_ADDR2</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="BCH_ADDR3">
+          <DataField>BCH_ADDR3</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="BCH_ADDR4">
+          <DataField>BCH_ADDR4</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="BCH_POSTALCODE">
+          <DataField>BCH_POSTALCODE</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="BCH_POSTALSTATE">
+          <DataField>BCH_POSTALSTATE</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="BCH_PHONE">
+          <DataField>BCH_PHONE</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="BCH_FAX">
+          <DataField>BCH_FAX</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="BCH_OTHERDOCNAME3">
+          <DataField>BCH_OTHERDOCNAME3</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="BCH_POSTBILLPAY">
+          <DataField>BCH_POSTBILLPAY</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="BCH_BILLERCODE">
+          <DataField>BCH_BILLERCODE</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="RI_DESCRIPTION">
+          <DataField>RI_DESCRIPTION</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="DEFTNAME">
+          <DataField>DEFTNAME</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="DEFTADDR1">
+          <DataField>DEFTADDR1</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="DEFTADDR2">
+          <DataField>DEFTADDR2</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="NEXTVAL">
+          <DataField>NEXTVAL</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="CHKDIGIT">
+          <DataField>CHKDIGIT</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="DEFTBILLERCODE">
+          <DataField>DEFTBILLERCODE</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="CUR_DESCRIPTION">
+          <DataField>CUR_DESCRIPTION</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="PBPBarCodeString">
+          <DataField>PBPBarCodeString</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="BCodeFiller">
+          <DataField>BCodeFiller</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="OURREFERENCE">
+          <DataField>OURREFERENCE</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="IAC_T_COYPREM">
+          <DataField>IAC_T_COYPREM</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="IAC_T_LEVIESA">
+          <DataField>IAC_T_LEVIESA</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="IAC_T_CEQUAKE">
+          <DataField>IAC_T_CEQUAKE</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="IAC_T_LEVIESB">
+          <DataField>IAC_T_LEVIESB</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="IAC_T_BROKAMTDUE">
+          <DataField>IAC_T_BROKAMTDUE</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="IAC_T_BROKCEQDUE">
+          <DataField>IAC_T_BROKCEQDUE</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="IAC_T_GSTPREM">
+          <DataField>IAC_T_GSTPREM</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="IAC_T_GSTBROK">
+          <DataField>IAC_T_GSTBROK</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="IAC_T_NONRTAX">
+          <DataField>IAC_T_NONRTAX</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="IAC_T_LOCALGOVTTAX">
+          <DataField>IAC_T_LOCALGOVTTAX</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="IAC_T_NOTIONALFEES">
+          <DataField>IAC_T_NOTIONALFEES</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="IAC_T_BONDCGETAX">
+          <DataField>IAC_T_BONDCGETAX</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="IAC_T_NETTPAY">
+          <DataField>IAC_T_NETTPAY</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="IAC_T_FBDAMOUNT">
+          <DataField>IAC_T_FBDAMOUNT</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="IAC_INSURERPERSON">
+          <DataField>IAC_INSURERPERSON</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="BCH_STREETPOSTALCODE">
+          <DataField>BCH_STREETPOSTALCODE</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="BCH_STREETSTATE">
+          <DataField>BCH_STREETSTATE</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="INVOICETYPE">
+          <DataField>INVOICETYPE</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="PLY_MAININVOICENO">
+          <DataField>PLY_MAININVOICENO</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="IHO_OVERSEASINSURER">
+          <DataField>IHO_OVERSEASINSURER</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="IHO_LLOYDS">
+          <DataField>IHO_LLOYDS</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="IHO_NRTRATE">
+          <DataField>IHO_NRTRATE</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="IAC_BROKAMTRATE">
+          <DataField>IAC_BROKAMTRATE</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="IAC_BROKCEQRATE">
+          <DataField>IAC_BROKCEQRATE</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="ICA_COYPREMT">
+          <DataField>ICA_COYPREMT</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="ICA_LEVIESAT">
+          <DataField>ICA_LEVIESAT</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="ICA_LEVIESBT">
+          <DataField>ICA_LEVIESBT</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="ICA_CEQUAKET">
+          <DataField>ICA_CEQUAKET</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="ICA_BROKAMTDUET">
+          <DataField>ICA_BROKAMTDUET</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="ICA_BROKCEQDUET">
+          <DataField>ICA_BROKCEQDUET</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="ICA_GSTPREMT">
+          <DataField>ICA_GSTPREMT</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="ICA_GSTBROKT">
+          <DataField>ICA_GSTBROKT</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="ICA_NONRTAXT">
+          <DataField>ICA_NONRTAXT</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="ICA_FBDAMOUNTT">
+          <DataField>ICA_FBDAMOUNTT</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="ICA_LOCALGOVTTAXT">
+          <DataField>ICA_LOCALGOVTTAXT</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="ICA_NOTIONALFEEST">
+          <DataField>ICA_NOTIONALFEEST</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="ICA_BONDCGETAXT">
+          <DataField>ICA_BONDCGETAXT</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="ICA_NETTPAYT">
+          <DataField>ICA_NETTPAYT</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+      </Fields>
+    </DataSet>
+  </DataSets>
+  <ReportSections>
+    <ReportSection>
+      <Body>
+        <ReportItems>
+          <Rectangle Name="Rectangle1">
+            <ReportItems>
+              <Textbox Name="textbox50">
+                <KeepTogether>true</KeepTogether>
+                <Paragraphs>
+                  <Paragraph>
+                    <TextRuns>
+                      <TextRun>
+                        <Value>Net Due:</Value>
+                        <Style>
+                          <FontSize>10.5pt</FontSize>
+                          <FontWeight>Bold</FontWeight>
+                        </Style>
+                      </TextRun>
+                    </TextRuns>
+                    <Style />
+                  </Paragraph>
+                </Paragraphs>
+                <Top>0.04634in</Top>
+                <Height>0.25in</Height>
+                <Width>1.20556in</Width>
+                <Style>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                  <PaddingLeft>1pt</PaddingLeft>
+                  <PaddingRight>1pt</PaddingRight>
+                  <PaddingTop>1pt</PaddingTop>
+                  <PaddingBottom>1pt</PaddingBottom>
+                </Style>
+              </Textbox>
+            </ReportItems>
+            <KeepTogether>true</KeepTogether>
+            <Top>5.83417in</Top>
+            <Left>4.30729in</Left>
+            <Height>0.35189in</Height>
+            <Width>3.0125in</Width>
+            <Style>
+              <Border>
+                <Style>Solid</Style>
+              </Border>
+              <BackgroundColor>Silver</BackgroundColor>
+            </Style>
+          </Rectangle>
+          <Textbox Name="textbox9">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>Insurer Confirmation</Value>
+                    <Style>
+                      <FontSize>16pt</FontSize>
+                      <FontWeight>Heavy</FontWeight>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Center</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <rd:DefaultName>textbox9</rd:DefaultName>
+            <Top>1.01187in</Top>
+            <Left>0.29064in</Left>
+            <Height>0.34955in</Height>
+            <Width>6.95832in</Width>
+            <ZIndex>1</ZIndex>
+            <Style>
+              <Border>
+                <Style>Solid</Style>
+              </Border>
+              <BackgroundColor>Silver</BackgroundColor>
+              <VerticalAlign>Middle</VerticalAlign>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="textbox11">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=IIF(Fields!INVOICETYPE.Value="MULTI","M", Fields!PLY_TRANIDENT.Value)  &amp; Fields!PLY_INVOICENO.Value</Value>
+                    <Style />
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Left</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>5.75868in</Top>
+            <Left>1.33187in</Left>
+            <Height>0.1875in</Height>
+            <Width>1.47223in</Width>
+            <ZIndex>2</ZIndex>
+            <Style>
+              <PaddingLeft>1pt</PaddingLeft>
+              <PaddingRight>1pt</PaddingRight>
+              <PaddingTop>1pt</PaddingTop>
+              <PaddingBottom>1pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="textbox10">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>Invoice No:</Value>
+                    <Style>
+                      <FontWeight>Bold</FontWeight>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>5.75868in</Top>
+            <Left>0.25014in</Left>
+            <Height>0.1875in</Height>
+            <Width>1.01228in</Width>
+            <ZIndex>3</ZIndex>
+            <Style>
+              <Border>
+                <Color>White</Color>
+              </Border>
+              <PaddingLeft>1pt</PaddingLeft>
+              <PaddingRight>1pt</PaddingRight>
+              <PaddingTop>1pt</PaddingTop>
+              <PaddingBottom>1pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="textbox13">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=FORMAT(Fields!PLY_INVOICEDATE.Value,"dd MMMM yyyy")</Value>
+                    <Style />
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Left</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>9.67981in</Top>
+            <Left>0.29064in</Left>
+            <Height>0.1875in</Height>
+            <Width>1.92708in</Width>
+            <ZIndex>4</ZIndex>
+            <Style>
+              <PaddingLeft>1pt</PaddingLeft>
+              <PaddingRight>1pt</PaddingRight>
+              <PaddingTop>1pt</PaddingTop>
+              <PaddingBottom>1pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Line Name="line1">
+            <Top>3.51494in</Top>
+            <Left>0.553cm</Left>
+            <Height>0in</Height>
+            <Width>7.05208in</Width>
+            <ZIndex>5</ZIndex>
+            <Style>
+              <Border>
+                <Style>Solid</Style>
+              </Border>
+            </Style>
+          </Line>
+          <Textbox Name="textbox19">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>Reference:</Value>
+                    <Style>
+                      <FontWeight>Bold</FontWeight>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>4.09841in</Top>
+            <Left>0.67205cm</Left>
+            <Height>0.1875in</Height>
+            <Width>1.01228in</Width>
+            <ZIndex>6</ZIndex>
+            <Style>
+              <PaddingLeft>1pt</PaddingLeft>
+              <PaddingRight>1pt</PaddingRight>
+              <PaddingTop>1pt</PaddingTop>
+              <PaddingBottom>1pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="textbox18">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>Policy Type:</Value>
+                    <Style>
+                      <FontWeight>Bold</FontWeight>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>4.39286in</Top>
+            <Left>0.67205cm</Left>
+            <Height>0.1875in</Height>
+            <Width>1.01228in</Width>
+            <ZIndex>7</ZIndex>
+            <Visibility>
+              <Hidden>=IIF(INSTR(Fields!PLY_RISKCODE.Value,"FEE"),True,False)</Hidden>
+            </Visibility>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>1pt</PaddingLeft>
+              <PaddingRight>1pt</PaddingRight>
+              <PaddingTop>1pt</PaddingTop>
+              <PaddingBottom>1pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="textbox16">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>Policy Period:</Value>
+                    <Style>
+                      <FontWeight>Bold</FontWeight>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>4.8475in</Top>
+            <Left>0.62741cm</Left>
+            <Height>0.1875in</Height>
+            <Width>1.01228in</Width>
+            <ZIndex>8</ZIndex>
+            <Style>
+              <PaddingLeft>1pt</PaddingLeft>
+              <PaddingRight>1pt</PaddingRight>
+              <PaddingTop>1pt</PaddingTop>
+              <PaddingBottom>1pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="textbox15">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>Effective From:</Value>
+                    <Style>
+                      <FontWeight>Bold</FontWeight>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>5.12946in</Top>
+            <Left>0.62741cm</Left>
+            <Height>0.1875in</Height>
+            <Width>1.05799in</Width>
+            <ZIndex>9</ZIndex>
+            <Visibility>
+              <Hidden>=IIF(INSTR(Fields!PLY_RISKCODE.Value,"FEE"),True,False)</Hidden>
+            </Visibility>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>1pt</PaddingLeft>
+              <PaddingRight>1pt</PaddingRight>
+              <PaddingTop>1pt</PaddingTop>
+              <PaddingBottom>1pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="textbox22">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>Policy No:</Value>
+                    <Style>
+                      <FontWeight>Bold</FontWeight>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>5.43924in</Top>
+            <Left>0.62741cm</Left>
+            <Height>0.1875in</Height>
+            <Width>1.01228in</Width>
+            <ZIndex>10</ZIndex>
+            <Visibility>
+              <Hidden>=IIF(INSTR(Fields!PLY_RISKCODE.Value,"FEE"),True,False)</Hidden>
+            </Visibility>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>1pt</PaddingLeft>
+              <PaddingRight>1pt</PaddingRight>
+              <PaddingTop>1pt</PaddingTop>
+              <PaddingBottom>1pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="textbox21">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>TRANSACTION DESCRIPTION</Value>
+                    <Style>
+                      <FontSize>12pt</FontSize>
+                      <FontWeight>Bold</FontWeight>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Center</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>7.4237in</Top>
+            <Left>0.7382cm</Left>
+            <Height>0.26082in</Height>
+            <Width>6.97916in</Width>
+            <ZIndex>11</ZIndex>
+            <Style>
+              <Border>
+                <Style>Solid</Style>
+              </Border>
+              <BackgroundColor>Silver</BackgroundColor>
+              <PaddingLeft>1pt</PaddingLeft>
+              <PaddingRight>1pt</PaddingRight>
+              <PaddingTop>1pt</PaddingTop>
+              <PaddingBottom>1pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="textbox29">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=IIF(INSTR(Fields!PLY_RISKCODE.Value,"FEE"),
+Fields!CLI_COMPANY.Value &amp; "-" &amp; Fields!CLI_BRANCH.Value &amp; "-" &amp; Fields!CLI_CLIENTNUMBER.Value &amp; "-" &amp; Fields!PLY_INVOICENO.Value,
+Fields!OURREFERENCE.Value)</Value>
+                    <Style />
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Left</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>4.09842in</Top>
+            <Left>1.32874in</Left>
+            <Height>0.1875in</Height>
+            <Width>2.89244in</Width>
+            <ZIndex>12</ZIndex>
+            <Style>
+              <PaddingLeft>1pt</PaddingLeft>
+              <PaddingRight>1pt</PaddingRight>
+              <PaddingTop>1pt</PaddingTop>
+              <PaddingBottom>1pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="textbox28">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=Fields!RI_DESCRIPTION.Value</Value>
+                    <Style />
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Left</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>4.39495in</Top>
+            <Left>1.31485in</Left>
+            <Height>0.43486in</Height>
+            <Width>2.90633in</Width>
+            <ZIndex>13</ZIndex>
+            <Visibility>
+              <Hidden>=IIF(INSTR(Fields!PLY_RISKCODE.Value,"FEE"),True,False)</Hidden>
+            </Visibility>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>1pt</PaddingLeft>
+              <PaddingRight>1pt</PaddingRight>
+              <PaddingTop>1pt</PaddingTop>
+              <PaddingBottom>1pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="textbox26">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=IIF((Fields!PLY_TRANSACTIONTYPE.Value="R" OR Fields!PLY_TRANSACTIONTYPE.Value="N"),Format(Fields!PLY_EFFDATE.Value,"dd MMMM yyyy"),Format(Fields!PLY_LASTRENDATE.Value,"dd MMMM yyyy")) &amp;  " to " &amp; FORMAT(Fields!PLY_EXPIRYDATE.Value,"dd MMMM yyyy")</Value>
+                    <Style />
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Left</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>4.8475in</Top>
+            <Left>1.31485in</Left>
+            <Height>0.1875in</Height>
+            <Width>2.90633in</Width>
+            <ZIndex>14</ZIndex>
+            <Style>
+              <PaddingLeft>1pt</PaddingLeft>
+              <PaddingRight>1pt</PaddingRight>
+              <PaddingTop>1pt</PaddingTop>
+              <PaddingBottom>1pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="textbox25">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=FORMAT(Fields!PLY_EFFDATE.Value,"dd MMMM yyyy")</Value>
+                    <Style />
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Left</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>5.12947in</Top>
+            <Left>1.31889in</Left>
+            <Height>0.1875in</Height>
+            <Width>2.88472in</Width>
+            <ZIndex>15</ZIndex>
+            <Visibility>
+              <Hidden>=IIF(INSTR(Fields!PLY_RISKCODE.Value,"FEE"),True,False)</Hidden>
+            </Visibility>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>1pt</PaddingLeft>
+              <PaddingRight>1pt</PaddingRight>
+              <PaddingTop>1pt</PaddingTop>
+              <PaddingBottom>1pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="textbox24">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=Fields!IAC_POLICYNUMBER.Value</Value>
+                    <Style />
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Left</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>5.43925in</Top>
+            <Left>1.32874in</Left>
+            <Height>0.1875in</Height>
+            <Width>2.44939in</Width>
+            <ZIndex>16</ZIndex>
+            <Visibility>
+              <Hidden>=IIF(INSTR(Fields!PLY_RISKCODE.Value,"FEE"),True,False)</Hidden>
+            </Visibility>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>1pt</PaddingLeft>
+              <PaddingRight>1pt</PaddingRight>
+              <PaddingTop>1pt</PaddingTop>
+              <PaddingBottom>1pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="textbox23">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=Fields!PLY_DESCRIPTION.Value</Value>
+                    <Style />
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Left</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>7.68452in</Top>
+            <Left>0.29064in</Left>
+            <Height>1.81817in</Height>
+            <Width>6.97916in</Width>
+            <ZIndex>17</ZIndex>
+            <Style>
+              <Border>
+                <Style>Solid</Style>
+              </Border>
+              <PaddingLeft>1pt</PaddingLeft>
+              <PaddingRight>1pt</PaddingRight>
+            </Style>
+          </Textbox>
+          <Line Name="line3">
+            <Top>9.62424in</Top>
+            <Left>0.68527cm</Left>
+            <Height>0in</Height>
+            <Width>7in</Width>
+            <ZIndex>18</ZIndex>
+            <Style>
+              <Border>
+                <Style>Solid</Style>
+              </Border>
+            </Style>
+          </Line>
+          <Textbox Name="BCH_PHONE">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=Fields!BCH_PHONE.Value</Value>
+                    <Style>
+                      <FontFamily>Arial Narrow</FontFamily>
+                      <FontSize>7pt</FontSize>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Right</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>2.90728in</Top>
+            <Left>5.47793in</Left>
+            <Height>0.11in</Height>
+            <Width>1.7502in</Width>
+            <ZIndex>19</ZIndex>
+            <Style>
+              <VerticalAlign>Middle</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="textbox3">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>Telephone:</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>2.90686in</Top>
+            <Left>4.5823in</Left>
+            <Height>0.11in</Height>
+            <Width>0.54167in</Width>
+            <ZIndex>20</ZIndex>
+            <Style>
+              <Border>
+                <Color>White</Color>
+              </Border>
+              <VerticalAlign>Middle</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="ServiceBrokerName">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=Fields!SERVICER_NAME.Value</Value>
+                    <Style>
+                      <FontFamily>Arial Narrow</FontFamily>
+                      <FontSize>7pt</FontSize>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Right</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>2.64222in</Top>
+            <Left>5.47793in</Left>
+            <Height>0.11in</Height>
+            <Width>1.7502in</Width>
+            <ZIndex>21</ZIndex>
+            <Style>
+              <VerticalAlign>Middle</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="Servicer_Email">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=Fields!SERVICER_EMAIL.Value</Value>
+                    <Style>
+                      <FontFamily>Arial Narrow</FontFamily>
+                      <FontSize>7pt</FontSize>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Right</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>3.04451in</Top>
+            <Left>5.47793in</Left>
+            <Height>0.11in</Height>
+            <Width>1.7502in</Width>
+            <ZIndex>22</ZIndex>
+            <Style>
+              <VerticalAlign>Middle</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="textbox7">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=Fields!USR_PHONENUMBER1.Value</Value>
+                    <Style>
+                      <FontFamily>Arial Narrow</FontFamily>
+                      <FontSize>7pt</FontSize>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Right</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>2.76535in</Top>
+            <Left>5.47793in</Left>
+            <Height>0.11in</Height>
+            <Width>1.7502in</Width>
+            <ZIndex>23</ZIndex>
+            <Style>
+              <VerticalAlign>Middle</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="textbox6">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>Account Manager:</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>2.63616in</Top>
+            <Left>4.5823in</Left>
+            <Height>0.11in</Height>
+            <Width>0.82618in</Width>
+            <ZIndex>24</ZIndex>
+            <Style>
+              <Border>
+                <Color>White</Color>
+              </Border>
+              <VerticalAlign>Middle</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="textbox5">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>Email:</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>3.04658in</Top>
+            <Left>4.5823in</Left>
+            <Height>0.11in</Height>
+            <Width>0.82618in</Width>
+            <ZIndex>25</ZIndex>
+            <Style>
+              <Border>
+                <Color>White</Color>
+              </Border>
+              <VerticalAlign>Middle</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="textbox4">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>Direct Line:</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>2.76742in</Top>
+            <Left>4.5823in</Left>
+            <Height>0.11in</Height>
+            <Width>0.82618in</Width>
+            <ZIndex>26</ZIndex>
+            <Style>
+              <Border>
+                <Color>White</Color>
+              </Border>
+              <VerticalAlign>Middle</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Image Name="WTWCoLogo">
+            <Source>Embedded</Source>
+            <Value>NewWTWLogoX50pc1</Value>
+            <Sizing>FitProportional</Sizing>
+            <Top>0.41187in</Top>
+            <Left>5.96146in</Left>
+            <Height>1.15019cm</Height>
+            <Width>3.45016cm</Width>
+            <ZIndex>27</ZIndex>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+            </Style>
+          </Image>
+          <Textbox Name="BCH_FULLNAME">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=Fields!BCH_FULLNAME.Value</Value>
+                    <Style>
+                      <FontWeight>Bold</FontWeight>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Right</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>1.50374in</Top>
+            <Left>13.14713cm</Left>
+            <Height>0.18in</Height>
+            <Width>2.07292in</Width>
+            <ZIndex>28</ZIndex>
+            <Style>
+              <PaddingLeft>1pt</PaddingLeft>
+              <PaddingRight>1pt</PaddingRight>
+              <PaddingTop>1pt</PaddingTop>
+              <PaddingBottom>1pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="BCH_STREETADDR1">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=Fields!BCH_STREETADDR1.Value &amp; " " &amp; Fields!BCH_STREETADDR2.Value</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Right</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>1.71152in</Top>
+            <Left>13.30589cm</Left>
+            <Height>0.125in</Height>
+            <Width>2.01042in</Width>
+            <ZIndex>29</ZIndex>
+            <Style>
+              <PaddingLeft>1pt</PaddingLeft>
+              <PaddingRight>1pt</PaddingRight>
+              <PaddingTop>1pt</PaddingTop>
+              <PaddingBottom>1pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="BCH_STREETADDR3">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=Fields!BCH_STREETADDR3.Value &amp; " " &amp; Fields!BCH_STREETSTATE.Value &amp; " " &amp; Fields!BCH_STREETPOSTALCODE.Value</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Right</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>1.84902in</Top>
+            <Left>13.30589cm</Left>
+            <Height>0.125in</Height>
+            <Width>2.01042in</Width>
+            <ZIndex>30</ZIndex>
+            <Style>
+              <PaddingLeft>1pt</PaddingLeft>
+              <PaddingRight>1pt</PaddingRight>
+              <PaddingTop>1pt</PaddingTop>
+              <PaddingBottom>1pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="BCH_ADDR1">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=Fields!BCH_ADDR1.Value</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Right</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>1.98652in</Top>
+            <Left>13.30589cm</Left>
+            <Height>0.125in</Height>
+            <Width>2.01042in</Width>
+            <ZIndex>31</ZIndex>
+            <Visibility>
+              <Hidden>true</Hidden>
+            </Visibility>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>1pt</PaddingLeft>
+              <PaddingRight>1pt</PaddingRight>
+              <PaddingTop>1pt</PaddingTop>
+              <PaddingBottom>1pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="BCH_ADDR3">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=Fields!BCH_ADDR3.value &amp; ", " &amp; Fields!BCH_POSTALSTATE.VAlue &amp; " " &amp; Fields!BCH_POSTALCODE.value</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Right</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>2.12679in</Top>
+            <Left>13.18947cm</Left>
+            <Height>0.125in</Height>
+            <Width>2.05625in</Width>
+            <ZIndex>32</ZIndex>
+            <Visibility>
+              <Hidden>true</Hidden>
+            </Visibility>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>1pt</PaddingLeft>
+              <PaddingRight>1pt</PaddingRight>
+              <PaddingTop>1pt</PaddingTop>
+              <PaddingBottom>1pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="BCH_ADDR4">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=Fields!BCH_ADDR4.value</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Right</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>2.26277in</Top>
+            <Left>13.40115cm</Left>
+            <Height>0.125in</Height>
+            <Width>1.97292in</Width>
+            <ZIndex>33</ZIndex>
+            <Visibility>
+              <Hidden>true</Hidden>
+            </Visibility>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>1pt</PaddingLeft>
+              <PaddingRight>1pt</PaddingRight>
+              <PaddingTop>1pt</PaddingTop>
+              <PaddingBottom>1pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="BCH_STREETADDR4">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=Fields!BCH_STREETADDR4.value</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Right</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>2.40027in</Top>
+            <Left>13.40115cm</Left>
+            <Height>0.125in</Height>
+            <Width>1.97292in</Width>
+            <ZIndex>34</ZIndex>
+            <Visibility>
+              <Hidden>true</Hidden>
+            </Visibility>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>1pt</PaddingLeft>
+              <PaddingRight>1pt</PaddingRight>
+              <PaddingTop>1pt</PaddingTop>
+              <PaddingBottom>1pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="textbox38">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>Company Premium:</Value>
+                    <Style>
+                      <FontWeight>Bold</FontWeight>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>3.64648in</Top>
+            <Left>4.29062in</Left>
+            <Height>0.1875in</Height>
+            <Width>1.375in</Width>
+            <ZIndex>35</ZIndex>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>1pt</PaddingLeft>
+              <PaddingRight>1pt</PaddingRight>
+              <PaddingTop>1pt</PaddingTop>
+              <PaddingBottom>1pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="textbox46">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=FORMAT(Fields!ICA_COYPREMT.Value,"#,##0.00;(#,##0.00)")</Value>
+                    <Style />
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Right</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>3.64648in</Top>
+            <Left>6.05844in</Left>
+            <Height>0.1875in</Height>
+            <Width>1.21135in</Width>
+            <ZIndex>36</ZIndex>
+            <Visibility>
+              <Hidden>=IIF(Fields!ICA_COYPREMT.Value&lt;&gt;0,False,True)</Hidden>
+            </Visibility>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>1pt</PaddingLeft>
+              <PaddingRight>1pt</PaddingRight>
+              <PaddingTop>1pt</PaddingTop>
+              <PaddingBottom>1pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="textbox37">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>Natural Disaster Premium:</Value>
+                    <Style>
+                      <FontWeight>Bold</FontWeight>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>3.8819in</Top>
+            <Left>4.29062in</Left>
+            <Height>0.1875in</Height>
+            <Width>1.83726in</Width>
+            <ZIndex>37</ZIndex>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>1pt</PaddingLeft>
+              <PaddingRight>1pt</PaddingRight>
+              <PaddingTop>1pt</PaddingTop>
+              <PaddingBottom>1pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="textbox45">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=FORMAT(Fields!ICA_CEQUAKET.Value,"#,##0.00;(#,##0.00)")</Value>
+                    <Style />
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Right</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>3.8819in</Top>
+            <Left>6.16955in</Left>
+            <Height>0.1875in</Height>
+            <Width>1.10024in</Width>
+            <ZIndex>38</ZIndex>
+            <Visibility>
+              <Hidden>=IIF(Fields!ICA_CEQUAKET.Value&lt;&gt;0,False,True)</Hidden>
+            </Visibility>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>1pt</PaddingLeft>
+              <PaddingRight>1pt</PaddingRight>
+              <PaddingTop>1pt</PaddingTop>
+              <PaddingBottom>1pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="textbox36">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>EQCover:</Value>
+                    <Style>
+                      <FontWeight>Bold</FontWeight>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>4.11524in</Top>
+            <Left>4.29062in</Left>
+            <Height>0.1875in</Height>
+            <Width>1.375in</Width>
+            <ZIndex>39</ZIndex>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>1pt</PaddingLeft>
+              <PaddingRight>1pt</PaddingRight>
+              <PaddingTop>1pt</PaddingTop>
+              <PaddingBottom>1pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="textbox44">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=FORMAT(Fields!ICA_LEVIESAT.Value,"#,##0.00;(#,##0.00)")</Value>
+                    <Style />
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Right</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>4.11524in</Top>
+            <Left>6.05844in</Left>
+            <Height>0.1875in</Height>
+            <Width>1.21135in</Width>
+            <ZIndex>40</ZIndex>
+            <Visibility>
+              <Hidden>=IIF(Fields!ICA_LEVIESAT.Value&lt;&gt;0, False, True)</Hidden>
+            </Visibility>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>1pt</PaddingLeft>
+              <PaddingRight>1pt</PaddingRight>
+              <PaddingTop>1pt</PaddingTop>
+              <PaddingBottom>1pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="textbox35">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>Fire and Emergency Levy:</Value>
+                    <Style>
+                      <FontWeight>Bold</FontWeight>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>4.35481in</Top>
+            <Left>4.29521in</Left>
+            <Height>0.1875in</Height>
+            <Width>1.83267in</Width>
+            <ZIndex>41</ZIndex>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>1pt</PaddingLeft>
+              <PaddingRight>1pt</PaddingRight>
+              <PaddingTop>1pt</PaddingTop>
+              <PaddingBottom>1pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="textbox43">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=IIF(Fields!IHO_OVERSEASINSURER.Value=0,FORMAT(Fields!ICA_LEVIESBT.Value,"#,##0.00;(#,##0.00)"),"0.00")</Value>
+                    <Style />
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Right</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>4.35481in</Top>
+            <Left>6.15566in</Left>
+            <Height>0.1875in</Height>
+            <Width>1.11413in</Width>
+            <ZIndex>42</ZIndex>
+            <Visibility>
+              <Hidden>=IIF(Fields!ICA_LEVIESBT.Value&lt;&gt;0,False,True)</Hidden>
+            </Visibility>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>1pt</PaddingLeft>
+              <PaddingRight>1pt</PaddingRight>
+              <PaddingTop>1pt</PaddingTop>
+              <PaddingBottom>1pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="textbox31">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>GST Premium: </Value>
+                    <Style>
+                      <FontWeight>Bold</FontWeight>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>4.5982in</Top>
+            <Left>4.29521in</Left>
+            <Height>0.17709in</Height>
+            <Width>1.375in</Width>
+            <ZIndex>43</ZIndex>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>1pt</PaddingLeft>
+              <PaddingRight>1pt</PaddingRight>
+              <PaddingTop>1pt</PaddingTop>
+              <PaddingBottom>1pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="textbox39">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=FORMAT(Fields!ICA_GSTPREMT.Value,"#,##0.00;(#,##0.00)")</Value>
+                    <Style />
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Right</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>4.5857in</Top>
+            <Left>6.06303in</Left>
+            <Height>0.1875in</Height>
+            <Width>1.21135in</Width>
+            <ZIndex>44</ZIndex>
+            <Visibility>
+              <Hidden>=IIF(Fields!ICA_GSTPREMT.Value&lt;&gt;0, False, True)</Hidden>
+            </Visibility>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>1pt</PaddingLeft>
+              <PaddingRight>1pt</PaddingRight>
+              <PaddingTop>1pt</PaddingTop>
+              <PaddingBottom>1pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="textbox49">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>= Fields!PLY_BILLINGCURR.Value &amp; " "  &amp; FORMAT(Fields!ICA_NETTPAYT.Value,"#,##0.00;(#,##0.00)")</Value>
+                    <Style>
+                      <FontSize>11pt</FontSize>
+                      <FontWeight>Bold</FontWeight>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Right</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>5.88051in</Top>
+            <Left>5.58229in</Left>
+            <Height>0.26388in</Height>
+            <Width>1.69167in</Width>
+            <ZIndex>45</ZIndex>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>1pt</PaddingLeft>
+              <PaddingRight>1pt</PaddingRight>
+              <PaddingTop>1pt</PaddingTop>
+              <PaddingBottom>1pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="textbox12">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>Client:</Value>
+                    <Style>
+                      <FontWeight>Bold</FontWeight>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>3.64648in</Top>
+            <Left>0.26459in</Left>
+            <Height>0.1875in</Height>
+            <Width>1.01228in</Width>
+            <ZIndex>46</ZIndex>
+            <Style>
+              <Border>
+                <Color>White</Color>
+              </Border>
+              <PaddingLeft>1pt</PaddingLeft>
+              <PaddingRight>1pt</PaddingRight>
+              <PaddingTop>1pt</PaddingTop>
+              <PaddingBottom>1pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="CLI_NAME">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=Fields!CLI_NAME.Value</Value>
+                    <Style>
+                      <FontSize>9pt</FontSize>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>3.64648in</Top>
+            <Left>1.33187in</Left>
+            <Height>0.35417in</Height>
+            <Width>2.88931in</Width>
+            <ZIndex>47</ZIndex>
+            <Style>
+              <PaddingLeft>1pt</PaddingLeft>
+              <PaddingRight>1pt</PaddingRight>
+              <PaddingTop>1pt</PaddingTop>
+              <PaddingBottom>1pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="textbox32">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>Brok. Amt. Due:</Value>
+                    <Style>
+                      <FontWeight>Bold</FontWeight>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>4.83015in</Top>
+            <Left>4.29063in</Left>
+            <Height>0.17709in</Height>
+            <Width>1.375in</Width>
+            <ZIndex>48</ZIndex>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>1pt</PaddingLeft>
+              <PaddingRight>1pt</PaddingRight>
+              <PaddingTop>1pt</PaddingTop>
+              <PaddingBottom>1pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="textbox40">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=FORMAT(Fields!ICA_BROKAMTDUET.Value, "#,##0.00;(#,##0.00)")</Value>
+                    <Style />
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Right</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>4.81765in</Top>
+            <Left>6.05845in</Left>
+            <Height>0.1875in</Height>
+            <Width>1.21135in</Width>
+            <ZIndex>49</ZIndex>
+            <Visibility>
+              <Hidden>=IIF(Fields!ICA_BROKAMTDUET.Value &lt;&gt; 0, False, True)</Hidden>
+            </Visibility>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>1pt</PaddingLeft>
+              <PaddingRight>1pt</PaddingRight>
+              <PaddingTop>1pt</PaddingTop>
+              <PaddingBottom>1pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="textbox33">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>Brok. N/D Due:</Value>
+                    <Style>
+                      <FontWeight>Bold</FontWeight>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>5.07744in</Top>
+            <Left>4.29521in</Left>
+            <Height>0.17709in</Height>
+            <Width>1.375in</Width>
+            <ZIndex>50</ZIndex>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>1pt</PaddingLeft>
+              <PaddingRight>1pt</PaddingRight>
+              <PaddingTop>1pt</PaddingTop>
+              <PaddingBottom>1pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="textbox41">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=FORMAT(Fields!ICA_BROKCEQDUET.Value, "#,##0.00;(#,##0.00)")</Value>
+                    <Style />
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Right</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>5.06494in</Top>
+            <Left>6.06303in</Left>
+            <Height>0.1875in</Height>
+            <Width>1.21135in</Width>
+            <ZIndex>51</ZIndex>
+            <Visibility>
+              <Hidden>=IIF(Fields!ICA_BROKCEQDUET.Value &lt;&gt; 0, False, True)</Hidden>
+            </Visibility>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>1pt</PaddingLeft>
+              <PaddingRight>1pt</PaddingRight>
+              <PaddingTop>1pt</PaddingTop>
+              <PaddingBottom>1pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="textbox48">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>GST Brok:</Value>
+                    <Style>
+                      <FontWeight>Bold</FontWeight>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>5.32188in</Top>
+            <Left>4.29479in</Left>
+            <Height>0.17709in</Height>
+            <Width>1in</Width>
+            <ZIndex>52</ZIndex>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>1pt</PaddingLeft>
+              <PaddingRight>1pt</PaddingRight>
+              <PaddingTop>1pt</PaddingTop>
+              <PaddingBottom>1pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="textbox51">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=FORMAT(Fields!ICA_GSTBROKT.Value, "#,##0.00;(#,##0.00)")</Value>
+                    <Style />
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Right</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>5.29688in</Top>
+            <Left>6.06261in</Left>
+            <Height>0.1875in</Height>
+            <Width>1.21135in</Width>
+            <ZIndex>53</ZIndex>
+            <Visibility>
+              <Hidden>=IIF(Fields!ICA_GSTBROKT.Value &lt;&gt; 0, False, True)</Hidden>
+            </Visibility>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>1pt</PaddingLeft>
+              <PaddingRight>1pt</PaddingRight>
+              <PaddingTop>1pt</PaddingTop>
+              <PaddingBottom>1pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="textbox54">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>Brokerage Rate %</Value>
+                    <Style>
+                      <FontWeight>Bold</FontWeight>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>6.23745in</Top>
+            <Left>4.30729in</Left>
+            <Height>0.17709in</Height>
+            <Width>1.35833in</Width>
+            <ZIndex>54</ZIndex>
+            <Visibility>
+              <Hidden>=IIF(Fields!IAC_BROKAMTRATE.Value &lt;&gt; 0, False, True)</Hidden>
+            </Visibility>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>1pt</PaddingLeft>
+              <PaddingRight>1pt</PaddingRight>
+              <PaddingTop>1pt</PaddingTop>
+              <PaddingBottom>1pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="textbox55">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=FORMAT(Fields!IAC_BROKAMTRATE.Value, "#,##0.00;(#,##0.00)")</Value>
+                    <Style />
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Right</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>6.22495in</Top>
+            <Left>6.16955in</Left>
+            <Height>0.1875in</Height>
+            <Width>1.10024in</Width>
+            <ZIndex>55</ZIndex>
+            <Visibility>
+              <Hidden>=IIF(Fields!IAC_BROKAMTRATE.Value &lt;&gt; 0, False, True)</Hidden>
+            </Visibility>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>1pt</PaddingLeft>
+              <PaddingRight>1pt</PaddingRight>
+              <PaddingTop>1pt</PaddingTop>
+              <PaddingBottom>1pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="textbox56">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>Brokerage Rate N/D %</Value>
+                    <Style>
+                      <FontWeight>Bold</FontWeight>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>6.50064in</Top>
+            <Left>4.3073in</Left>
+            <Height>0.17709in</Height>
+            <Width>1.53333in</Width>
+            <ZIndex>56</ZIndex>
+            <Visibility>
+              <Hidden>=IIF(Fields!IAC_BROKCEQRATE.Value &lt;&gt; 0, False, True)</Hidden>
+            </Visibility>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>1pt</PaddingLeft>
+              <PaddingRight>1pt</PaddingRight>
+              <PaddingTop>1pt</PaddingTop>
+              <PaddingBottom>1pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="textbox57">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=FORMAT(Fields!IAC_BROKCEQRATE.Value, "#,##0.00;(#,##0.00)")</Value>
+                    <Style />
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Right</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>6.48814in</Top>
+            <Left>6.16956in</Left>
+            <Height>0.1875in</Height>
+            <Width>1.10024in</Width>
+            <ZIndex>57</ZIndex>
+            <Visibility>
+              <Hidden>=IIF(Fields!IAC_BROKCEQRATE.Value &lt;&gt; 0, False, True)</Hidden>
+            </Visibility>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>1pt</PaddingLeft>
+              <PaddingRight>1pt</PaddingRight>
+              <PaddingTop>1pt</PaddingTop>
+              <PaddingBottom>1pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="textbox58">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>Proportion of Risk Held %</Value>
+                    <Style>
+                      <FontWeight>Bold</FontWeight>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>6.75772in</Top>
+            <Left>4.29063in</Left>
+            <Height>0.17709in</Height>
+            <Width>1.75851in</Width>
+            <ZIndex>58</ZIndex>
+            <Visibility>
+              <Hidden>=IIF(Fields!IAC_INSURERPROPORTION.Value &lt;&gt; 0, False, True)</Hidden>
+            </Visibility>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>1pt</PaddingLeft>
+              <PaddingRight>1pt</PaddingRight>
+              <PaddingTop>1pt</PaddingTop>
+              <PaddingBottom>1pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="textbox59">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=FORMAT(Fields!IAC_INSURERPROPORTION.Value, "#,##0.00;(#,##0.00)")</Value>
+                    <Style />
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Right</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>6.74522in</Top>
+            <Left>6.17414in</Left>
+            <Height>0.1875in</Height>
+            <Width>1.10024in</Width>
+            <ZIndex>59</ZIndex>
+            <Visibility>
+              <Hidden>=IIF(Fields!IAC_INSURERPROPORTION.Value &lt;&gt; 0, False, True)</Hidden>
+            </Visibility>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>1pt</PaddingLeft>
+              <PaddingRight>1pt</PaddingRight>
+              <PaddingTop>1pt</PaddingTop>
+              <PaddingBottom>1pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Rectangle Name="Rectangle2">
+            <ReportItems>
+              <Textbox Name="IBO_NAME">
+                <CanGrow>true</CanGrow>
+                <KeepTogether>true</KeepTogether>
+                <Paragraphs>
+                  <Paragraph>
+                    <TextRuns>
+                      <TextRun>
+                        <Value>=Fields!IBO_NAME.Value</Value>
+                        <Style>
+                          <FontSize>9pt</FontSize>
+                        </Style>
+                      </TextRun>
+                    </TextRuns>
+                    <Style />
+                  </Paragraph>
+                </Paragraphs>
+                <Top>0.12371in</Top>
+                <Left>0.09167in</Left>
+                <Height>0.17in</Height>
+                <Width>3.59061in</Width>
+                <Style>
+                  <PaddingLeft>1pt</PaddingLeft>
+                  <PaddingRight>1pt</PaddingRight>
+                  <PaddingTop>1pt</PaddingTop>
+                  <PaddingBottom>1pt</PaddingBottom>
+                </Style>
+              </Textbox>
+              <Textbox Name="IBO_ADDRESS">
+                <CanGrow>true</CanGrow>
+                <KeepTogether>true</KeepTogether>
+                <Paragraphs>
+                  <Paragraph>
+                    <TextRuns>
+                      <TextRun>
+                        <Value>=Fields!IBO_ADDR1.Value &amp; " " &amp; Fields!IBO_ADDR2.Value</Value>
+                        <Style>
+                          <FontSize>9pt</FontSize>
+                        </Style>
+                      </TextRun>
+                    </TextRuns>
+                    <Style />
+                  </Paragraph>
+                </Paragraphs>
+                <Top>0.34927in</Top>
+                <Left>0.09167in</Left>
+                <Height>0.17in</Height>
+                <Width>3.59061in</Width>
+                <ZIndex>1</ZIndex>
+                <Style>
+                  <PaddingLeft>1pt</PaddingLeft>
+                  <PaddingRight>1pt</PaddingRight>
+                  <PaddingTop>1pt</PaddingTop>
+                  <PaddingBottom>1pt</PaddingBottom>
+                </Style>
+              </Textbox>
+              <Textbox Name="IBO_ADDRESS2">
+                <CanGrow>true</CanGrow>
+                <KeepTogether>true</KeepTogether>
+                <Paragraphs>
+                  <Paragraph>
+                    <TextRuns>
+                      <TextRun>
+                        <Value>=Fields!IBO_ADDR3.Value &amp; " " &amp; Fields!IBO_POSTALSTATE.Value &amp; " " &amp; Fields!IBO_POSTALCODE.Value</Value>
+                        <Style>
+                          <FontSize>9pt</FontSize>
+                        </Style>
+                      </TextRun>
+                    </TextRuns>
+                    <Style />
+                  </Paragraph>
+                </Paragraphs>
+                <Top>0.55865in</Top>
+                <Left>0.09167in</Left>
+                <Height>0.17in</Height>
+                <Width>3.59061in</Width>
+                <ZIndex>2</ZIndex>
+                <Style>
+                  <PaddingLeft>1pt</PaddingLeft>
+                  <PaddingRight>1pt</PaddingRight>
+                  <PaddingTop>1pt</PaddingTop>
+                  <PaddingBottom>1pt</PaddingBottom>
+                </Style>
+              </Textbox>
+              <Textbox Name="IBO_ADDRESS4">
+                <CanGrow>true</CanGrow>
+                <KeepTogether>true</KeepTogether>
+                <Paragraphs>
+                  <Paragraph>
+                    <TextRuns>
+                      <TextRun>
+                        <Value>=Fields!IBO_ADDR4.Value</Value>
+                        <Style>
+                          <FontSize>9pt</FontSize>
+                        </Style>
+                      </TextRun>
+                    </TextRuns>
+                    <Style />
+                  </Paragraph>
+                </Paragraphs>
+                <Top>0.78615in</Top>
+                <Left>0.09167in</Left>
+                <Height>0.17in</Height>
+                <Width>3.39166in</Width>
+                <ZIndex>3</ZIndex>
+                <Style>
+                  <PaddingLeft>1pt</PaddingLeft>
+                  <PaddingRight>1pt</PaddingRight>
+                  <PaddingTop>1pt</PaddingTop>
+                  <PaddingBottom>1pt</PaddingBottom>
+                </Style>
+              </Textbox>
+              <Textbox Name="IBO_ADDRESS5">
+                <CanGrow>true</CanGrow>
+                <KeepTogether>true</KeepTogether>
+                <Paragraphs>
+                  <Paragraph>
+                    <TextRuns>
+                      <TextRun>
+                        <Value>=IIF(TRIM(Fields!IAC_INSURERPERSON.Value)="", "","ATTN: " &amp; Fields!IAC_INSURERPERSON.Value)</Value>
+                        <Style>
+                          <FontSize>9pt</FontSize>
+                        </Style>
+                      </TextRun>
+                    </TextRuns>
+                    <Style />
+                  </Paragraph>
+                </Paragraphs>
+                <Top>1.0773in</Top>
+                <Left>0.09583in</Left>
+                <Height>0.17in</Height>
+                <Width>3.39166in</Width>
+                <ZIndex>4</ZIndex>
+                <Style>
+                  <PaddingLeft>1pt</PaddingLeft>
+                  <PaddingRight>1pt</PaddingRight>
+                  <PaddingTop>1pt</PaddingTop>
+                  <PaddingBottom>1pt</PaddingBottom>
+                </Style>
+              </Textbox>
+            </ReportItems>
+            <KeepTogether>true</KeepTogether>
+            <Top>1.73725in</Top>
+            <Left>0.29064in</Left>
+            <Height>1.52461in</Height>
+            <Width>3.73333in</Width>
+            <ZIndex>60</ZIndex>
+            <Style>
+              <Border>
+                <Style>Solid</Style>
+              </Border>
+            </Style>
+          </Rectangle>
+          <Textbox Name="textbox52">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value EvaluationMode="Constant">N.R.T:</Value>
+                    <Style>
+                      <FontWeight>Bold</FontWeight>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>5.57723in</Top>
+            <Left>4.29062in</Left>
+            <Height>0.175in</Height>
+            <Width>1in</Width>
+            <ZIndex>61</ZIndex>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>1pt</PaddingLeft>
+              <PaddingRight>1pt</PaddingRight>
+              <PaddingTop>1pt</PaddingTop>
+              <PaddingBottom>1pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="textbox53">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=FORMAT(Fields!ICA_NONRTAXT.Value, "#,##0.00;(#,##0.00)")</Value>
+                    <Style />
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Right</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>5.55223in</Top>
+            <Left>6.06303in</Left>
+            <Height>0.1875in</Height>
+            <Width>1.21135in</Width>
+            <ZIndex>62</ZIndex>
+            <Visibility>
+              <Hidden>=IIF(Fields!ICA_NONRTAXT.Value &lt;&gt; 0, False, True)</Hidden>
+            </Visibility>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>1pt</PaddingLeft>
+              <PaddingRight>1pt</PaddingRight>
+              <PaddingTop>1pt</PaddingTop>
+              <PaddingBottom>1pt</PaddingBottom>
+            </Style>
+          </Textbox>
+        </ReportItems>
+        <Height>10.2375in</Height>
+        <Style />
+      </Body>
+      <Width>7.50417in</Width>
+      <Page>
+        <PageHeight>11.69in</PageHeight>
+        <PageWidth>8.27in</PageWidth>
+        <LeftMargin>0.5in</LeftMargin>
+        <RightMargin>0.25in</RightMargin>
+        <TopMargin>0.25in</TopMargin>
+        <BottomMargin>0.08in</BottomMargin>
+        <Style />
+      </Page>
+    </ReportSection>
+  </ReportSections>
+  <ReportParameters>
+    <ReportParameter Name="MainClientNo">
+      <DataType>String</DataType>
+      <Prompt>MainClientNo</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="InsCode">
+      <DataType>String</DataType>
+      <Prompt>InsCode</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="InsBranch">
+      <DataType>String</DataType>
+      <Prompt>InsBranch</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="PlyInvoiceNo">
+      <DataType>String</DataType>
+      <Prompt>PlyInvoiceNo</Prompt>
+    </ReportParameter>
+  </ReportParameters>
+  <ReportParametersLayout>
+    <GridLayoutDefinition>
+      <NumberOfColumns>2</NumberOfColumns>
+      <NumberOfRows>2</NumberOfRows>
+      <CellDefinitions>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>0</RowIndex>
+          <ParameterName>MainClientNo</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>1</ColumnIndex>
+          <RowIndex>0</RowIndex>
+          <ParameterName>InsCode</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>1</RowIndex>
+          <ParameterName>InsBranch</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>1</ColumnIndex>
+          <RowIndex>1</RowIndex>
+          <ParameterName>PlyInvoiceNo</ParameterName>
+        </CellDefinition>
+      </CellDefinitions>
+    </GridLayoutDefinition>
+  </ReportParametersLayout>
+  <Code>Public Shared Function GetInsurerClosingData_PCDG(location as string, mainclientno as string, plyinvoiceno as string, inscode as string, insbranch as string) As String
+
+	', riskcode as String, invoicestartdate as string, invoiceenddate as string
+
+	Dim sql as String
+	sql = sql &amp; " SELECT CLI.CLI_NAME, CLI.CLI_ABBRNAME, CLI.CLI_CLIENTNUMBER, CLI.CLI_COMPANY, CLI.CLI_BRANCH, CLI.CLI_DEPARTMENT,  "
+	sql = sql &amp; " CLI.CLI_EMAILADDRESS,CLI.CLI_USERIDSERV SERVICER,USR.USR_NAME SERVICER_NAME,  USR.USR_EMAILADDRESS SERVICER_EMAIL,USR.USR_PHONENUMBER1,  "
+	sql = sql &amp; " CLI.CLI_ADDRESSEE, CLI.CLI_POSTALLINE1,  CLI.CLI_POSTALLINE2, CLI.CLI_POSTALLINE3,  CLI.CLI_POSTALLINE4, UPPER(CLI.CLI_POSTALSTATE) CLI_POSTALSTATE,  "
+	sql = sql &amp; " CLI.CLI_COMPANY || '-' || CLI.CLI_BRANCH || '-' || CLI.CLI_CLIENTNUMBER || '-' || PLY.PLY_COVERNUMBER || '-' || PLY.PLY_VERNO OURREFERENCE,  "
+	sql = sql &amp; " PLY.PLY_COVERNUMBER, PLY.PLY_VERNO, PLY.PLY_SUBCOVER, PLY.PLY_TRANSACTIONTYPE, PLY.PLY_TRANIDENT,  "
+	sql = sql &amp; " IBO.IBO_NAME, IBO.IBO_ADDR1, IBO.IBO_ADDR2, IBO.IBO_ADDR3, IBO.IBO_POSTALSTATE, IBO.IBO_POSTALCODE, IBO.IBO_ADDR4,  "
+	sql = sql &amp; " PLY.PLY_LASTRENDATE , PLY.PLY_EXPIRYDATE, PLY.PLY_EFFDATE, PLY.PLY_INVOICEDATE, PLY.INVOICETYPE, PLY.IAC_INVOICENO PLY_MAININVOICENO, "
+	sql = sql &amp; " NVL(PLY.IAC_POLICYNUMBER,'TBA') IAC_POLICYNUMBER,PLY.IAC_INSURERPROPORTION,PLY.PLY_INVOICENO,PLY.PLY_RISKCODE,   "
+	sql = sql &amp; " PLY.PLY_T_COYPREM, PLY.PLY_T_LEVIESA, PLY.PLY_T_CEQUAKE, PLY.PLY_T_LEVIESB, PLY.PLY_T_BSCAMOUNT, PLY.PLY_T_ADMFEE,  PLY.PLY_T_CLIDISC, PLY.PLY_T_BSCGST + PLY.PLY_T_GSTPREM-PLY.PLY_T_GSTDISC   TOTGST, PLY.PLY_T_DUEBYCLIENT,  "
+	sql = sql &amp; " BCH.BCH_STATEMENTNAME1,BCH_FULLNAME,BCH_STREETADDR1,BCH_STREETADDR2,BCH_STREETADDR3,BCH_ADDR1,BCH_ADDR2,BCH_ADDR3,  "
+	sql = sql &amp; " BCH_ADDR4,BCH_STREETADDR4,BCH_STREETPOSTALCODE, BCH_STREETSTATE, BCH_POSTALCODE,BCH_POSTALSTATE,BCH_PHONE,BCH_FAX,BCH_OTHERDOCNAME3,  "
+	sql = sql &amp; " BCH.BCH_POSTBILLPAY, BCH.BCH_BILLERCODE,  BCH_STATEINDICATOR,  BCH.BCH_FULLNAMEA DEFTNAME, BCH.BCH_ADDR1A DEFTADDR1, BCH.BCH_ADDR2A DEFTADDR2,  "
+	sql = sql &amp; " IHC.IHC_FIRSTNAME, IHC.IHC_SURNAME,  IHO.IHO_OVERSEASINSURER, IHO.IHO_LLOYDS, IHO.IHO_NRTRATE, PLY.IAC_INSURERPERSON,"
+	sql = sql &amp; " IAC.IAC_T_COYPREM,IAC.IAC_T_LEVIESA,IAC.IAC_T_LEVIESB,IAC.IAC_T_CEQUAKE,IAC.IAC_T_BROKAMTDUE,IAC.IAC_T_BROKCEQDUE,IAC.IAC_T_GSTPREM, "
+	sql = sql &amp; " IAC.IAC_T_GSTBROK,IAC.IAC_T_NONRTAX,IAC.IAC_T_FBDAMOUNT,IAC.IAC_T_LOCALGOVTTAX,IAC.IAC_T_NOTIONALFEES,IAC.IAC_T_BONDCGETAX,IAC.IAC_T_NETTPAY, "
+	sql = sql &amp; " ICA_COYPREMT,ICA_LEVIESAT,ICA_LEVIESBT,ICA_CEQUAKET,ICA_BROKAMTDUET,ICA_BROKCEQDUET,ICA_GSTPREMT,ICA_GSTBROKT,ICA_NONRTAXT,ICA_FBDAMOUNTT,ICA_LOCALGOVTTAXT,ICA_NOTIONALFEEST,ICA_BONDCGETAXT,ICA_NETTPAYT, "
+	sql = sql &amp; " DBA_USER.W_LONG_TO_CHAR(RI.ROWID, 'REPORT_NZ','RI_RISK','RI_DESCRIPTION') RI_DESCRIPTION, PLY.PLY_DESCRIPTION,  "
+	sql = sql &amp; " DBA_USER.checkdigit(PLY.PLY_INVOICENO,PLY.PLY_TRANIDENT) CHKDIGIT,  "
+	sql = sql &amp; " PLY.PLY_CLIENTPAYMENTSTATUS , CLI.CLI_POSTALPOSTCODE,PLY.PLY_BILLINGCURR, CUR.CUR_DESCRIPTION, '8' BCodeFiller, IAC.IAC_BROKAMTRATE, IAC.IAC_BROKCEQRATE  "
+	sql = sql &amp; " FROM (((((((((DBA_USER.GET_LATEST_INVOICE_NZ PLY  "
+	sql = sql &amp; " INNER JOIN REPORT_NZ.CLI_CLIENT CLI ON PLY.PLY_COMPANY= CLI.CLI_COMPANY AND PLY.PLY_BRANCH= CLI.CLI_BRANCH AND PLY.PLY_CLIENTNUMBER = CLI.CLI_CLIENTNUMBER)   "
+	sql = sql &amp; " INNER JOIN REPORT_NZ.IAC_INSURERSONPOLICY IAC ON PLY.PLY_COVERNUMBER = IAC.IAC_COVERNUMBER AND PLY.PLY_VERNO=IAC.IAC_VERNO "
+ 	sql = sql &amp; " AND PLY.IAC_INVOICENO = IAC.IAC_INVOICENO AND PLY.IAC_INSCODE= IAC.IAC_INSCODE AND PLY.IAC_INSBRANCH = IAC.IAC_INSBRANCH) "
+	sql = sql &amp; " INNER JOIN REPORT_NZ.IHO_INSURER IHO ON PLY.IAC_INSCODE =IHO.IHO_CODE)  "
+	sql = sql &amp; " INNER JOIN REPORT_NZ.IBO_INSURERBRANCH IBO ON IBO.IBO_CODE=PLY.IAC_INSCODE AND IBO.IBO_BRANCH = PLY.IAC_INSBRANCH)  "
+	sql = sql &amp; " LEFT JOIN REPORT_NZ.IHC_INSURERCONTACTS IHC ON IHC.IHC_INSCODE=PLY.IAC_INSCODE AND IHC.IHC_INSBRANCH = PLY.IAC_INSBRANCH)  "
+	sql = sql &amp; " INNER JOIN REPORT_NZ.ICA_INSURER_ACCOUNTING ICA ON IAC.IAC_INVOICENO=ICA.ICA_INVOICENO AND PLY.IAC_INSCODE= ICA.ICA_INSCODE AND PLY.PLY_COVERNUMBER=ICA.ICA_COVERNUMBER AND PLY.PLY_VERNO=ICA.ICA_VERNO) "
+	sql = sql &amp; " INNER JOIN REPORT_NZ.BCH_BRANCH BCH ON BCH.BCH_COMPANY=CLI.CLI_COMPANY AND BCH.BCH_CODE=CLI.CLI_BRANCH)  "
+	sql = sql &amp; " INNER JOIN REPORT_NZ.USR_USER USR ON PLY.PLY_USERIDSERV = USR.USR_USERID ) "
+	sql = sql &amp; " INNER JOIN REPORT_NZ.RI_RISK RI ON PLY.PLY_RISKCODE = RI.RI_CODE ) "
+	sql = sql &amp; " INNER JOIN REPORT_NZ.CUR_CURRENCY CUR ON PLY.PLY_BILLINGCURR= CUR.CUR_CURRENCY  "
+	sql = sql &amp; " WHERE 1=1  "
+	sql = sql &amp; " AND PLY.IAC_INSCODE='"&amp; inscode &amp;"'"
+	sql = sql &amp; " AND PLY.IAC_INSBRANCH='"&amp; insbranch &amp;"'"
+	sql = sql &amp; " AND PLY.MLT_MAINCLIENTNUMBER='"&amp; mainclientno &amp;"'"
+	sql = sql &amp; " AND PLY.PLY_INVOICENO='"&amp;plyinvoiceno &amp;"'"
+	sql = sql &amp; " AND PLY.PLY_TRANSACTIONTYPE in ('N','R','E','C','A','S')  "
+	
+	GetInsurerClosingData_PCDG = sql
+
+End Function
+</Code>
+  <EmbeddedImages>
+    <EmbeddedImage Name="NewWTWLogoX50pc1">
+      <MIMEType>image/bmp</MIMEType>
+      <ImageData>Qk12TQAAAAAAADYAAAAoAAAAiQAAADAAAAABABgAAAAAAEBNAADEDgAAxA4AAAAAAAAAAAAA////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////AP////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////Db6OW81OW709iZvuCvzOa91enF2vDZ5/35+///////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wD////////////////////////////////////////////////////////////////////EY5zBX5nCYJrCYJrCYJrCYJrCYJrCYJrCYJrAXJjNfaz////////////////////////////////////////////qx9u+VpTCYJrCYJrCYJrCYJrCYJrCYJrCYJrCYJq8UpH47/T////////////////////////////////////////////////////////////qyNy+VpOpHnCrJHSsJnWsJnWsJ3asJ3asJnWsJXWrJHSqIXKvLHm+VZPRhrL////////////////////dpsa/WZbCYJrCYJrCYJrCYJrCYJrCYJrCYJrCYJq8UJD///////////////////////////////////////////////+8UJDCYJrCYJrCYJrCYJrCYJrCYJrCYJrCYJq/WJXfq8r///////////////////////////////////////////////////////////////////8A////////////////////////////////////////////////////////////////9ujwpxhtry56ry56ry56ry56ry56ry56ry56ry56ry16phZr////////////////////////////////////////////xGSdrCZ1ry56ry56ry56ry56ry56ry56ry56ry56qiFy15W8////////////////////////////////////////////////////////0YKwqBxvry56sTR+sTR+
+sTR+sTR+sjV/sTR+sTR+sTR+sTR+sTR+sTN9rip4tTyD////////////////////sC97rit4ry56ry56ry56ry56ry56ry56ry56ry56qR5w5LvT////////////////////////////////////////47fRqR5wry56ry56ry56ry56ry56ry56ry56ry56rSp4szmB////////////////////////////////////////////////////////////////////AP///////////////////////////////////////////////////////////////9GFsq0qeLI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f6sldOS40f///////////////////////////////////////6ofcbE0frI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7AyfbEzff///////////////////////////////////////////////////9CDsKogcrE0frI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f68tesJhm/////////////////HY5qkfcbE0frI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f68tesVnnv///////////////////////////////////////8RjnK8terI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7E0fqkecPPg6////////////////////////////////////////////////////////////////wD///////////////////////////////////////////////////////////////+uKnexMn2yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+vLXrEZJz////////////////////////////////////nv9arI3SyNX+yNX+yNX+yNX+yNX+y
+NX+yNX+yNX+yNX+xNH6pH3Hy2+j////////////////////////////////////////////15u+oHG+xNH6yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+uK3jOf67////////////////Kd6iuK3myNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+xNH6qIHH///////////////////////////////////////+pHnCxNH6yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+uKnjPg7D///////////////////////////////////////////////////////////////8A////////////////////////////////////////////////////////////68rdqiFysjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sTR+qR5w////////////////////////////////////xmmgri16sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/rit4zHyr////////////////////////////////////////////w2Kbrix5sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/rSh315i9////////////////qiJzsTN+sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/qyNz6cTZ////////////////////////////////5bvTqyR0sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sTN9rSh3////////////////////////////////////////////////////////////////AP///////////////////////////////////////////////////////////8ZpoK4sebI1f7I1f7I1f7I1
+f7I1f7I1f7I1f7I1f7I1f7I1f7I1f6sjdOfA1////////////////////////////////6ofcLE0frI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7EzfqsldP///////////////////////////////////////////6kecLE0frI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f6wldeK0z////////////+W81KsjdLI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f64seclwpP///////////////////////////////8Jfma8uerI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f6ohcuvL3f///////////////////////////////////////////////////////////wD///////////////////////////////////////////////////////////+qIHGxNH6yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+uLHnHbaL////////////////////////////lvNSrJHSyNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+rI3Powdf////////////////////////////////////15O6pIHGyNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+xM36wMHyxMn2yNX+rI3Psz+D////////////AXJevLnqyNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+xM36rJHT///////////////////////////////+oHXCxNH6yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+uLXnGaZ//////////////////////////////////////////////
+//////////////8A////////////////////////////////////////////////////////4bDMqyV1sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sTN+qyR0////////////////////////////xWeery16sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/ry16w2Kb////////////////////////////////////6MLXqyR0sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/ry16rSd2vFCQszeAqR1wpBJp9urx////////////qBxvsTR+sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/qiJz7M3f////////////////////////5LjSqyR0sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sTR+qB1w////////////////////////////////////////////////////////////AP///////////////////////////////////////////////////////7pNjq8ve7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f6oic+vK3f///////////////////////6ogcbE0frI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7E0fqkecP///////////////////////////////////92lxqwndrI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f68ue75Vk/////////////ju9NWTuv78/f///////9ugw6wndrI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f64recx4qf///////////////////////8Nhm68terI1
+f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f6wldeGxzf///////////////////////////////////////////////////////wD////////////////////////////////////////////////////79PioHW+xNH6yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+uK3nKd6n////////////////////mv9arI3SyNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+sJnXeqcn////////////////////////////////Zmr+tKHayNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+rInPw2Ob///////////////////////////////+2QIawMHyyNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+xM32uKnj///////////////////////+pHnCxNH6yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+vL3u7To7///////////////////////////////////////////////////////8A////////////////////////////////////////////////////15e8rSh3sjV/sjV/sjV/sjV/sjV/sjV/sjV/sTN9sjV/sjV/sjV/sjV/sjV/sjV/sTN9rSl3////////////////////xmqgrix5sjV/sjV/sjV/sjV/sjV/sjV/sjV/sTJ9sjV/sjV/sjV/sjV/sjV/sjV/sDB7uUeK////////////////////////////////0463rSl3sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/qR9x+/X4////////////////////////////9ujwqR5w
+sTR+sjV/sjV/sjV/sjV/sjV/sjV/sTN9sjV/sjV/sjV/sjV/sjV/sjV/sjV/qiBy79bl////////////////5bvUqyR0sjV/sjV/sjV/sjV/sjV/sjV/sjV/sTJ9sjV/sjV/sjV/sjV/sjV/sjV/sTR+qB1v/Pf6////////////////////////////////////////////////////AP///////////////////////////////////////////////////7I3gLAxfLI1f7I1f7I1f7I1f7I1f7I1f7Awe7ZAhrEzfbI1f7I1f7I1f7I1f7I1f7I1f6ohcu3R4f///////////////6sicrEzfrI1f7I1f7I1f7I1f7I1f7I1f68ve7dCh7EyfbI1f7I1f7I1f7I1f7I1f7E0fqkdcPju9P///////////////////////////9KKtK0peLI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f6kdcP///////////////////////////////9GHsq0qeLI1f7I1f7I1f7I1f7I1f7I1f7EzfbU9hLEzfbI1f7I1f7I1f7I1f7I1f7I1f64qeM6Arv///////////////8Rkna8terI1f7I1f7I1f7I1f7I1f7I1f7EyfbY+hLEyfbI1f7I1f7I1f7I1f7I1f7I1f60od9eYvf///////////////////////////////////////////////////wD////////////////////////////////////////////////w2uepH3GxNH6yNX+yNX+yNX+yNX+yNX+wMX25RorZnMCtKniyNX+yNX+yNX+yNX+yNX+yNX+uKnjOgK7////////////nwtirI3OyNX+yNX+yNX+yNX+yNX+yNX+wMXy6S43ZnsGtKniyNX+yNX+yNX+yNX+yNX+yNX+tKXfVkLj/////////////////
+///////////Si7WtKXiyNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+pHXD///////////////////////////////+vLHmxMn2yNX+yNX+yNX+yNX+yNX+yNX+sJXXnv9arJXWyNX+yNX+yNX+yNX+yNX+yNX+wMn2wMXz///////////////+pIHGxNH6yNX+yNX+yNX+yNX+yNX+yNX+qInPqyNusJXWyNX+yNX+yNX+yNX+yNX+yNX+wMXy0O4L///////////////////////////////////////////////////8A////////////////////////////////////////////////znysrit4sjV/sjV/sjV/sjV/sjV/sjV/rit5zn+t9ufwqiBxsjV/sjV/sjV/sjV/sjV/sjV/sTJ9sC97////////////x22irix5sjV/sjV/sjV/sjV/sjV/sjV/rSl32Jq+79XkqyNzsjV/sjV/sjV/sjV/sjV/sjV/sDJ9sTN9////////////////////////////0ou1rSl4sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/qR1w////////////////////////////7M/gqiFysjV/sjV/sjV/sjV/sjV/sjV/sTN9rip4////ryx4sTJ9sjV/sjV/sjV/sjV/sjV/sjV/qR9x89/q////////5r7WqyR0sjV/sjV/sjV/sjV/sjV/sjV/sDB8t0KH////qiBysTR+sjV/sjV/sjV/sjV/sjV/sTR+qR5x8t/q////////////////////////////////////////////////AP///////////////////////////////////////////////6wmdbEzfbI1f7I1f7I1f7I1f7I1f7I1f6wldeS30f///64qeLEzfbI1f7I1f7I1f7I1f7I1f7I1f6kfcfHb6P//////
+/6ogcrE0frI1f7I1f7I1f7I1f7I1f7I1f6gdcPbq8f///6gcb7E0frI1f7I1f7I1f7I1f7I1f7I1f6kfcfDY5v///////////////////////9KLta0peLI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f6kdcP///////////////////////////8dtoq4sebI1f7I1f7I1f7I1f7I1f7I1f68tesVnnv///8x4qa4rebI1f7I1f7I1f7I1f7I1f7I1f60peNKJtP///////8Nim68terI1f7I1f7I1f7I1f7I1f7I1f60od9eVvP///79XlK8ue7I1f7I1f7I1f7I1f7I1f7I1f64qeM+Cr////////////////////////////////////////////////wD////////////////////////////////////////////nwNerI3OyNX+yNX+yNX+yNX+yNX+yNX+yNX+oHG/8+Pr////Ne6uuK3iyNX+yNX+yNX+yNX+yNX+yNX+tKXjSibT////nv9arI3SyNX+yNX+yNX+yNX+yNX+yNX+wMXy0OoL///////+7TI2wL3uyNX+yNX+yNX+yNX+yNX+yNX+uK3nLdqj////////////////////////Si7WtKXiyNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+pHXD///////////////////////////+qIXKxNH6yNX+yNX+yNX+yNX+yNX+yNX+sJ3bdpsb////ry96qInOyNX+yNX+yNX+yNX+yNX+yNX+wMXyzOYH///////+pIHGxNH6yNX+yNX+yNX+yNX+yNX+yNX+oHG/47fP////ancGsKHayNX+yNX+yNX+yNX+yNX+yNX+xM32tKXf///////////////////////////////////////////////8A////////////////////////////////////////
+////wl6Zry56sjV/sjV/sjV/sjV/sjV/sjV/sDJ9sjV/////////7M3fqiFysjV/sjV/sjV/sjV/sjV/sjV/sDF9sjV/////xmmgri15sjV/sjV/sjV/sjV/sjV/sjV/rSl31I+4////////1I63rSl3sjV/sjV/sjV/sjV/sjV/sjV/sTN+rCV0////////////////////////0ou1rSl4sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/qR1w////////////////////////4bDNqyV0sjV/sjV/sjV/sjV/sjV/sjV/sjV/qR5x9ebv////////qyR0sTN+sjV/sjV/sjV/sjV/sjV/sTR+qR5w+e/158DWqyR0sjV/sjV/sjV/sjV/sjV/sjV/sDF8tT+F////////897qqiBysjV/sjV/sjV/sjV/sjV/sjV/sjV/qiJz6cfb////////////////////////////////////////////AP///////////////////////////////////////////6kecLE0frI1f7I1f7I1f7I1f7I1f7I1f64recx6qv///////////6wmdbEzfrI1f7I1f7I1f7I1f7I1f7I1f6kfcfv0+KwndrEzfrI1f7I1f7I1f7I1f7I1f7I1f6kdcPXl7v///////+zM36sic7I1f7I1f7I1f7I1f7I1f7I1f7I1f6sjc+a+1f///////////////////9KLta0peLI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f6kdcP///////////////////////71Qj68ve7I1f7I1f7I1f7I1f7I1f7I1f7Eyfa8sef///////////8dto64sebI1f7I1f7I1f7I1f7I1f7I1f60od92mx8lypa8terI1f7I1f7I1f7I1f7I1f7I1f60pd9aTuv///////////6sjc7EzfrI1f7I1f7I1f7I1f7I1
+f7I1f68tesVon////////////////////////////////////////////wD////////////////////////////////////////ep8esJnWyNX+yNX+yNX+yNX+yNX+yNX+yNX+rJHTmvdT////////////HbqOuLHmyNX+yNX+yNX+yNX+yNX+yNX+wMHy/WJWvL3uyNX+yNX+yNX+yNX+yNX+yNX+wMXyzOIH///////////////+pHnCxNH6yNX+yNX+yNX+yNX+yNX+yNX+vLnrBXJf////////////////////Si7WtKXiyNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+pHXD////////////////////89vmpHnCxNH6yNX+yNX+yNX+yNX+yNX+yNX+uLHnHbKL////////////nv9arI3SyNX+yNX+yNX+yNX+yNX+yNX+wMXy9UpGyNX+xNH6yNX+yNX+yNX+yNX+yNX+yNX+oHG/36/L////////////AXJevLnqyNX+yNX+yNX+yNX+yNX+yNX+xNH6pH3H///////////////////////////////////////////8A////////////////////////////////////////uEWJsDB8sjV/sjV/sjV/sjV/sjV/sjV/sTR+qBxv/vz9////////////6MLYqyN0sjV/sjV/sjV/sjV/sjV/sjV/sjV/sDB8sjV/sjV/sjV/sjV/sjV/sjV/sjV/rSl304y2////////////////ukuNsC97sjV/sjV/sjV/sjV/sjV/sjV/sTR+qR5w////////////////////0ou1rSl4sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/qR1w////////////////////15e9rSh2sjV/sjV/sjV/sjV/sjV/sjV/sjV/rCZ136vK////////////////qiFysTR+sjV/sjV/
+sjV/sjV/sjV/sjV/sDF8sTR+sjV/sjV/sjV/sjV/sjV/sjV/sDF8tDyD////////////////2pzArSh2sjV/sjV/sjV/sjV/sjV/sjV/sjV/rCV14K/M////////////////////////////////////////AP////////////////////////////////////fq8qgdb7E0frI1f7I1f7I1f7I1f7I1f7I1f7AxfLQ7gv///////////////////6ogcbE0frI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f6kecPTi7P///////////////9WSuq0pd7I1f7I1f7I1f7I1f7I1f7I1f7I1f6wmdtylxf///////////////9KLta0peLI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f6kdcP///////////////////7M5gbAxfLI1f7I1f7I1f7I1f7I1f7I1f7I1f6kecPfs8v///////////////8Jgmq8terI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f60pd9WQuP////////////////Tj7akfcbI1f7I1f7I1f7I1f7I1f7I1f7I1f68ve7tPj////////////////////////////////////////wD////////////////////////////////////SirStKXeyNX+yNX+yNX+yNX+yNX+yNX+yNX+uK3jMeqv////////////////////EZZ2vLXqyNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+wMX2yNn/////////////////////u0+KqInOyNX+yNX+yNX+yNX+yNX+yNX+yNX+wMHy4RIj////////////////Wk7qtKXiyNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+p
+HXD////////////////04+2pHnCyNX+yNX+yNX+yNX+yNX+yNX+yNX+xMn2uLHn////////////////////jttCrJXSyNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+pHXD26PD///////////////////+sJnWxM36yNX+yNX+yNX+yNX+yNX+yNX+xNH6pHXD79fj///////////////////////////////////8A////////////////////////////////////sDF8sDJ9sjV/sjV/sjV/sjV/sjV/sjV/sjV/qyR05bnS////////////////////47XQqyV0sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/rSl40om0////////////////////////qR5wsTR+sjV/sjV/sjV/sjV/sjV/sjV/sTR+rSp4yG6iwFqWwFuXwl+ZuEWJsDJ9sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/ry57wV6ZwFuXwFuXwV6ZuUeKsDF8sjV/sjV/sjV/sjV/sjV/sjV/sjV/ri16xmmg////////////////////////qR1wsTR+sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sDF8tDqB////////////////////////w2Kbry16sjV/sjV/sjV/sjV/sjV/sjV/sjV/rSh31pa8////////////////////////////////////AP///////////////////////////////+7R4qogcbI1f7I1f7I1f7I1f7I1f7I1f7I1f7E0fqkdb/79/f///////////////////////6kecLE0frI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f6kecPLf6////////////////////////71R
+kK8ve7I1f7I1f7I1f7I1f7I1f7I1f7I1f7E0frEwe68ueq8ueq8uerAyfbI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f68ue68ueq8ueq8uerAxfLI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f6wmdeCtyv///////////////////////75WlK8ue7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f60pd9ONtv///////////////////////9uhw6wndrI1f7I1f7I1f7I1f7I1f7I1f7I1f7AxfLQ7gv///////////////////////////////////wD////////////////////////////////Ib6OuLHmyNX+yNX+yNX+yNX+yNX+yNX+yNX+wMXy2P4X///////////////////////////+/V5SvLnuyNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+wMXyzOID////////////////////////////VkrmtKXeyNX+yNX+yNX+yNX+yNX+yNX+yNX+xNX+zNH6xNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+oHXD68vb////////////////////////eqcisJnWyNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+xNH6pHnD36PD////////////////////////04uypH3GyNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+pHnDz3+r///////////////////////////////8A////////////////////////////////qiFysTN+sjV/sjV/sjV/sjV/sjV/sjV/sjV/rip4zoCu////////////////////
+////////4KzKrCZ1sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/rSl304y1////////////////////////////8NjmqiFysjV/sjV/sjV/sjV/sjV/sjV/sjV/sTV/szV/sTV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sTJ9sDB7/////////////////////////////vv8qR5wsTR+sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sDF8tDuC////////////////////////////////rip4sTN9sjV/sjV/sjV/sjV/sjV/sjV/sjV/rit4zn2s////////////////////////////////AP///////////////////////////+O30askdLI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f6skdOa/1v////////////////////////////77/KkdcLE0frI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f6kecPTj7f///////////////////////////////6ogcrE0frI1f7I1f7I1f7I1f7I1f7I1f7E1f7M1f7E1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f64sechwo////////////////////////////////7pJjLAwe7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f60pd9WRuf///////////////////////////////8Vnnq8terI1f7I1f7I1f7I1f7I1f7I1f7I1f7Ezfa4qd///////////////////////////////
+/wD///////////////////////////++VpOvLnuyNX+yNX+yNX+yNX+yNX+yNX+yNX+xNH6oHW/+/v7///////////////////////////////+8To6vL3uyNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+wMX2yNX////////////////////////////////////++VpOvLnuyNX+yNX+yNX+yNX+yNX+yNX+xNX+zNX+xNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+sJnXgrsv////////////////////////////////aoMKsJ3ayNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+xNH6pHnD25u/////////////////////////////////dpsasJ3ayNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+qInPpxdr///////////////////////////8A/////////////////////////Pn6qR1wsTR+sjV/sjV/sjV/sjV/sjV/sjV/sjV/sDF8tDyD////////////////////////////////////2p/CrCd2sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/rSl40om0////////////////////////////////////15W8rSh3sjV/sjV/sjV/sjV/sjV/sjV/sTV/szV/sTV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/qB1w+e/0////////////////////////////////+fD1qR1wsTR+sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sDF8sziB////////////
+////////////////////////9ebvqR9xsjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/ry16xWad////////////////////////////AP///////////////////////9eWvKsjdLAxfLAxfLAxfLAxfLAxfLAxfLAxfLAxfKwmdc+Cr/////////////////////////////////////vz96gabrAwfLAxfLAxfLAxfLAxfLAxfLAxfLAxfLAxfKgbb/Pg6////////////////////////////////////+/W5KkdcLAxfLAxfLAxfLAxfLAxfLAxfLAxfLExfLAxfLAxfLAxfLEzfbI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7AxfLAxfLAxfLAxfLAxfLAxfLAxfLAxfLAxfLAxfLAxfK8uerAxfP///////////////////////////////////////7ZAha4sebAxfLAxfLAxfLAxfLAxfLAxfLAxfLAxfKwlddOOt////////////////////////////////////////6wnda8ve7AxfLAxfLAxfLAxfLAxfLAxfLAxfLAwe6gbb////////////////////////////wD///////////////////////+9UJC2P4W3Q4i3Q4i3Q4i3Q4i3Q4i3Q4i3Q4i3Q4iyNn/pxtv///////////////////////////////////////+8To62QIa3Q4i3Q4i3Q4i3Q4i3Q4i3Q4i3Q4i2QYe3Qof///////////////////////////////////////////+yNH63Q4i3Q4i3Q4i3Q4i3Q4i3Q4i3Q4i4Q4i3Q4i3Q4i4RYm0OoKxM32yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+wMXy4Rom3Q4i3Q4i3Q4i3Q4i3Q4i3Q4i3Q4i3Q4i3Q4i3Q4i0PIPOfq3/
+///////////////////////////////////////Zmr6zOoK3Q4i3Q4i3Q4i3Q4i3Q4i3Q4i3Q4i3Q4ixM3704Ov////////////////////////////////////////LeKm1PYS3Q4i3Q4i3Q4i3Q4i3Q4i3Q4i3Q4i3Q4iyNX/itc////////////////////////8A////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////1pS6rSl4sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/qR1w////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////AP///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////9KL
+ta0peLI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f6kdcP///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wD////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////Si7WtKXiyNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+pHXD///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8A////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////0ou1rSl4sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/qR1w////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////AP///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////9GGsq0odrI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f6kdcP///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wD/////////////////////////////////////////////////////
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////itM6rJHStKXexM36yNX+yNX+yNX+yNX+yNX+yNX+yNX+pHXD///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8A/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////fv8zX6trCV1rSp4sTN+sjV/sjV/sjV/sjV/sjV/qR1w////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////AP////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////v3+cp0p6sjdK4reLE0frI1f7I1f7I1f6kdcP///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wD////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////47vTIb6SqInOuLHmxNH6yNX+pHXD/////////////////////////////////////////////////////////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8A////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////9ebvxGOcqiFyry16qBxv////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////AP////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////Th7L9YlaEJY///////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wD////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////qyd3+/v7///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8A////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////AP///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wD/////////////////////////////////////////////////////////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8A</ImageData>
+    </EmbeddedImage>
+  </EmbeddedImages>
+  <Language>en-US</Language>
+  <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
+  <rd:ReportUnitType>Inch</rd:ReportUnitType>
+  <rd:ReportID>9d9d470b-23df-4223-9372-22002a13d301</rd:ReportID>
+</Report>

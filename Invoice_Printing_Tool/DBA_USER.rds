@@ -1,0 +1,8 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RptDataSource xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" Name="DBA_USER">
+  <ConnectionProperties>
+    <Extension>ORACLE</Extension>
+    <ConnectString>DATA SOURCE="(DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=CB-DBIAZ015549P)(PORT=1521))(CONNECT_DATA=(SERVICE_NAME=PCDG)))"</ConnectString>
+  </ConnectionProperties>
+  <DataSourceID>456ea495-8fcc-49ba-a284-c638a52fa363</DataSourceID>
+</RptDataSource>

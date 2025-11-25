@@ -1,0 +1,1678 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Report MustUnderstand="df" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns:df="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition/defaultfontfamily">
+  <df:DefaultFontFamily>Segoe UI</df:DefaultFontFamily>
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources>
+    <DataSource Name="PCDGNL">
+      <DataSourceReference>PCDGNL</DataSourceReference>
+      <rd:SecurityType>None</rd:SecurityType>
+      <rd:DataSourceID>2ce142c3-57e7-40c9-8241-05151bd9be32</rd:DataSourceID>
+    </DataSource>
+  </DataSources>
+  <DataSets>
+    <DataSet Name="PCDGNL">
+      <Query>
+        <DataSourceName>PCDGNL</DataSourceName>
+        <CommandText>=Code.GetInvoiceData(Parameters!PLY_CLIENTNUMBER.Value, Parameters!PLY_INVOICENO.Value, Parameters!InvoiceType.Value)</CommandText>
+      </Query>
+      <Fields>
+        <Field Name="CLI_CLIENTNUMBER">
+          <DataField>CLI_CLIENTNUMBER</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="CLI_NAME">
+          <DataField>CLI_NAME</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="PLY_TRANIDENT">
+          <DataField>PLY_TRANIDENT</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="PLY_INVOICENO">
+          <DataField>PLY_INVOICENO</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="USR_PHONENUMBER3">
+          <DataField>USR_PHONENUMBER3</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="USR_PHONENUMBER1">
+          <DataField>USR_PHONENUMBER1</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="USR_EMAILADDRESS">
+          <DataField>USR_EMAILADDRESS</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="PLY_INVOICEDATE">
+          <DataField>PLY_INVOICEDATE</DataField>
+          <rd:TypeName>System.DateTime</rd:TypeName>
+        </Field>
+        <Field Name="PLY_COVERNUMBER">
+          <DataField>PLY_COVERNUMBER</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="PLY_VERNO">
+          <DataField>PLY_VERNO</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="PLY_EFFDATE">
+          <DataField>PLY_EFFDATE</DataField>
+          <rd:TypeName>System.DateTime</rd:TypeName>
+        </Field>
+        <Field Name="PLY_EXPIRYDATE">
+          <DataField>PLY_EXPIRYDATE</DataField>
+          <rd:TypeName>System.DateTime</rd:TypeName>
+        </Field>
+        <Field Name="RI_DESCRIPTION">
+          <DataField>RI_DESCRIPTION</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="PLY_STATEMENTDESC">
+          <DataField>PLY_STATEMENTDESC</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="PLY_BRIEFTRANSDESC">
+          <DataField>PLY_BRIEFTRANSDESC</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="IAC_POLICYNUMBER">
+          <DataField>IAC_POLICYNUMBER</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="PLY_BILLINGCURR">
+          <DataField>PLY_BILLINGCURR</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="PLY_T_COYPREM">
+          <DataField>PLY_T_COYPREM</DataField>
+          <rd:TypeName>System.Decimal</rd:TypeName>
+        </Field>
+        <Field Name="PLY_T_BSCAMOUNT">
+          <DataField>PLY_T_BSCAMOUNT</DataField>
+          <rd:TypeName>System.Decimal</rd:TypeName>
+        </Field>
+        <Field Name="PLY_T_ADMFEE">
+          <DataField>PLY_T_ADMFEE</DataField>
+          <rd:TypeName>System.Decimal</rd:TypeName>
+        </Field>
+        <Field Name="PLY_T_SPCFEE">
+          <DataField>PLY_T_SPCFEE</DataField>
+          <rd:TypeName>System.Decimal</rd:TypeName>
+        </Field>
+        <Field Name="PLY_T_CEQUAKE">
+          <DataField>PLY_T_CEQUAKE</DataField>
+          <rd:TypeName>System.Decimal</rd:TypeName>
+        </Field>
+        <Field Name="PLY_T_LEVIESA">
+          <DataField>PLY_T_LEVIESA</DataField>
+          <rd:TypeName>System.Decimal</rd:TypeName>
+        </Field>
+        <Field Name="PLY_T_BSCGST">
+          <DataField>PLY_T_BSCGST</DataField>
+          <rd:TypeName>System.Decimal</rd:TypeName>
+        </Field>
+        <Field Name="PLY_T_CLIDISC">
+          <DataField>PLY_T_CLIDISC</DataField>
+          <rd:TypeName>System.Decimal</rd:TypeName>
+        </Field>
+        <Field Name="PLY_T_DUEBYCLIENT">
+          <DataField>PLY_T_DUEBYCLIENT</DataField>
+          <rd:TypeName>System.Decimal</rd:TypeName>
+        </Field>
+        <Field Name="PLY_TERMSOFTRADEDATE">
+          <DataField>PLY_TERMSOFTRADEDATE</DataField>
+          <rd:TypeName>System.DateTime</rd:TypeName>
+        </Field>
+        <Field Name="PLY_PAYMENTDETAIL">
+          <DataField>PLY_PAYMENTDETAIL</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="USR_ADDR1">
+          <DataField>USR_ADDR1</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="USR_ADDR2">
+          <DataField>USR_ADDR2</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="USR_POSTALCODE">
+          <DataField>USR_POSTALCODE</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="USR_ADDR3">
+          <DataField>USR_ADDR3</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="GSE_FIELD2">
+          <DataField>GSE_FIELD2</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="CLI_POSTALLINE1">
+          <DataField>CLI_POSTALLINE1</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="CLI_POSTALLINE2">
+          <DataField>CLI_POSTALLINE2</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="CLI_POSTALPOSTCODE">
+          <DataField>CLI_POSTALPOSTCODE</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="CLI_POSTALLINE3">
+          <DataField>CLI_POSTALLINE3</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="CLI_EMAILADDRESS">
+          <DataField>CLI_EMAILADDRESS</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="CLI_ADDRESSEE">
+          <DataField>CLI_ADDRESSEE</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="COY_FULLNAME">
+          <DataField>COY_FULLNAME</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="COY_ADDR1">
+          <DataField>COY_ADDR1</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="COY_POSTALCODE">
+          <DataField>COY_POSTALCODE</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="COY_ADDR3">
+          <DataField>COY_ADDR3</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="COY_ADDR4">
+          <DataField>COY_ADDR4</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="COY_GST_ACN">
+          <DataField>COY_GST_ACN</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="COY_PHONE">
+          <DataField>COY_PHONE</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="BCH_OTHERDOCNAME1">
+          <DataField>BCH_OTHERDOCNAME1</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="CBA_INTERBANKACCOUNT">
+          <DataField>CBA_INTERBANKACCOUNT</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="PLY_LANGUAGE">
+          <DataField>PLY_LANGUAGE</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="RI_DESCRIPTIONA">
+          <DataField>RI_DESCRIPTIONA</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+      </Fields>
+    </DataSet>
+  </DataSets>
+  <ReportSections>
+    <ReportSection>
+      <Body>
+        <ReportItems>
+          <Image Name="WTWCoLogo">
+            <Source>Embedded</Source>
+            <Value>NewWTWLogoX50pc1</Value>
+            <Sizing>FitProportional</Sizing>
+            <Left>5.64533in</Left>
+            <Height>1.17934cm</Height>
+            <Width>3.67109cm</Width>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+            </Style>
+          </Image>
+          <Textbox Name="WTW_INVOICE_LBL">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=Switch(
+    Fields!PLY_LANGUAGE.Value = "NL", "BETALINGS OPDRACHT FA",
+    True, "PAYMENT INSTRUCTION FA "
+)</Value>
+                    <Style>
+                      <FontFamily>Arial Black</FontFamily>
+                      <FontSize>11pt</FontSize>
+                      <FontWeight>Bold</FontWeight>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Center</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>2.65438in</Top>
+            <Left>0.06951in</Left>
+            <Height>0.27083in</Height>
+            <Width>6.96863in</Width>
+            <ZIndex>1</ZIndex>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="PLY_INVOICEDATE_LBL">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=Switch(
+    Fields!PLY_LANGUAGE.Value = "NL", "Nota datum:",
+    True, "Invoice date:"
+)</Value>
+                    <Style>
+                      <FontStyle>Normal</FontStyle>
+                      <FontFamily>Arial</FontFamily>
+                      <TextDecoration>None</TextDecoration>
+                      <Color>#000000</Color>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>3.02729in</Top>
+            <Left>0.06951in</Left>
+            <Height>0.23958in</Height>
+            <Width>1.1407in</Width>
+            <ZIndex>2</ZIndex>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="Textbox1">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>T</Value>
+                    <Style>
+                      <FontFamily>Arial</FontFamily>
+                      <FontSize>7pt</FontSize>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <rd:DefaultName>Textbox1</rd:DefaultName>
+            <Top>0.79737in</Top>
+            <Left>4.7634in</Left>
+            <Height>0.16667in</Height>
+            <Width>0.1875in</Width>
+            <ZIndex>3</ZIndex>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="Textbox2">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=Fields!USR_PHONENUMBER3.Value</Value>
+                    <Style>
+                      <FontFamily>Arial</FontFamily>
+                      <FontSize>7pt</FontSize>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <rd:DefaultName>Textbox2</rd:DefaultName>
+            <Top>0.79737in</Top>
+            <Left>4.989in</Left>
+            <Height>0.16667in</Height>
+            <Width>1.73003in</Width>
+            <ZIndex>4</ZIndex>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="Textbox3">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>W</Value>
+                    <Style>
+                      <FontFamily>Arial</FontFamily>
+                      <FontSize>7pt</FontSize>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <rd:DefaultName>Textbox1</rd:DefaultName>
+            <Top>0.94181in</Top>
+            <Left>4.7634in</Left>
+            <Height>0.16667in</Height>
+            <Width>0.1875in</Width>
+            <ZIndex>5</ZIndex>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="Textbox4">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>="www.wtwco.com"</Value>
+                    <Style>
+                      <FontFamily>Arial</FontFamily>
+                      <FontSize>7pt</FontSize>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <rd:DefaultName>Textbox2</rd:DefaultName>
+            <ActionInfo>
+              <Actions>
+                <Action>
+                  <Hyperlink>https://www.wtwco.com/en-us</Hyperlink>
+                </Action>
+              </Actions>
+            </ActionInfo>
+            <Top>0.94181in</Top>
+            <Left>4.989in</Left>
+            <Height>0.16667in</Height>
+            <Width>1.73003in</Width>
+            <ZIndex>6</ZIndex>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="Textbox5">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>D</Value>
+                    <Style>
+                      <FontFamily>Arial</FontFamily>
+                      <FontSize>7pt</FontSize>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <rd:DefaultName>Textbox1</rd:DefaultName>
+            <Top>1.54056in</Top>
+            <Left>4.7299in</Left>
+            <Height>0.16667in</Height>
+            <Width>0.1875in</Width>
+            <ZIndex>7</ZIndex>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="Textbox6">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=Fields!USR_PHONENUMBER1.Value</Value>
+                    <Style>
+                      <FontFamily>Arial</FontFamily>
+                      <FontSize>7pt</FontSize>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <rd:DefaultName>Textbox2</rd:DefaultName>
+            <Top>1.54056in</Top>
+            <Left>4.9555in</Left>
+            <Height>0.16667in</Height>
+            <Width>1.73003in</Width>
+            <ZIndex>8</ZIndex>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="Textbox7">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>E</Value>
+                    <Style>
+                      <FontFamily>Arial</FontFamily>
+                      <FontSize>7pt</FontSize>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <rd:DefaultName>Textbox1</rd:DefaultName>
+            <Top>1.685in</Top>
+            <Left>4.7299in</Left>
+            <Height>0.16667in</Height>
+            <Width>0.1875in</Width>
+            <ZIndex>9</ZIndex>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="Textbox8">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=Fields!USR_EMAILADDRESS.Value</Value>
+                    <Style>
+                      <FontFamily>Arial</FontFamily>
+                      <FontSize>7pt</FontSize>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <rd:DefaultName>Textbox2</rd:DefaultName>
+            <ActionInfo>
+              <Actions>
+                <Action>
+                  <Hyperlink>="mailto:" + Fields!USR_EMAILADDRESS.Value</Hyperlink>
+                </Action>
+              </Actions>
+            </ActionInfo>
+            <Top>1.685in</Top>
+            <Left>4.9555in</Left>
+            <Height>0.16667in</Height>
+            <Width>1.73003in</Width>
+            <ZIndex>10</ZIndex>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="Textbox9">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=Switch(
+    Fields!PLY_LANGUAGE.Value = "NL" And Fields!PLY_T_DUEBYCLIENT.Value &gt; 0, "PINV/NL-Betalingskenmerk:",
+    Fields!PLY_LANGUAGE.Value = "EN" And Fields!PLY_T_DUEBYCLIENT.Value &gt; 0, "PINV/EN-Payment reference:",
+    Fields!PLY_LANGUAGE.Value = "NL" And Fields!PLY_T_DUEBYCLIENT.Value &lt; 0, "Betalingskenmerk:",
+    Fields!PLY_LANGUAGE.Value = "EN" And Fields!PLY_T_DUEBYCLIENT.Value &lt; 0, "Payment reference"
+)</Value>
+                    <Style>
+                      <FontStyle>Normal</FontStyle>
+                      <FontFamily>Arial</FontFamily>
+                      <FontSize>7pt</FontSize>
+                      <FontWeight>SemiBold</FontWeight>
+                      <TextDecoration>None</TextDecoration>
+                      <Color>#000000</Color>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <rd:DefaultName>Textbox9</rd:DefaultName>
+            <Top>0.49737in</Top>
+            <Left>0.10639in</Left>
+            <Height>0.20833in</Height>
+            <Width>1.39583in</Width>
+            <ZIndex>11</ZIndex>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="Textbox10">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!CLI_CLIENTNUMBER.Value, "PCDGNL") + "/" + First(Fields!PLY_TRANIDENT.Value, "PCDGNL") + First(Fields!PLY_INVOICENO.Value, "PCDGNL")</Value>
+                    <Style>
+                      <FontFamily>Arial</FontFamily>
+                      <FontSize>7pt</FontSize>
+                      <FontWeight>SemiBold</FontWeight>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <rd:DefaultName>Textbox10</rd:DefaultName>
+            <Top>0.49737in</Top>
+            <Left>1.45361in</Left>
+            <Height>0.20833in</Height>
+            <Width>1.847in</Width>
+            <ZIndex>12</ZIndex>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="PLY_INVOICEDATE_LBL2">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=Switch(
+    Fields!PLY_LANGUAGE.Value = "NL", "Polisnummer:",
+    True, "Cover/Ver number:"
+)</Value>
+                    <Style>
+                      <FontStyle>Normal</FontStyle>
+                      <FontFamily>Arial</FontFamily>
+                      <TextDecoration>None</TextDecoration>
+                      <Color>#000000</Color>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>3.28631in</Top>
+            <Left>0.06951in</Left>
+            <Height>0.23958in</Height>
+            <Width>1.313in</Width>
+            <ZIndex>13</ZIndex>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="PLY_INVOICEDATE_LBL3">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=Switch(
+    Fields!PLY_LANGUAGE.Value = "NL", "Nota nummer:",
+    True, "Invoice number:"
+)</Value>
+                    <Style>
+                      <FontStyle>Normal</FontStyle>
+                      <FontFamily>Arial</FontFamily>
+                      <TextDecoration>None</TextDecoration>
+                      <Color>#000000</Color>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>3.54534in</Top>
+            <Left>0.06951in</Left>
+            <Height>0.23958in</Height>
+            <Width>1.1407in</Width>
+            <ZIndex>14</ZIndex>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="PLY_INVOICEDATE_LBL4">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=Switch(
+    Fields!PLY_LANGUAGE.Value = "NL", "Premietermijn:",
+    True, "Premium period:"
+)</Value>
+                    <Style>
+                      <FontStyle>Normal</FontStyle>
+                      <FontFamily>Arial</FontFamily>
+                      <TextDecoration>None</TextDecoration>
+                      <Color>#000000</Color>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>3.80436in</Top>
+            <Left>0.06951in</Left>
+            <Height>0.23958in</Height>
+            <Width>1.1407in</Width>
+            <ZIndex>15</ZIndex>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="PLY_INVOICEDATE_LBL5">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=Switch(
+    Fields!PLY_LANGUAGE.Value = "NL", "Type verzekering:",
+    True, "Type of insurance"
+)</Value>
+                    <Style>
+                      <FontStyle>Normal</FontStyle>
+                      <FontFamily>arial</FontFamily>
+                      <TextDecoration>None</TextDecoration>
+                      <Color>#000000</Color>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>3.02729in</Top>
+            <Left>3.89292in</Left>
+            <Height>0.23958in</Height>
+            <Width>0.89948in</Width>
+            <ZIndex>16</ZIndex>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="PLY_INVOICEDATE_LBL6">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=Switch(
+    Fields!PLY_LANGUAGE.Value = "NL", "Omschrijving:",
+    True, "Description:"
+)</Value>
+                    <Style>
+                      <FontStyle>Normal</FontStyle>
+                      <FontFamily>arial</FontFamily>
+                      <TextDecoration>None</TextDecoration>
+                      <Color>#000000</Color>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>3.54534in</Top>
+            <Left>3.89292in</Left>
+            <Height>0.23958in</Height>
+            <Width>0.89948in</Width>
+            <ZIndex>17</ZIndex>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="PLY_INVOICEDATE_LBL7">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=FORMAT(First(Fields!PLY_INVOICEDATE.Value, "PCDGNL"), "dd.MM.yyyy")</Value>
+                    <Style>
+                      <FontStyle>Normal</FontStyle>
+                      <FontFamily>Arial</FontFamily>
+                      <TextDecoration>None</TextDecoration>
+                      <Color>#000000</Color>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>3.02729in</Top>
+            <Left>1.45195in</Left>
+            <Height>0.23958in</Height>
+            <Width>1.1407in</Width>
+            <ZIndex>18</ZIndex>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="PLY_INVOICEDATE_LBL8">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!PLY_COVERNUMBER.Value, "PCDGNL") + " / " + First(Fields!PLY_VERNO.Value, "PCDGNL")</Value>
+                    <Style>
+                      <FontStyle>Normal</FontStyle>
+                      <FontFamily>Arial</FontFamily>
+                      <TextDecoration>None</TextDecoration>
+                      <Color>#000000</Color>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>3.28631in</Top>
+            <Left>1.45195in</Left>
+            <Height>0.23958in</Height>
+            <Width>1.1407in</Width>
+            <ZIndex>19</ZIndex>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="PLY_INVOICEDATE_LBL9">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!PLY_TRANIDENT.Value, "PCDGNL") + " " + First(Fields!PLY_INVOICENO.Value, "PCDGNL")</Value>
+                    <Style>
+                      <FontStyle>Normal</FontStyle>
+                      <FontFamily>arial</FontFamily>
+                      <TextDecoration>None</TextDecoration>
+                      <Color>#000000</Color>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>3.54534in</Top>
+            <Left>1.45195in</Left>
+            <Height>0.23958in</Height>
+            <Width>1.1407in</Width>
+            <ZIndex>20</ZIndex>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="PLY_INVOICEDATE_LBL10">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=FORMAT(First(Fields!PLY_EFFDATE.Value, "PCDGNL"), "dd.MM.yyyy") + " - " +FORMAT(First(Fields!PLY_EXPIRYDATE.Value, "PCDGNL"), "dd.MM.yyyy")</Value>
+                    <Style>
+                      <FontStyle>Normal</FontStyle>
+                      <FontFamily>Arial</FontFamily>
+                      <TextDecoration>None</TextDecoration>
+                      <Color>#000000</Color>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>3.80436in</Top>
+            <Left>1.45195in</Left>
+            <Height>0.23958in</Height>
+            <Width>1.9775in</Width>
+            <ZIndex>21</ZIndex>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="PLY_INVOICEDATE_LBL11">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=Switch(
+    Fields!PLY_LANGUAGE.Value = "NL", Fields!RI_DESCRIPTION.Value,
+    True, Fields!RI_DESCRIPTIONA.Value
+)</Value>
+                    <Style>
+                      <FontStyle>Normal</FontStyle>
+                      <FontFamily>arial</FontFamily>
+                      <TextDecoration>None</TextDecoration>
+                      <Color>#000000</Color>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>3.02729in</Top>
+            <Left>4.91in</Left>
+            <Height>0.44861in</Height>
+            <Width>2.12814in</Width>
+            <ZIndex>22</ZIndex>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="PLY_INVOICEDATE_LBL13">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!PLY_BRIEFTRANSDESC.Value, "PCDGNL")</Value>
+                    <Style>
+                      <FontStyle>Normal</FontStyle>
+                      <FontFamily>arial</FontFamily>
+                      <TextDecoration>None</TextDecoration>
+                      <Color>#000000</Color>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>3.54742in</Top>
+            <Left>4.91in</Left>
+            <Height>1.10069in</Height>
+            <Width>2.12814in</Width>
+            <ZIndex>23</ZIndex>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="PLY_INVOICEDATE_LBL41">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=Switch(
+    Fields!PLY_LANGUAGE.Value = "NL", "Totaal:",
+    True, "Total"
+)</Value>
+                    <Style>
+                      <FontStyle>Normal</FontStyle>
+                      <FontFamily>Arial</FontFamily>
+                      <FontWeight>Bold</FontWeight>
+                      <TextDecoration>None</TextDecoration>
+                      <Color>#000000</Color>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>5.6925in</Top>
+            <Left>3.89292in</Left>
+            <Height>0.23958in</Height>
+            <Width>1.2657in</Width>
+            <ZIndex>24</ZIndex>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="PLY_INVOICEDATE_LBL42">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!PLY_BILLINGCURR.Value, "PCDGNL")</Value>
+                    <Style>
+                      <FontStyle>Normal</FontStyle>
+                      <FontFamily>Arial</FontFamily>
+                      <FontWeight>Bold</FontWeight>
+                      <TextDecoration>None</TextDecoration>
+                      <Color>#000000</Color>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>5.6925in</Top>
+            <Left>5.36835in</Left>
+            <Height>0.23958in</Height>
+            <Width>0.46103in</Width>
+            <ZIndex>25</ZIndex>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="PLY_INVOICEDATE_LBL43">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=Sum(Fields!PLY_T_DUEBYCLIENT.Value, "PCDGNL")</Value>
+                    <Style>
+                      <FontStyle>Normal</FontStyle>
+                      <FontFamily>Arial</FontFamily>
+                      <FontWeight>Bold</FontWeight>
+                      <Format>#,0.00;(#,0.00)</Format>
+                      <TextDecoration>None</TextDecoration>
+                      <Color>#000000</Color>
+                      <Language>nl-NL</Language>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>5.6925in</Top>
+            <Left>5.89973in</Left>
+            <Height>0.23958in</Height>
+            <Width>1.13842in</Width>
+            <ZIndex>26</ZIndex>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="PLY_INVOICEDATE_LBL40">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=Switch(
+    Fields!PLY_LANGUAGE.Value = "NL", "Bankrekening:",
+    True, "Bankaccount:"
+)</Value>
+                    <Style>
+                      <FontStyle>Normal</FontStyle>
+                      <FontFamily>arial</FontFamily>
+                      <FontWeight>Bold</FontWeight>
+                      <TextDecoration>None</TextDecoration>
+                      <Color>#000000</Color>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>5.6925in</Top>
+            <Left>0.05696in</Left>
+            <Height>0.23958in</Height>
+            <Width>1.07373in</Width>
+            <ZIndex>27</ZIndex>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="PLY_INVOICEDATE_LBL44">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!CBA_INTERBANKACCOUNT.Value, "PCDGNL")</Value>
+                    <Style>
+                      <FontStyle>Normal</FontStyle>
+                      <FontFamily>arial</FontFamily>
+                      <FontWeight>Bold</FontWeight>
+                      <TextDecoration>None</TextDecoration>
+                      <Color>#000000</Color>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>5.6925in</Top>
+            <Left>1.14458in</Left>
+            <Height>0.23958in</Height>
+            <Width>2.7257in</Width>
+            <ZIndex>28</ZIndex>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="CLI_NAME">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=Fields!CLI_NAME.Value</Value>
+                    <Style>
+                      <FontFamily>Arial</FontFamily>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>1.49056in</Top>
+            <Left>0.10639in</Left>
+            <Height>0.19792in</Height>
+            <Width>3.875in</Width>
+            <ZIndex>29</ZIndex>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="CLI_POSTALLINE1">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=Fields!CLI_POSTALLINE1.Value</Value>
+                    <Style>
+                      <FontFamily>Arial</FontFamily>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>1.69959in</Top>
+            <Left>0.10639in</Left>
+            <Height>0.19792in</Height>
+            <Width>3.875in</Width>
+            <ZIndex>30</ZIndex>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="CLI_POSTALLINE3">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=Fields!CLI_POSTALLINE3.Value</Value>
+                    <Style>
+                      <FontFamily>Arial</FontFamily>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>1.90375in</Top>
+            <Left>0.93639in</Left>
+            <Height>0.19792in</Height>
+            <Width>2.20172in</Width>
+            <ZIndex>31</ZIndex>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="CLI_POSTALPOSTCODE">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=Fields!CLI_POSTALPOSTCODE.Value</Value>
+                    <Style>
+                      <FontFamily>Arial</FontFamily>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>1.90375in</Top>
+            <Left>0.10639in</Left>
+            <Height>0.19792in</Height>
+            <Width>0.8125in</Width>
+            <ZIndex>32</ZIndex>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="CLI_NAME2">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=Fields!CLI_ADDRESSEE.Value</Value>
+                    <Style>
+                      <FontFamily>Arial</FontFamily>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>1.23881in</Top>
+            <Left>0.10772in</Left>
+            <Height>0.19792in</Height>
+            <Width>3.875in</Width>
+            <ZIndex>33</ZIndex>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="Textbox20">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=Switch(
+    Fields!PLY_LANGUAGE.Value = "NL", "2e paraaf" &amp; vbCrLf &amp; "CT controle",
+    True, "2nd signature" &amp; vbCrLf &amp; "CT controler"
+)</Value>
+                    <Style>
+                      <FontWeight>Bold</FontWeight>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <rd:DefaultName>Textbox20</rd:DefaultName>
+            <Top>6.8425in</Top>
+            <Left>3.89292in</Left>
+            <Height>0.73958in</Height>
+            <Width>1.33334in</Width>
+            <ZIndex>34</ZIndex>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="Textbox21">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=Switch(
+    Fields!PLY_LANGUAGE.Value = "NL", "1e paraaf" &amp; vbCrLf &amp; "Behandelaar",
+    True, "1st signature" &amp; vbCrLf &amp; "Servicer"
+)</Value>
+                    <Style>
+                      <FontFamily>Arial</FontFamily>
+                      <FontWeight>Bold</FontWeight>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <rd:DefaultName>Textbox20</rd:DefaultName>
+            <Top>6.8425in</Top>
+            <Left>0.06951in</Left>
+            <Height>0.73958in</Height>
+            <Width>1.77084in</Width>
+            <ZIndex>35</ZIndex>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+          </Textbox>
+        </ReportItems>
+        <Height>7.98112in</Height>
+        <Style />
+      </Body>
+      <Width>7.09251in</Width>
+      <Page>
+        <PageHeight>9.5in</PageHeight>
+        <PageWidth>8.27in</PageWidth>
+        <LeftMargin>0.5in</LeftMargin>
+        <RightMargin>0.5in</RightMargin>
+        <TopMargin>0.5in</TopMargin>
+        <BottomMargin>0.5in</BottomMargin>
+        <Style />
+      </Page>
+    </ReportSection>
+  </ReportSections>
+  <ReportParameters>
+    <ReportParameter Name="PLY_CLIENTNUMBER">
+      <DataType>String</DataType>
+      <Prompt>ClientNumber</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="PLY_INVOICENO">
+      <DataType>String</DataType>
+      <Prompt>InvoiceNumber</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="InvoiceType">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>I</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>Invoice Type</Prompt>
+      <ValidValues>
+        <ParameterValues>
+          <ParameterValue>
+            <Value>I</Value>
+            <Label>Standard Invoice</Label>
+          </ParameterValue>
+          <ParameterValue>
+            <Value>M</Value>
+            <Label>Multi-Client Invoice</Label>
+          </ParameterValue>
+        </ParameterValues>
+      </ValidValues>
+    </ReportParameter>
+  </ReportParameters>
+  <ReportParametersLayout>
+    <GridLayoutDefinition>
+      <NumberOfColumns>3</NumberOfColumns>
+      <NumberOfRows>1</NumberOfRows>
+      <CellDefinitions>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>0</RowIndex>
+          <ParameterName>PLY_CLIENTNUMBER</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>1</ColumnIndex>
+          <RowIndex>0</RowIndex>
+          <ParameterName>PLY_INVOICENO</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>2</ColumnIndex>
+          <RowIndex>0</RowIndex>
+          <ParameterName>InvoiceType</ParameterName>
+        </CellDefinition>
+      </CellDefinitions>
+    </GridLayoutDefinition>
+  </ReportParametersLayout>
+  <Code>Public Shared Function GetInvoiceData(clientno as string,invoiceno as string, invoicetype as string) As String
+
+	Dim sql as String
+
+	Select Case InvoiceType
+	Case "I"
+		sql = sql &amp; " SELECT DISTINCT CLI_CLIENTNUMBER, CLI_NAME, CLI_ABBRNAME, CLI_POSTALLINE1, CLI_POSTALLINE2, CLI_POSTALPOSTCODE, CLI_POSTALLINE3, CLI_EMAILADDRESS,CLI_ADDRESSEE, "
+		sql = sql &amp; " COY_FULLNAME, COY_ADDR1, COY_POSTALCODE, COY_ADDR3, COY_ADDR4, COY_GST_ACN, COY_PHONE,   "
+		sql = sql &amp; " BCH_OTHERDOCNAME1, BCH_OTHERDOCNAME2,  "
+		sql = sql &amp; " PLY.PLY_TRANIDENT,PLY.PLY_INVOICENO,USR.USR_PHONENUMBER3,  "
+		sql = sql &amp; " USR.USR_PHONENUMBER1,USR.USR_EMAILADDRESS, PLY.PLY_INVOICEDATE,PLY.PLY_COVERNUMBER,PLY.PLY_VERNO,  "
+		sql = sql &amp; " PLY.PLY_LANGUAGE,  "
+		sql = sql &amp; " CBA_INTERBANKACCOUNT,  "
+		sql = sql &amp; " PLY.PLY_EFFDATE,PLY.PLY_EXPIRYDATE,   "
+		sql = sql &amp; " CAST( LONGTOVARCHAR('RI_RISK','RI_DESCRIPTION', RI.ROWID) AS VARCHAR2(2000)) as RI_DESCRIPTION,   "
+		sql = sql &amp; " RI_DESCRIPTIONA,  "
+		sql = sql &amp; " PLY.PLY_STATEMENTDESC,PLY.PLY_BRIEFTRANSDESC,PLY.PLY_BILLINGCURR,  "
+		sql = sql &amp; " PLY.PLY_T_COYPREM,PLY.PLY_T_BSCAMOUNT,PLY.PLY_T_ADMFEE,PLY.PLY_T_SPCFEE,PLY.PLY_T_CEQUAKE,   "
+		sql = sql &amp; " PLY.PLY_T_LEVIESA, PLY.PLY_T_BSCGST, PLY.PLY_T_CLIDISC, PLY.PLY_T_DUEBYCLIENT,  "
+		sql = sql &amp; " PLY.PLY_TERMSOFTRADEDATE, PLY.PLY_PAYMENTDETAIL, USR.USR_ADDR1,USR.USR_ADDR2,USR.USR_POSTALCODE,  "
+		sql = sql &amp; " USR.USR_ADDR3,GSE.GSE_FIELD2  "
+		sql = sql &amp; " ,CASE WHEN (PLY.PLY_BILLINGCODE IS NOT NULL) THEN CAB.CAB_FULLNAME   "
+		sql = sql &amp; " 		ELSE CLI.CLI_NAME END AS CLINAME  "
+		sql = sql &amp; " ,CASE WHEN (PLY.PLY_BILLINGCODE IS NOT NULL AND CAB.CAB_SAMEASPOSTAL = 0) THEN CAB.CAB_ADDRESS1   "
+		sql = sql &amp; " 		ELSE CLI.CLI_POSTALLINE1 END AS STREET  "
+		sql = sql &amp; " ,CASE WHEN (PLY.PLY_BILLINGCODE IS NOT NULL AND CAB.CAB_SAMEASPOSTAL = 0) THEN CAB.CAB_POSTCODE   "
+		sql = sql &amp; " 		ELSE CLI.CLI_POSTALPOSTCODE END AS POSTCODE  "
+		sql = sql &amp; " ,CASE WHEN (PLY.PLY_BILLINGCODE IS NOT NULL AND CAB.CAB_SAMEASPOSTAL = 0) THEN CAB.CAB_ADDRESS3   "
+		sql = sql &amp; " 		ELSE CLI.CLI_POSTALLINE3 END AS CITY  "
+		sql = sql &amp; " ,CASE WHEN (PLY.PLY_BILLINGCODE IS NOT NULL AND CAB.CAB_SAMEASPOSTAL = 0) THEN CAB.CAB_ADDRESS4   "
+		sql = sql &amp; " 		ELSE CLI.CLI_POSTALLINE4 END AS COUNTRY  "
+		sql = sql &amp; " FROM   "
+		sql = sql &amp; " CLI_CLIENT CLI  "
+		sql = sql &amp; " INNER JOIN PLY_POLICY PLY ON CLI.CLI_COMPANY = PLY.PLY_COMPANY AND CLI.CLI_BRANCH=PLY.PLY_BRANCH   AND CLI.CLI_CLIENTNUMBER = PLY.PLY_CLIENTNUMBER  "
+		sql = sql &amp; " LEFT OUTER JOIN CBA_BANKACCOUNTS CBA ON CLI.CLI_CLIENTNUMBER = CBA.CBA_CODE1  "
+		sql = sql &amp; " INNER JOIN COY_COMPANY COY ON CLI.CLI_COMPANY = COY.COY_CODE  "
+		sql = sql &amp; " INNER JOIN BCH_BRANCH BCH ON CLI.CLI_COMPANY = BCH.BCH_COMPANY AND CLI.CLI_BRANCH=BCH.BCH_CODE  "
+		sql = sql &amp; " INNER JOIN USR_USER USR ON PLY.PLY_USERIDSERV = USR.USR_USERID    "
+		sql = sql &amp; " INNER JOIN RI_RISK RI ON PLY.PLY_RISKCODE=RI.RI_CODE   "
+		sql = sql &amp; " LEFT JOIN GSE_GENERICSCREENENTRIES GSE ON GSE.GSE_COMPANY  = PLY.PLY_COMPANY  AND    "
+		sql = sql &amp; " GSE.GSE_BRANCH = PLY.PLY_BRANCH  AND  GSE.GSE_CLIENTNUMBER = PLY.PLY_CLIENTNUMBER  "
+		sql = sql &amp; " LEFT OUTER JOIN CAB_CLIENTALTERNATIVEBILLING CAB ON PLY.PLY_CLIENTNUMBER = CAB.CAB_CLIENTNUMBER "
+		sql = sql &amp; " AND PLY.PLY_BILLINGCODE=CAB.CAB_CODE "
+		
+		sql = sql &amp; " WHERE CLI.CLI_CLIENTNUMBER = LTRIM(RTRIM(UPPER('" &amp; clientno &amp; "')))  "
+		sql = sql &amp; " AND PLY.PLY_INVOICENO = LTRIM(RTRIM(UPPER('" &amp; invoiceno &amp; "')))  "
+		
+					  
+		
+
+	Case "M"
+
+
+		sql = sql &amp; " SELECT DISTINCT MLT_CLIENTNUMBER CLI_CLIENTNUMBER, CLI_NAME, CLI_ABBRNAME, CLI_POSTALLINE1, CLI_POSTALLINE2, CLI_POSTALPOSTCODE, CLI_POSTALLINE3, CLI_EMAILADDRESS,CLI_ADDRESSEE,  "
+		sql = sql &amp; " COY_FULLNAME, COY_ADDR1, COY_POSTALCODE, COY_ADDR3, COY_ADDR4, COY_GST_ACN, COY_PHONE,    "
+		sql = sql &amp; " BCH_OTHERDOCNAME1, BCH_OTHERDOCNAME2,   "
+		sql = sql &amp; " MLT_TRANIDENT PLY_TRANIDENT,MLT_INVOICENO PLY_INVOICENO,USR.USR_PHONENUMBER3,   "
+		sql = sql &amp; " USR.USR_PHONENUMBER1,USR.USR_EMAILADDRESS, PLY.PLY_INVOICEDATE,PLY.PLY_COVERNUMBER,PLY.PLY_VERNO, PLY.PLY_EFFDATE,PLY.PLY_EXPIRYDATE,    "
+		sql = sql &amp; " PLY.PLY_LANGUAGE,  "
+		sql = sql &amp; " CBA_INTERBANKACCOUNT,  "
+		sql = sql &amp; " CAST( LONGTOVARCHAR('RI_RISK','RI_DESCRIPTION', RI.ROWID) AS VARCHAR2(2000)) as RI_DESCRIPTION,    "
+		sql = sql &amp; " RI_DESCRIPTIONA,  "
+		sql = sql &amp; " PLY.PLY_STATEMENTDESC,PLY.PLY_BRIEFTRANSDESC,PLY.PLY_BILLINGCURR,   "
+		sql = sql &amp; " MLT_T_COYPREM PLY_T_COYPREM,MLT_T_BSCAMT PLY_T_BSCAMOUNT,MLT_T_ADMFEE PLY_T_ADMFEE,MLT_T_SPCFEE PLY_T_SPCFEE,MLT_T_CEQUAKE PLY_T_CEQUAKE,    "
+		sql = sql &amp; " MLT_T_LEVIESA PLY_T_LEVIESA, MLT_T_BSCGST PLY_T_BSCGST, MLT_T_CLIDISC PLY_T_CLIDISC, MLT_T_DUEBYCLIENT PLY_T_DUEBYCLIENT,   "
+		sql = sql &amp; " PLY.PLY_TERMSOFTRADEDATE, PLY.PLY_PAYMENTDETAIL, USR.USR_ADDR1,USR.USR_ADDR2,USR.USR_POSTALCODE,   "
+		sql = sql &amp; " USR.USR_ADDR3,GSE.GSE_FIELD2   "
+		sql = sql &amp; " ,CASE WHEN (PLY.PLY_BILLINGCODE IS NOT NULL) THEN CAB.CAB_FULLNAME   "
+		sql = sql &amp; " 		ELSE CLI.CLI_NAME END AS CLINAME  "
+		sql = sql &amp; " ,CASE WHEN (PLY.PLY_BILLINGCODE IS NOT NULL AND CAB.CAB_SAMEASPOSTAL = 0) THEN CAB.CAB_ADDRESS1   "
+		sql = sql &amp; " 		ELSE CLI.CLI_POSTALLINE1 END AS STREET  "
+		sql = sql &amp; " ,CASE WHEN (PLY.PLY_BILLINGCODE IS NOT NULL AND CAB.CAB_SAMEASPOSTAL = 0) THEN CAB.CAB_POSTCODE   "
+		sql = sql &amp; " 		ELSE CLI.CLI_POSTALPOSTCODE END AS POSTCODE  "
+		sql = sql &amp; " ,CASE WHEN (PLY.PLY_BILLINGCODE IS NOT NULL AND CAB.CAB_SAMEASPOSTAL = 0) THEN CAB.CAB_ADDRESS3   "
+		sql = sql &amp; " 		ELSE CLI.CLI_POSTALLINE3 END AS CITY  "
+		sql = sql &amp; " ,CASE WHEN (PLY.PLY_BILLINGCODE IS NOT NULL AND CAB.CAB_SAMEASPOSTAL = 0) THEN CAB.CAB_ADDRESS4   "
+		sql = sql &amp; " 		ELSE CLI.CLI_POSTALLINE4 END AS COUNTRY  "
+
+		sql = sql &amp; " FROM  PLY_POLICY PLY "
+		sql = sql &amp; " INNER JOIN MLT_MULTICLIENTS MLT ON  MLT.MLT_COVERNUMBER=PLY.PLY_COVERNUMBER AND MLT.MLT_VERNO=PLY.PLY_VERNO AND  "
+		sql = sql &amp; " MLT.MLT_MAININVOICENO=PLY.PLY_INVOICENO AND MLT.MLT_INVOICEDATE=PLY.PLY_INVOICEDATE "
+		sql = sql &amp; " INNER JOIN CLI_CLIENT CLI ON MLT.MLT_COMPANY=CLI.CLI_COMPANY AND MLT.MLT_BRANCH = CLI.CLI_BRANCH AND MLT.MLT_CLIENTNUMBER= CLI.CLI_CLIENTNUMBER "
+		sql = sql &amp; " LEFT OUTER JOIN CBA_BANKACCOUNTS CBA ON CLI.CLI_CLIENTNUMBER = CBA.CBA_CODE1  "
+		sql = sql &amp; " INNER JOIN COY_COMPANY COY ON CLI.CLI_COMPANY = COY.COY_CODE   "
+		sql = sql &amp; " INNER JOIN BCH_BRANCH BCH ON CLI.CLI_COMPANY = BCH.BCH_COMPANY AND CLI.CLI_BRANCH=BCH.BCH_CODE   "
+		sql = sql &amp; " INNER JOIN USR_USER USR ON PLY.PLY_USERIDSERV = USR.USR_USERID     "
+		sql = sql &amp; " INNER JOIN RI_RISK RI ON PLY.PLY_RISKCODE=RI.RI_CODE    "
+		sql = sql &amp; " LEFT JOIN GSE_GENERICSCREENENTRIES GSE ON GSE.GSE_COMPANY  = PLY.PLY_COMPANY  AND    " 
+		sql = sql &amp; " GSE.GSE_BRANCH = PLY.PLY_BRANCH  AND  GSE.GSE_CLIENTNUMBER = PLY.PLY_CLIENTNUMBER   "
+		sql = sql &amp; " LEFT OUTER JOIN CAB_CLIENTALTERNATIVEBILLING CAB ON PLY.PLY_CLIENTNUMBER = CAB.CAB_CLIENTNUMBER "
+		sql = sql &amp; " AND PLY.PLY_BILLINGCODE=CAB.CAB_CODE "
+		
+
+		sql = sql &amp; " WHERE NOT EXISTS (SELECT 0 FROM PPD_POLICYINSTALLMENTS WHERE PPD_COVERNUMBER=PLY.PLY_COVERNUMBER AND PPD_VERNO=PLY.PLY_VERNO AND  "
+		sql = sql &amp; " PPD_REFERENCE=('I'||PLY.PLY_INVOICENO) AND PPD_INVOICEDATE=PLY.PLY_INVOICEDATE) "
+		sql = sql &amp; " AND MLT_CLIENTNUMBER =  LTRIM(RTRIM(UPPER('" &amp; clientno &amp; "')))  "
+		sql = sql &amp; " AND MLT_INVOICENO = LTRIM(RTRIM(UPPER('" &amp; invoiceno &amp; "')))  "
+
+	End Select
+
+	GetInvoiceData = sql
+
+End Function</Code>
+  <EmbeddedImages>
+    <EmbeddedImage Name="NewWTWLogoX50pc1">
+      <MIMEType>image/bmp</MIMEType>
+      <ImageData>Qk12TQAAAAAAADYAAAAoAAAAiQAAADAAAAABABgAAAAAAEBNAADEDgAAxA4AAAAAAAAAAAAA////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////AP////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////Db6OW81OW709iZvuCvzOa91enF2vDZ5/35+///////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wD////////////////////////////////////////////////////////////////////EY5zBX5nCYJrCYJrCYJrCYJrCYJrCYJrCYJrAXJjNfaz////////////////////////////////////////////qx9u+VpTCYJrCYJrCYJrCYJrCYJrCYJrCYJrCYJq8UpH47/T////////////////////////////////////////////////////////////qyNy+VpOpHnCrJHSsJnWsJnWsJ3asJ3asJnWsJXWrJHSqIXKvLHm+VZPRhrL////////////////////dpsa/WZbCYJrCYJrCYJrCYJrCYJrCYJrCYJrCYJq8UJD///////////////////////////////////////////////+8UJDCYJrCYJrCYJrCYJrCYJrCYJrCYJrCYJq/WJXfq8r///////////////////////////////////////////////////////////////////8A////////////////////////////////////////////////////////////////9ujwpxhtry56ry56ry56ry56ry56ry56ry56ry56ry16phZr////////////////////////////////////////////xGSdrCZ1ry56ry56ry56ry56ry56ry56ry56ry56qiFy15W8////////////////////////////////////////////////////////0YKwqBxvry56sTR+sTR+
+sTR+sTR+sjV/sTR+sTR+sTR+sTR+sTR+sTN9rip4tTyD////////////////////sC97rit4ry56ry56ry56ry56ry56ry56ry56ry56qR5w5LvT////////////////////////////////////////47fRqR5wry56ry56ry56ry56ry56ry56ry56ry56rSp4szmB////////////////////////////////////////////////////////////////////AP///////////////////////////////////////////////////////////////9GFsq0qeLI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f6sldOS40f///////////////////////////////////////6ofcbE0frI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7AyfbEzff///////////////////////////////////////////////////9CDsKogcrE0frI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f68tesJhm/////////////////HY5qkfcbE0frI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f68tesVnnv///////////////////////////////////////8RjnK8terI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7E0fqkecPPg6////////////////////////////////////////////////////////////////wD///////////////////////////////////////////////////////////////+uKnexMn2yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+vLXrEZJz////////////////////////////////////nv9arI3SyNX+yNX+yNX+yNX+yNX+y
+NX+yNX+yNX+yNX+xNH6pH3Hy2+j////////////////////////////////////////////15u+oHG+xNH6yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+uK3jOf67////////////////Kd6iuK3myNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+xNH6qIHH///////////////////////////////////////+pHnCxNH6yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+uKnjPg7D///////////////////////////////////////////////////////////////8A////////////////////////////////////////////////////////////68rdqiFysjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sTR+qR5w////////////////////////////////////xmmgri16sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/rit4zHyr////////////////////////////////////////////w2Kbrix5sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/rSh315i9////////////////qiJzsTN+sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/qyNz6cTZ////////////////////////////////5bvTqyR0sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sTN9rSh3////////////////////////////////////////////////////////////////AP///////////////////////////////////////////////////////////8ZpoK4sebI1f7I1f7I1f7I1
+f7I1f7I1f7I1f7I1f7I1f7I1f7I1f6sjdOfA1////////////////////////////////6ofcLE0frI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7EzfqsldP///////////////////////////////////////////6kecLE0frI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f6wldeK0z////////////+W81KsjdLI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f64seclwpP///////////////////////////////8Jfma8uerI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f6ohcuvL3f///////////////////////////////////////////////////////////wD///////////////////////////////////////////////////////////+qIHGxNH6yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+uLHnHbaL////////////////////////////lvNSrJHSyNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+rI3Powdf////////////////////////////////////15O6pIHGyNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+xM36wMHyxMn2yNX+rI3Psz+D////////////AXJevLnqyNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+xM36rJHT///////////////////////////////+oHXCxNH6yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+uLXnGaZ//////////////////////////////////////////////
+//////////////8A////////////////////////////////////////////////////////4bDMqyV1sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sTN+qyR0////////////////////////////xWeery16sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/ry16w2Kb////////////////////////////////////6MLXqyR0sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/ry16rSd2vFCQszeAqR1wpBJp9urx////////////qBxvsTR+sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/qiJz7M3f////////////////////////5LjSqyR0sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sTR+qB1w////////////////////////////////////////////////////////////AP///////////////////////////////////////////////////////7pNjq8ve7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f6oic+vK3f///////////////////////6ogcbE0frI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7E0fqkecP///////////////////////////////////92lxqwndrI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f68ue75Vk/////////////ju9NWTuv78/f///////9ugw6wndrI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f64recx4qf///////////////////////8Nhm68terI1
+f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f6wldeGxzf///////////////////////////////////////////////////////wD////////////////////////////////////////////////////79PioHW+xNH6yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+uK3nKd6n////////////////////mv9arI3SyNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+sJnXeqcn////////////////////////////////Zmr+tKHayNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+rInPw2Ob///////////////////////////////+2QIawMHyyNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+xM32uKnj///////////////////////+pHnCxNH6yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+vL3u7To7///////////////////////////////////////////////////////8A////////////////////////////////////////////////////15e8rSh3sjV/sjV/sjV/sjV/sjV/sjV/sjV/sTN9sjV/sjV/sjV/sjV/sjV/sjV/sTN9rSl3////////////////////xmqgrix5sjV/sjV/sjV/sjV/sjV/sjV/sjV/sTJ9sjV/sjV/sjV/sjV/sjV/sjV/sDB7uUeK////////////////////////////////0463rSl3sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/qR9x+/X4////////////////////////////9ujwqR5w
+sTR+sjV/sjV/sjV/sjV/sjV/sjV/sTN9sjV/sjV/sjV/sjV/sjV/sjV/sjV/qiBy79bl////////////////5bvUqyR0sjV/sjV/sjV/sjV/sjV/sjV/sjV/sTJ9sjV/sjV/sjV/sjV/sjV/sjV/sTR+qB1v/Pf6////////////////////////////////////////////////////AP///////////////////////////////////////////////////7I3gLAxfLI1f7I1f7I1f7I1f7I1f7I1f7Awe7ZAhrEzfbI1f7I1f7I1f7I1f7I1f7I1f6ohcu3R4f///////////////6sicrEzfrI1f7I1f7I1f7I1f7I1f7I1f68ve7dCh7EyfbI1f7I1f7I1f7I1f7I1f7E0fqkdcPju9P///////////////////////////9KKtK0peLI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f6kdcP///////////////////////////////9GHsq0qeLI1f7I1f7I1f7I1f7I1f7I1f7EzfbU9hLEzfbI1f7I1f7I1f7I1f7I1f7I1f64qeM6Arv///////////////8Rkna8terI1f7I1f7I1f7I1f7I1f7I1f7EyfbY+hLEyfbI1f7I1f7I1f7I1f7I1f7I1f60od9eYvf///////////////////////////////////////////////////wD////////////////////////////////////////////////w2uepH3GxNH6yNX+yNX+yNX+yNX+yNX+wMX25RorZnMCtKniyNX+yNX+yNX+yNX+yNX+yNX+uKnjOgK7////////////nwtirI3OyNX+yNX+yNX+yNX+yNX+yNX+wMXy6S43ZnsGtKniyNX+yNX+yNX+yNX+yNX+yNX+tKXfVkLj/////////////////
+///////////Si7WtKXiyNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+pHXD///////////////////////////////+vLHmxMn2yNX+yNX+yNX+yNX+yNX+yNX+sJXXnv9arJXWyNX+yNX+yNX+yNX+yNX+yNX+wMn2wMXz///////////////+pIHGxNH6yNX+yNX+yNX+yNX+yNX+yNX+qInPqyNusJXWyNX+yNX+yNX+yNX+yNX+yNX+wMXy0O4L///////////////////////////////////////////////////8A////////////////////////////////////////////////znysrit4sjV/sjV/sjV/sjV/sjV/sjV/rit5zn+t9ufwqiBxsjV/sjV/sjV/sjV/sjV/sjV/sTJ9sC97////////////x22irix5sjV/sjV/sjV/sjV/sjV/sjV/rSl32Jq+79XkqyNzsjV/sjV/sjV/sjV/sjV/sjV/sDJ9sTN9////////////////////////////0ou1rSl4sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/qR1w////////////////////////////7M/gqiFysjV/sjV/sjV/sjV/sjV/sjV/sTN9rip4////ryx4sTJ9sjV/sjV/sjV/sjV/sjV/sjV/qR9x89/q////////5r7WqyR0sjV/sjV/sjV/sjV/sjV/sjV/sDB8t0KH////qiBysTR+sjV/sjV/sjV/sjV/sjV/sTR+qR5x8t/q////////////////////////////////////////////////AP///////////////////////////////////////////////6wmdbEzfbI1f7I1f7I1f7I1f7I1f7I1f6wldeS30f///64qeLEzfbI1f7I1f7I1f7I1f7I1f7I1f6kfcfHb6P//////
+/6ogcrE0frI1f7I1f7I1f7I1f7I1f7I1f6gdcPbq8f///6gcb7E0frI1f7I1f7I1f7I1f7I1f7I1f6kfcfDY5v///////////////////////9KLta0peLI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f6kdcP///////////////////////////8dtoq4sebI1f7I1f7I1f7I1f7I1f7I1f68tesVnnv///8x4qa4rebI1f7I1f7I1f7I1f7I1f7I1f60peNKJtP///////8Nim68terI1f7I1f7I1f7I1f7I1f7I1f60od9eVvP///79XlK8ue7I1f7I1f7I1f7I1f7I1f7I1f64qeM+Cr////////////////////////////////////////////////wD////////////////////////////////////////////nwNerI3OyNX+yNX+yNX+yNX+yNX+yNX+yNX+oHG/8+Pr////Ne6uuK3iyNX+yNX+yNX+yNX+yNX+yNX+tKXjSibT////nv9arI3SyNX+yNX+yNX+yNX+yNX+yNX+wMXy0OoL///////+7TI2wL3uyNX+yNX+yNX+yNX+yNX+yNX+uK3nLdqj////////////////////////Si7WtKXiyNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+pHXD///////////////////////////+qIXKxNH6yNX+yNX+yNX+yNX+yNX+yNX+sJ3bdpsb////ry96qInOyNX+yNX+yNX+yNX+yNX+yNX+wMXyzOYH///////+pIHGxNH6yNX+yNX+yNX+yNX+yNX+yNX+oHG/47fP////ancGsKHayNX+yNX+yNX+yNX+yNX+yNX+xM32tKXf///////////////////////////////////////////////8A////////////////////////////////////////
+////wl6Zry56sjV/sjV/sjV/sjV/sjV/sjV/sDJ9sjV/////////7M3fqiFysjV/sjV/sjV/sjV/sjV/sjV/sDF9sjV/////xmmgri15sjV/sjV/sjV/sjV/sjV/sjV/rSl31I+4////////1I63rSl3sjV/sjV/sjV/sjV/sjV/sjV/sTN+rCV0////////////////////////0ou1rSl4sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/qR1w////////////////////////4bDNqyV0sjV/sjV/sjV/sjV/sjV/sjV/sjV/qR5x9ebv////////qyR0sTN+sjV/sjV/sjV/sjV/sjV/sTR+qR5w+e/158DWqyR0sjV/sjV/sjV/sjV/sjV/sjV/sDF8tT+F////////897qqiBysjV/sjV/sjV/sjV/sjV/sjV/sjV/qiJz6cfb////////////////////////////////////////////AP///////////////////////////////////////////6kecLE0frI1f7I1f7I1f7I1f7I1f7I1f64recx6qv///////////6wmdbEzfrI1f7I1f7I1f7I1f7I1f7I1f6kfcfv0+KwndrEzfrI1f7I1f7I1f7I1f7I1f7I1f6kdcPXl7v///////+zM36sic7I1f7I1f7I1f7I1f7I1f7I1f7I1f6sjc+a+1f///////////////////9KLta0peLI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f6kdcP///////////////////////71Qj68ve7I1f7I1f7I1f7I1f7I1f7I1f7Eyfa8sef///////////8dto64sebI1f7I1f7I1f7I1f7I1f7I1f60od92mx8lypa8terI1f7I1f7I1f7I1f7I1f7I1f60pd9aTuv///////////6sjc7EzfrI1f7I1f7I1f7I1f7I1
+f7I1f68tesVon////////////////////////////////////////////wD////////////////////////////////////////ep8esJnWyNX+yNX+yNX+yNX+yNX+yNX+yNX+rJHTmvdT////////////HbqOuLHmyNX+yNX+yNX+yNX+yNX+yNX+wMHy/WJWvL3uyNX+yNX+yNX+yNX+yNX+yNX+wMXyzOIH///////////////+pHnCxNH6yNX+yNX+yNX+yNX+yNX+yNX+vLnrBXJf////////////////////Si7WtKXiyNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+pHXD////////////////////89vmpHnCxNH6yNX+yNX+yNX+yNX+yNX+yNX+uLHnHbKL////////////nv9arI3SyNX+yNX+yNX+yNX+yNX+yNX+wMXy9UpGyNX+xNH6yNX+yNX+yNX+yNX+yNX+yNX+oHG/36/L////////////AXJevLnqyNX+yNX+yNX+yNX+yNX+yNX+xNH6pH3H///////////////////////////////////////////8A////////////////////////////////////////uEWJsDB8sjV/sjV/sjV/sjV/sjV/sjV/sTR+qBxv/vz9////////////6MLYqyN0sjV/sjV/sjV/sjV/sjV/sjV/sjV/sDB8sjV/sjV/sjV/sjV/sjV/sjV/sjV/rSl304y2////////////////ukuNsC97sjV/sjV/sjV/sjV/sjV/sjV/sTR+qR5w////////////////////0ou1rSl4sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/qR1w////////////////////15e9rSh2sjV/sjV/sjV/sjV/sjV/sjV/sjV/rCZ136vK////////////////qiFysTR+sjV/sjV/
+sjV/sjV/sjV/sjV/sDF8sTR+sjV/sjV/sjV/sjV/sjV/sjV/sDF8tDyD////////////////2pzArSh2sjV/sjV/sjV/sjV/sjV/sjV/sjV/rCV14K/M////////////////////////////////////////AP////////////////////////////////////fq8qgdb7E0frI1f7I1f7I1f7I1f7I1f7I1f7AxfLQ7gv///////////////////6ogcbE0frI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f6kecPTi7P///////////////9WSuq0pd7I1f7I1f7I1f7I1f7I1f7I1f7I1f6wmdtylxf///////////////9KLta0peLI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f6kdcP///////////////////7M5gbAxfLI1f7I1f7I1f7I1f7I1f7I1f7I1f6kecPfs8v///////////////8Jgmq8terI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f60pd9WQuP////////////////Tj7akfcbI1f7I1f7I1f7I1f7I1f7I1f7I1f68ve7tPj////////////////////////////////////////wD////////////////////////////////////SirStKXeyNX+yNX+yNX+yNX+yNX+yNX+yNX+uK3jMeqv////////////////////EZZ2vLXqyNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+wMX2yNn/////////////////////u0+KqInOyNX+yNX+yNX+yNX+yNX+yNX+yNX+wMHy4RIj////////////////Wk7qtKXiyNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+p
+HXD////////////////04+2pHnCyNX+yNX+yNX+yNX+yNX+yNX+yNX+xMn2uLHn////////////////////jttCrJXSyNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+pHXD26PD///////////////////+sJnWxM36yNX+yNX+yNX+yNX+yNX+yNX+xNH6pHXD79fj///////////////////////////////////8A////////////////////////////////////sDF8sDJ9sjV/sjV/sjV/sjV/sjV/sjV/sjV/qyR05bnS////////////////////47XQqyV0sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/rSl40om0////////////////////////qR5wsTR+sjV/sjV/sjV/sjV/sjV/sjV/sTR+rSp4yG6iwFqWwFuXwl+ZuEWJsDJ9sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/ry57wV6ZwFuXwFuXwV6ZuUeKsDF8sjV/sjV/sjV/sjV/sjV/sjV/sjV/ri16xmmg////////////////////////qR1wsTR+sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sDF8tDqB////////////////////////w2Kbry16sjV/sjV/sjV/sjV/sjV/sjV/sjV/rSh31pa8////////////////////////////////////AP///////////////////////////////+7R4qogcbI1f7I1f7I1f7I1f7I1f7I1f7I1f7E0fqkdb/79/f///////////////////////6kecLE0frI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f6kecPLf6////////////////////////71R
+kK8ve7I1f7I1f7I1f7I1f7I1f7I1f7I1f7E0frEwe68ueq8ueq8uerAyfbI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f68ue68ueq8ueq8uerAxfLI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f6wmdeCtyv///////////////////////75WlK8ue7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f60pd9ONtv///////////////////////9uhw6wndrI1f7I1f7I1f7I1f7I1f7I1f7I1f7AxfLQ7gv///////////////////////////////////wD////////////////////////////////Ib6OuLHmyNX+yNX+yNX+yNX+yNX+yNX+yNX+wMXy2P4X///////////////////////////+/V5SvLnuyNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+wMXyzOID////////////////////////////VkrmtKXeyNX+yNX+yNX+yNX+yNX+yNX+yNX+xNX+zNH6xNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+oHXD68vb////////////////////////eqcisJnWyNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+xNH6pHnD36PD////////////////////////04uypH3GyNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+pHnDz3+r///////////////////////////////8A////////////////////////////////qiFysTN+sjV/sjV/sjV/sjV/sjV/sjV/sjV/rip4zoCu////////////////////
+////////4KzKrCZ1sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/rSl304y1////////////////////////////8NjmqiFysjV/sjV/sjV/sjV/sjV/sjV/sjV/sTV/szV/sTV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sTJ9sDB7/////////////////////////////vv8qR5wsTR+sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sDF8tDuC////////////////////////////////rip4sTN9sjV/sjV/sjV/sjV/sjV/sjV/sjV/rit4zn2s////////////////////////////////AP///////////////////////////+O30askdLI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f6skdOa/1v////////////////////////////77/KkdcLE0frI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f6kecPTj7f///////////////////////////////6ogcrE0frI1f7I1f7I1f7I1f7I1f7I1f7E1f7M1f7E1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f64sechwo////////////////////////////////7pJjLAwe7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f60pd9WRuf///////////////////////////////8Vnnq8terI1f7I1f7I1f7I1f7I1f7I1f7I1f7Ezfa4qd///////////////////////////////
+/wD///////////////////////////++VpOvLnuyNX+yNX+yNX+yNX+yNX+yNX+yNX+xNH6oHW/+/v7///////////////////////////////+8To6vL3uyNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+wMX2yNX////////////////////////////////////++VpOvLnuyNX+yNX+yNX+yNX+yNX+yNX+xNX+zNX+xNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+sJnXgrsv////////////////////////////////aoMKsJ3ayNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+xNH6pHnD25u/////////////////////////////////dpsasJ3ayNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+qInPpxdr///////////////////////////8A/////////////////////////Pn6qR1wsTR+sjV/sjV/sjV/sjV/sjV/sjV/sjV/sDF8tDyD////////////////////////////////////2p/CrCd2sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/rSl40om0////////////////////////////////////15W8rSh3sjV/sjV/sjV/sjV/sjV/sjV/sTV/szV/sTV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/qB1w+e/0////////////////////////////////+fD1qR1wsTR+sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sDF8sziB////////////
+////////////////////////9ebvqR9xsjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/ry16xWad////////////////////////////AP///////////////////////9eWvKsjdLAxfLAxfLAxfLAxfLAxfLAxfLAxfLAxfKwmdc+Cr/////////////////////////////////////vz96gabrAwfLAxfLAxfLAxfLAxfLAxfLAxfLAxfLAxfKgbb/Pg6////////////////////////////////////+/W5KkdcLAxfLAxfLAxfLAxfLAxfLAxfLAxfLExfLAxfLAxfLAxfLEzfbI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7AxfLAxfLAxfLAxfLAxfLAxfLAxfLAxfLAxfLAxfLAxfK8uerAxfP///////////////////////////////////////7ZAha4sebAxfLAxfLAxfLAxfLAxfLAxfLAxfLAxfKwlddOOt////////////////////////////////////////6wnda8ve7AxfLAxfLAxfLAxfLAxfLAxfLAxfLAwe6gbb////////////////////////////wD///////////////////////+9UJC2P4W3Q4i3Q4i3Q4i3Q4i3Q4i3Q4i3Q4i3Q4iyNn/pxtv///////////////////////////////////////+8To62QIa3Q4i3Q4i3Q4i3Q4i3Q4i3Q4i3Q4i2QYe3Qof///////////////////////////////////////////+yNH63Q4i3Q4i3Q4i3Q4i3Q4i3Q4i3Q4i4Q4i3Q4i3Q4i4RYm0OoKxM32yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+wMXy4Rom3Q4i3Q4i3Q4i3Q4i3Q4i3Q4i3Q4i3Q4i3Q4i3Q4i0PIPOfq3/
+///////////////////////////////////////Zmr6zOoK3Q4i3Q4i3Q4i3Q4i3Q4i3Q4i3Q4i3Q4ixM3704Ov////////////////////////////////////////LeKm1PYS3Q4i3Q4i3Q4i3Q4i3Q4i3Q4i3Q4i3Q4iyNX/itc////////////////////////8A////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////1pS6rSl4sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/qR1w////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////AP///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////9KL
+ta0peLI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f6kdcP///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wD////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////Si7WtKXiyNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+pHXD///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8A////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////0ou1rSl4sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/qR1w////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////AP///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////9GGsq0odrI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f6kdcP///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wD/////////////////////////////////////////////////////
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////itM6rJHStKXexM36yNX+yNX+yNX+yNX+yNX+yNX+yNX+pHXD///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8A/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////fv8zX6trCV1rSp4sTN+sjV/sjV/sjV/sjV/sjV/qR1w////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////AP////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////v3+cp0p6sjdK4reLE0frI1f7I1f7I1f6kdcP///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wD////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////47vTIb6SqInOuLHmxNH6yNX+pHXD/////////////////////////////////////////////////////////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8A////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////9ebvxGOcqiFyry16qBxv////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////AP////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////Th7L9YlaEJY///////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wD////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////qyd3+/v7///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8A////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////AP///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wD/////////////////////////////////////////////////////////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8A</ImageData>
+    </EmbeddedImage>
+  </EmbeddedImages>
+  <Language>en-US</Language>
+  <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
+  <rd:ReportUnitType>Inch</rd:ReportUnitType>
+  <rd:ReportID>4444b380-6a93-40e7-99c0-5aa73cea39ed</rd:ReportID>
+</Report>

@@ -1,0 +1,8 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RptDataSource xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" Name="PCDGBH">
+  <ConnectionProperties>
+    <Extension>OLEDB</Extension>
+    <ConnectString>Provider=OraOLEDB.Oracle.1;Data Source=PCDGBH</ConnectString>
+  </ConnectionProperties>
+  <DataSourceID>b624d085-7d9d-4092-b6fa-6adadf6d9713</DataSourceID>
+</RptDataSource>

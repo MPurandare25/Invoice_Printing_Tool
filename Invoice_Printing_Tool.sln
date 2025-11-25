@@ -1,0 +1,30 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 15
+VisualStudioVersion = 15.0.34320.172
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{F14B399A-7131-4C87-9E4B-1186C45EF12D}") = "Invoice_Printing_Tool", "Invoice_Printing_Tool\Invoice_Printing_Tool.rptproj", "{443DED37-0322-4A44-B4B3-8877965C4AB4}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Default = Debug|Default
+		DebugLocal|Default = DebugLocal|Default
+		Release|Default = Release|Default
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{443DED37-0322-4A44-B4B3-8877965C4AB4}.Debug|Default.ActiveCfg = Debug
+		{443DED37-0322-4A44-B4B3-8877965C4AB4}.Debug|Default.Build.0 = Debug
+		{443DED37-0322-4A44-B4B3-8877965C4AB4}.Debug|Default.Deploy.0 = Debug
+		{443DED37-0322-4A44-B4B3-8877965C4AB4}.DebugLocal|Default.ActiveCfg = DebugLocal
+		{443DED37-0322-4A44-B4B3-8877965C4AB4}.DebugLocal|Default.Build.0 = DebugLocal
+		{443DED37-0322-4A44-B4B3-8877965C4AB4}.Release|Default.ActiveCfg = Release
+		{443DED37-0322-4A44-B4B3-8877965C4AB4}.Release|Default.Build.0 = Release
+		{443DED37-0322-4A44-B4B3-8877965C4AB4}.Release|Default.Deploy.0 = Release
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {C2626F35-E6B2-4D00-86E6-0AC74F7A48EC}
+	EndGlobalSection
+EndGlobal

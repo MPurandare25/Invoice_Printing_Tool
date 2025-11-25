@@ -1,0 +1,8 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RptDataSource xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" Name="DCDGTW">
+  <ConnectionProperties>
+    <Extension>OLEDB</Extension>
+    <ConnectString>Provider=OraOLEDB.Oracle.1;Data Source=DCDGTW</ConnectString>
+  </ConnectionProperties>
+  <DataSourceID>fac2dfd9-2edf-440d-a8a2-484e4b3ea1cf</DataSourceID>
+</RptDataSource>

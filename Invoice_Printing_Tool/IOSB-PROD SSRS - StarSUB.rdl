@@ -1,0 +1,201 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources>
+    <DataSource Name="DCDGNL">
+      <ConnectionProperties>
+        <DataProvider>OLEDB</DataProvider>
+        <ConnectString>Provider=OraOLEDB.Oracle.1;Data Source=PCDGNL</ConnectString>
+      </ConnectionProperties>
+      <rd:SecurityType>DataBase</rd:SecurityType>
+      <rd:DataSourceID>34dab0e8-7edc-4a6d-91db-0ce1e0b00f20</rd:DataSourceID>
+    </DataSource>
+  </DataSources>
+  <DataSets>
+    <DataSet Name="CAC">
+      <Query>
+        <DataSourceName>DCDGNL</DataSourceName>
+        <QueryParameters>
+          <QueryParameter Name="?">
+            <Value>=Parameters!Parameter1.Value</Value>
+          </QueryParameter>
+        </QueryParameters>
+        <CommandText>WITH OrderedInvoices AS (
+    SELECT 
+        DISTINCT cac_invoiceno, 
+        cac_sequenceno, 
+        cac_clientpaymentstatus, 
+        cac_sequencetype, 
+        cac_tranident, 
+        cac_invoicedate,
+        ROW_NUMBER() OVER (ORDER BY cac_sequenceno ASC) AS row_num
+    FROM 
+        cac_client_accounting_file 
+    WHERE  
+        cac_sequenceno &lt;&gt; '000000'  
+        AND cac_invoiceno = ?
+        and cac_tranident &lt;&gt; 'J'
+)
+SELECT 
+    cac_invoiceno, 
+    cac_sequenceno, 
+    cac_clientpaymentstatus, 
+    cac_sequencetype, 
+    cac_tranident, 
+    cac_invoicedate
+FROM 
+    OrderedInvoices
+WHERE 
+    row_num = 1</CommandText>
+        <rd:UseGenericDesigner>true</rd:UseGenericDesigner>
+      </Query>
+      <Fields>
+        <Field Name="TYPEANDNO">
+          <Value>=Fields!CAC_INVOICENO.Value &amp; " " &amp; Fields!CAC_SEQUENCETYPE.Value</Value>
+        </Field>
+        <Field Name="CAC_INVOICENO">
+          <DataField>CAC_INVOICENO</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="Star">
+          <Value>=Switch(
+    Fields!CAC_SEQUENCETYPE.Value = "A", "A",
+    Fields!CAC_SEQUENCETYPE.Value = "P", "P",
+    Fields!CAC_SEQUENCETYPE.Value = "D", "D"
+)</Value>
+        </Field>
+        <Field Name="CAC_SEQUENCENO">
+          <DataField>CAC_SEQUENCENO</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="CAC_CLIENTPAYMENTSTATUS">
+          <DataField>CAC_CLIENTPAYMENTSTATUS</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="CAC_SEQUENCETYPE">
+          <DataField>CAC_SEQUENCETYPE</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="CAC_TRANIDENT">
+          <DataField>CAC_TRANIDENT</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="CAC_INVOICEDATE">
+          <DataField>CAC_INVOICEDATE</DataField>
+          <rd:TypeName>System.DateTime</rd:TypeName>
+        </Field>
+      </Fields>
+    </DataSet>
+  </DataSets>
+  <ReportSections>
+    <ReportSection>
+      <Body>
+        <ReportItems>
+          <Tablix Name="Tablix2">
+            <TablixBody>
+              <TablixColumns>
+                <TablixColumn>
+                  <Width>10.7125mm</Width>
+                </TablixColumn>
+              </TablixColumns>
+              <TablixRows>
+                <TablixRow>
+                  <Height>6mm</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Star">
+                          <CanShrink>true</CanShrink>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!Star.Value</Value>
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Star</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                  </TablixCells>
+                </TablixRow>
+              </TablixRows>
+            </TablixBody>
+            <TablixColumnHierarchy>
+              <TablixMembers>
+                <TablixMember />
+              </TablixMembers>
+            </TablixColumnHierarchy>
+            <TablixRowHierarchy>
+              <TablixMembers>
+                <TablixMember>
+                  <Group Name="Details" />
+                </TablixMember>
+              </TablixMembers>
+            </TablixRowHierarchy>
+            <DataSetName>CAC</DataSetName>
+            <Top>0mm</Top>
+            <Left>0mm</Left>
+            <Height>6mm</Height>
+            <Width>10.7125mm</Width>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+            </Style>
+          </Tablix>
+        </ReportItems>
+        <Height>6mm</Height>
+        <Style>
+          <Border>
+            <Style>None</Style>
+          </Border>
+        </Style>
+      </Body>
+      <Width>10.7125mm</Width>
+      <Page>
+        <LeftMargin>25.4mm</LeftMargin>
+        <RightMargin>25.4mm</RightMargin>
+        <TopMargin>25.4mm</TopMargin>
+        <BottomMargin>25.4mm</BottomMargin>
+        <Style />
+      </Page>
+    </ReportSection>
+  </ReportSections>
+  <ReportParameters>
+    <ReportParameter Name="Parameter1">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <DataSetReference>
+          <DataSetName>CAC</DataSetName>
+          <ValueField>CAC_INVOICENO</ValueField>
+        </DataSetReference>
+      </DefaultValue>
+      <Prompt>Parameter1</Prompt>
+    </ReportParameter>
+  </ReportParameters>
+  <ReportParametersLayout>
+    <GridLayoutDefinition>
+      <NumberOfColumns>1</NumberOfColumns>
+      <NumberOfRows>1</NumberOfRows>
+      <CellDefinitions>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>0</RowIndex>
+          <ParameterName>Parameter1</ParameterName>
+        </CellDefinition>
+      </CellDefinitions>
+    </GridLayoutDefinition>
+  </ReportParametersLayout>
+  <rd:ReportUnitType>Mm</rd:ReportUnitType>
+  <rd:ReportID>9047d783-f79e-4c2d-a597-5780bb4de7af</rd:ReportID>
+</Report>

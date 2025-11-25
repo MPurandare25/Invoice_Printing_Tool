@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
+    <FullPath>Debug</FullPath>
+    <OutputPath>bin\Debug</OutputPath>
+    <ErrorLevel>2</ErrorLevel>
+    <OverwriteDatasets>False</OverwriteDatasets>
+    <OverwriteDataSources>False</OverwriteDataSources>
+    <TargetServerVersion>SSRS2016</TargetServerVersion>
+    <Platform>Win32</Platform>
+    <TargetReportFolder>iCreate_BatchProcess</TargetReportFolder>
+    <TargetDatasetFolder>Datasets</TargetDatasetFolder>
+    <TargetDatasourceFolder>Data Sources</TargetDatasourceFolder>
+    <TargetReportPartFolder>Report Parts</TargetReportPartFolder>
+    <TargetServerURL>http://cb-dbiaz004102d/ReportServer</TargetServerURL>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'DebugLocal' ">
+    <FullPath>DebugLocal</FullPath>
+    <OutputPath>bin\DebugLocal</OutputPath>
+    <ErrorLevel>2</ErrorLevel>
+    <OverwriteDatasets>False</OverwriteDatasets>
+    <OverwriteDataSources>False</OverwriteDataSources>
+    <TargetServerVersion>SSRS2016</TargetServerVersion>
+    <Platform>Win32</Platform>
+    <TargetReportFolder>Invoice_Printing_Tool</TargetReportFolder>
+    <TargetDatasetFolder>Datasets</TargetDatasetFolder>
+    <TargetDatasourceFolder>Data Sources</TargetDatasourceFolder>
+    <TargetReportPartFolder>Report Parts</TargetReportPartFolder>
+    <TargetServerURL>http://localhost/reportserver</TargetServerURL>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
+    <FullPath>Release</FullPath>
+    <OutputPath>bin\Release</OutputPath>
+    <ErrorLevel>2</ErrorLevel>
+    <OverwriteDatasets>False</OverwriteDatasets>
+    <OverwriteDataSources>False</OverwriteDataSources>
+    <TargetServerVersion>SSRS2016</TargetServerVersion>
+    <Platform>Win32</Platform>
+    <TargetReportFolder>Invoice_Printing_Tool</TargetReportFolder>
+    <TargetDatasetFolder>Datasets</TargetDatasetFolder>
+    <TargetDatasourceFolder>Data Sources</TargetDatasourceFolder>
+    <TargetReportPartFolder>Report Parts</TargetReportPartFolder>
+    <TargetServerURL>http://localhost/reportserver</TargetServerURL>
+  </PropertyGroup>
+  <PropertyGroup>
+    <State>$base64$PFNvdXJjZUNvbnRyb2xJbmZvIHhtbG5zOnhzZD0iaHR0cDovL3d3dy53My5vcmcvMjAwMS9YTUxTY2hlbWEiIHhtbG5zOnhzaT0iaHR0cDovL3d3dy53My5vcmcvMjAwMS9YTUxTY2hlbWEtaW5zdGFuY2UiIHhtbG5zOmRkbDI9Imh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vYW5hbHlzaXNzZXJ2aWNlcy8yMDAzL2VuZ2luZS8yIiB4bWxuczpkZGwyXzI9Imh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vYW5hbHlzaXNzZXJ2aWNlcy8yMDAzL2VuZ2luZS8yLzIiIHhtbG5zOmRkbDEwMF8xMDA9Imh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vYW5hbHlzaXNzZXJ2aWNlcy8yMDA4L2VuZ2luZS8xMDAvMTAwIiB4bWxuczpkZGwyMDA9Imh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vYW5hbHlzaXNzZXJ2aWNlcy8yMDEwL2VuZ2luZS8yMDAiIHhtbG5zOmRkbDIwMF8yMDA9Imh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vYW5hbHlzaXNzZXJ2aWNlcy8yMDEwL2VuZ2luZS8yMDAvMjAwIiB4bWxuczpkZGwzMDA9Imh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vYW5hbHlzaXNzZXJ2aWNlcy8yMDExL2VuZ2luZS8zMDAiIHhtbG5zOmRkbDMwMF8zMDA9Imh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vYW5hbHlzaXNzZXJ2aWNlcy8yMDExL2VuZ2luZS8zMDAvMzAwIiB4bWxuczpkZGw0MDA9Imh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vYW5hbHlzaXNzZXJ2aWNlcy8yMDEyL2VuZ2luZS80MDAiIHhtbG5zOmRkbDQwMF80MDA9Imh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vYW5hbHlzaXNzZXJ2aWNlcy8yMDEyL2VuZ2luZS80MDAvNDAwIiB4bWxuczpkZGw1MDA9Imh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vYW5hbHlzaXNzZXJ2aWNlcy8yMDEzL2VuZ2luZS81MDAiIHhtbG5zOmRkbDUwMF81MDA9Imh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vYW5hbHlzaXNzZXJ2aWNlcy8yMDEzL2VuZ2luZS81MDAvNTAwIiB4bWxuczpkd2Q9Imh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vRGF0YVdhcmVob3VzZS9EZXNpZ25lci8xLjAiPg0KICA8RW5hYmxlZD5mYWxzZTwvRW5hYmxlZD4NCiAgPFByb2plY3ROYW1lPjwvUHJvamVjdE5hbWU+DQogIDxBdXhQYXRoPjwvQXV4UGF0aD4NCiAgPExvY2FsUGF0aD48L0xvY2FsUGF0aD4NCiAgPFByb3ZpZGVyPjwvUHJvdmlkZXI+DQo8L1NvdXJjZUNvbnRyb2xJbmZvPg==</State>
+    <DataSources>@(DataSource)</DataSources>
+    <DataSets>@(DataSet)</DataSets>
+    <Reports>@(Report)</Reports>
+  </PropertyGroup>
+  <ItemGroup>
+    <DataSource Include="BudgetForecast.rds" />
+    <DataSource Include="DBA_USER.rds" />
+    <DataSource Include="DCDGAE.rds" />
+    <DataSource Include="DCDGAU.rds" />
+    <DataSource Include="DCDGBH.rds" />
+    <DataSource Include="DCDGFI.rds" />
+    <DataSource Include="DCDGNL.rds" />
+    <DataSource Include="DCDGRI.rds" />
+    <DataSource Include="DCDGSAW.rds" />
+    <DataSource Include="DCDGSE.rds" />
+    <DataSource Include="DCDGSG.rds" />
+    <DataSource Include="DCDGTW.rds" />
+    <DataSource Include="PCDG.rds" />
+    <DataSource Include="PCDGFI.rds" />
+    <DataSource Include="PCDGNL.rds" />
+    <DataSource Include="PCDGRI.rds" />
+    <DataSource Include="PCDGSE.rds" />
+    <DataSource Include="PCDGUAE.rds" />
+    <DataSource Include="REPORTSERVERW1.rds" />
+    <DataSource Include="W1_Translator.rds" />
+  </ItemGroup>
+  <ItemGroup>
+    <Report Include="AU_SSRS_Cloud_Testing_Dev.rdl" />
+    <Report Include="CAD_AU_Sub.rdl" />
+    <Report Include="Client_Statment_Inquiry_SOA_AUNZ.rdl" />
+    <Report Include="Client_Statment_Inquiry_SOA_AUNZ_30092024.rdl" />
+    <Report Include="DIRECTBILLED_Debit_Note_TW.rdl" />
+    <Report Include="DirectBilled_DN_CN_UAE_CLT.rdl" />
+    <Report Include="DirectBilled_DN_CN_UAE_INS.rdl" />
+    <Report Include="eGlobalInsurerClosing_Generic_PDF.rdl" />
+    <Report Include="eGlobalInsurerClosing_Generic_PDF_NZ.rdl" />
+    <Report Include="eGlobalInsurerClosing_Generic_PDF_NZ_old.rdl" />
+    <Report Include="eGlobalInvoice_Generic_PDF_FE.rdl" />
+    <Report Include="eGlobalInvoice_Generic_PDF_FE_NZ.rdl" />
+    <Report Include="FailedSubscriptions.rdl" />
+    <Report Include="Fee_Debit_Note_TW.rdl" />
+    <Report Include="Fee_Invoice_Abroad_FI.rdl" />
+    <Report Include="Finmar_AU.rdl" />
+    <Report Include="IncomebyDepartmentandClient_SR_Dept_AU.rdl" />
+    <Report Include="IncomebyDepartmentandClient_SR_Dept_AU_Inv.rdl" />
+    <Report Include="Insurer_Transaction_Listing.rdl" />
+    <Report Include="Interest Wording FAC Closing Template.rdl" />
+    <Report Include="Interest Wording FAC Invoice Template.rdl" />
+    <Report Include="IOSB SSRS Star.rdl" />
+    <Report Include="IOSB-PROD SSRS - StarSUB.rdl" />
+    <Report Include="MonthlyIncomeAnalysis_detailed_yeartoend.rdl" />
+    <Report Include="Network_Fee_Invoice_FI.rdl" />
+    <Report Include="NL_MultilineInvoiceCRDR.rdl" />
+    <Report Include="NL_MultilineInvoiceCRDR_bkup_28012025.rdl" />
+    <Report Include="NL_MultilineInvoiceCRDR_N.rdl" />
+    <Report Include="NL_PaymentOrder_CR.rdl" />
+    <Report Include="NL_PaymentOrder_CR_bkup_28012025.rdl" />
+    <Report Include="NL_PaymentOrder_CR_N.rdl" />
+    <Report Include="Normal DN_CN_HK.rdl" />
+    <Report Include="Normal DN_CN_SG.rdl" />
+    <Report Include="Normal_Credit_Note_FI.rdl" />
+    <Report Include="Normal_Debit_Note_TW.rdl" />
+    <Report Include="Normal_DN_CN_BH.rdl" />
+    <Report Include="Normal_DN_CN_UAE.rdl" />
+    <Report Include="Normal_Fee_FI_Credit_ VAT.rdl" />
+    <Report Include="Normal_Fee_FI_Credit_ VAT_Multi_Lang.rdl" />
+    <Report Include="Normal_Fee_FI_Credit_ VAT_New.rdl" />
+    <Report Include="Normal_Fee_FI_exc_ VAT.rdl" />
+    <Report Include="Normal_Fee_FI_exc_ VAT_New.rdl" />
+    <Report Include="Normal_Multiclient_Invoice_FI.rdl" />
+    <Report Include="Normal_PremiumDNCN_FI.rdl" />
+    <Report Include="Normal_Premium_FI.rdl" />
+    <Report Include="Normal_Premium_FI_01022024.rdl" />
+    <Report Include="Ops_ClaimsExperienceDetails_New.rdl" />
+    <Report Include="Premium_Invoice_BH.rdl" />
+    <Report Include="SanctionsCheckeGlobalNL.rdl" />
+    <Report Include="SOA_Automation.rdl" />
+    <Report Include="SOA_Automation_AU.rdl" />
+    <Report Include="Sweden_CINV_EN_58.rdl" />
+    <Report Include="Sweden_CINV_EN_59.rdl" />
+    <Report Include="SWEDEN_CINV_SV_71_FEEInvoice.rdl" />
+    <Report Include="SWEDEN_CINV_SV_71_PREMIUMInvoice.rdl" />
+    <Report Include="Sweden_PFEEC_SV_65.rdl" />
+    <Report Include="Sweden_PINV_EN_70.rdl" />
+    <Report Include="TAX_Invoice_BH.rdl" />
+    <Report Include="TAX_Invoice_BH_Backup.rdl" />
+    <Report Include="TAX_Invoice_INS_BH.rdl" />
+    <Report Include="Unreleased_Instalment_Income_Report_AU.rdl" />
+    <Report Include="VAT_FEE_DNCN_UAE.rdl" />
+    <Report Include="VAT_TAX_INVOICE_UAE.rdl" />
+  </ItemGroup>
+  <Import Project="$(MSBuildExtensionsPath)\Reporting Services\Microsoft.ReportingServices.MSBuilder.targets" />
+</Project>

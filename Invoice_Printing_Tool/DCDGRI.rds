@@ -1,0 +1,8 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RptDataSource xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" Name="DCDGRI">
+  <ConnectionProperties>
+    <Extension>OLEDB</Extension>
+    <ConnectString>Provider=OraOLEDB.Oracle.1;Data Source=DCDGRI</ConnectString>
+  </ConnectionProperties>
+  <DataSourceID>0ba94b08-5582-4317-b216-a6892d127a5d</DataSourceID>
+</RptDataSource>

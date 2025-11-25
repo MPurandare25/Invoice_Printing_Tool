@@ -1,0 +1,2703 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Report MustUnderstand="df" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns:df="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition/defaultfontfamily">
+  <df:DefaultFontFamily>Segoe UI</df:DefaultFontFamily>
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources>
+    <DataSource Name="DataSource1">
+      <DataSourceReference>DCDGAU</DataSourceReference>
+      <rd:SecurityType>None</rd:SecurityType>
+      <rd:DataSourceID>ba44b0e9-0d6a-46c7-ac7a-a168e403ec7c</rd:DataSourceID>
+    </DataSource>
+  </DataSources>
+  <DataSets>
+    <DataSet Name="Dataset">
+      <Query>
+        <DataSourceName>DataSource1</DataSourceName>
+        <CommandText>=" SELECT DISTINCT "
+&amp; "    BCH.BCH_FULLNAME, "
+&amp; "    BCH.BCH_PHONE,  " 
+&amp; "    COY.COY_ICO_NUMBER, "
+&amp; "    CASE  "
+&amp; "        WHEN BCH.BCH_STREETADDR1 IS NULL THEN BCH.BCH_ADDR1  "
+&amp; "        ELSE BCH.BCH_STREETADDR1 " 
+&amp; "    END BCH_STREETADDR1, "
+&amp; "    CASE  "
+&amp; "        WHEN BCH.BCH_STREETADDR2 IS NULL THEN BCH.BCH_ADDR2 " 
+&amp; "        ELSE BCH.BCH_STREETADDR2 " 
+&amp; "    END BCH_STREETADDR2, "
+&amp; "    CASE  "
+&amp; "        WHEN BCH.BCH_STREETADDR3 IS NULL THEN BCH.BCH_ADDR3  "
+&amp; "        ELSE BCH.BCH_STREETADDR3 " 
+&amp; "    END BCH_STREETADDR3, "
+&amp; "    CASE  "
+&amp; "        WHEN BCH.BCH_STREETADDR4 IS NULL THEN BCH.BCH_ADDR4  "
+&amp; "        ELSE BCH.BCH_STREETADDR4 " 
+&amp; "    END BCH_STREETADDR4, "
+&amp; "    CASE " 
+&amp; "        WHEN BCH.BCH_STREETPOSTALCODE IS NULL THEN BCH.BCH_POSTALCODE " 
+&amp; "        ELSE BCH.BCH_STREETPOSTALCODE  "
+&amp; "    END BCH_STREETPOSTALCODE, "
+&amp; "    CASE  "
+&amp; "        WHEN BCH.BCH_STREETSTATE IS NULL THEN BCH.BCH_POSTALSTATE  "
+&amp; "        ELSE BCH.BCH_STREETSTATE " 
+&amp; "    END BCH_STREETSTATE, "
+&amp; "    BCH.BCH_FAX, "  
+&amp; "    BCH.BCH_OTHERDOCNAME3, "  
+&amp; "    IBO.IBO_NAME, "  
+&amp; "    IBO.IBO_ADDR1, "  
+&amp; "    IBO.IBO_ADDR2, "  
+&amp; "    IBO.IBO_ADDR3, "  
+&amp; "    IBO.IBO_ADDR4, "  
+&amp; "    IBO.IBO_POSTALCODE, " 
+&amp; "    TRIM(regexp_replace(CASE  "
+&amp; "        WHEN PLY.PLY_STATEMENTDESC IS NOT NULL THEN PLY.PLY_STATEMENTDESC " 
+&amp; "        WHEN PLY.PLY_STATEMENTDESC IS NULL AND CAC.CAC_COMMENTS IS NOT NULL THEN CAC.CAC_COMMENTS "   
+&amp; "    END, '\s+', ' ')) AS Transaction_Description, "
+&amp; "    PLY.PLY_COMPANY, "
+&amp; "    PLY.PLY_DEPARTMENT, "
+&amp; "    PLY.PLY_BRANCH, "  
+&amp; "    PLY.PLY_CLIENTNUMBER, "
+&amp; "    PLY.PLY_COVERNUMBER, "  
+&amp; "    PLY.PLY_VERNO, "  
+&amp; "    PLY.PLY_COMPANY || '-' || PLY.PLY_BRANCH || '-' || PLY.PLY_CLIENTNUMBER AS Client_No, "  
+&amp; "    PLY.PLY_COVERNUMBER || '/' || PLY.PLY_VERNO AS Cover_Ver, " 
+&amp; "    PLY.PLY_INVOICEDATE, "  
+&amp; "    PLY.PLY_BILLINGCURRRATE, "  
+&amp; "    IBO.IBO_GSTREGNO, "  
+&amp; "    NVL(PLY.PLY_BRIEFTRANSDESC,PAI.PAI_NAME) AS PLY_BRIEFTRANSDESC, "  
+&amp; "    CLI.CLI_ADDRESSEE, "
+&amp; "    CLI.CLI_DEPARTMENT, "
+&amp; "    CLI.CLI_NAME, " 
+&amp; "    CLI.CLI_STREETLINE1, " 
+&amp; "    CLI.CLI_STREETLINE2, " 
+&amp; "    CLI.CLI_STREETLINE3, " 
+&amp; "    CLI.CLI_STREETLINE4, " 
+&amp; "    CLI.CLI_STREETPOSTCODE, " 
+&amp; "    CLI.CLI_POSTALLINE1, "  
+&amp; "    CLI.CLI_POSTALLINE2, "  
+&amp; "    CLI.CLI_POSTALLINE3, "  
+&amp; "    CLI.CLI_POSTALLINE4, "  
+&amp; "    CLI.CLI_POSTALSTATE, " 
+&amp; "    CLI.CLI_POSTALPOSTCODE,  " 
+&amp; "    CLI.CLI_COMPANYREGNO, "
+&amp; "    CASE " 
+&amp; "        WHEN IHO.IHO_ADDR1 IS NOT NULL THEN IHO.IHO_ADDR1 "  
+&amp; "        WHEN IHO.IHO_ADDR1 IS NULL AND IHO.IHO_ADDR2 IS NOT NULL THEN IHO.IHO_ADDR2  " 
+&amp; "        WHEN IHO.IHO_ADDR1 IS NULL AND IHO.IHO_ADDR2 IS NULL THEN IHO.IHO_ADDR3 || ' ' || IHO.IHO_ADDR4  "
+&amp; "    END AS IHO_ADDR1, "  
+&amp; "    CASE " 
+&amp; "        WHEN IHO.IHO_ADDR1 IS NOT NULL AND IHO.IHO_ADDR2 IS NOT NULL THEN IHO.IHO_ADDR2  "  
+&amp; "        WHEN IHO.IHO_ADDR1 IS NOT NULL AND IHO.IHO_ADDR2 IS NULL THEN IHO.IHO_ADDR3 || ' ' || IHO.IHO_ADDR4 " 
+&amp; "    END AS IHO_ADDR2, "  
+&amp; "    CASE  "
+&amp; "        WHEN IHO.IHO_ADDR1 IS NOT NULL AND IHO.IHO_ADDR2 IS NOT NULL AND IHO.IHO_ADDR3 IS NOT NULL THEN IHO.IHO_ADDR3 "   
+&amp; "        WHEN IHO.IHO_ADDR1 IS NOT NULL AND IHO.IHO_ADDR2 IS NOT NULL AND IHO.IHO_ADDR3 IS NULL THEN IHO.IHO_ADDR4 "  
+&amp; "    END AS IHO_ADDR3,  " 
+&amp; "    CASE  "
+&amp; "        WHEN IHO.IHO_ADDR1 IS NOT NULL AND IHO.IHO_ADDR2 IS NOT NULL AND IHO.IHO_ADDR3 IS NOT NULL THEN IHO.IHO_ADDR4 "  
+&amp; "    END AS IHO_ADDR4,   "
+&amp; "    IHO.IHO_POSTALCODE, "  
+&amp; "    IHO.IHO_STATE, "  
+&amp; "    PLY.PLY_LastRenDate, "  
+&amp; "    PLY.PLY_EXPIRYDATE, "  
+&amp; "    IAC.IAC_NOMINALPROPORTION, "  
+&amp; "    IAC.IAC_REINSURANCEORDER, " 
+&amp; "    IAC.IAC_TERMSOFTRADEDATE, "
+&amp; "    PLY.PLY_STATEMENTDESC, "
+&amp; "    PLY.PLY_BillingCurr, "  
+&amp; "    PLY.PLY_TOTGROSSPREM, "  
+&amp; "    PLY.PLY_T_COYPREM, " 
+&amp; "    (PLY.PLY_T_CEQUAKE * -1) AS PLY_T_CEQUAKE, " 
+&amp; "    PLY.PLY_T_LEVIESB, " 
+&amp; "    PLY.PLY_T_LEVIESA, " 
+&amp; "    PLY.PLY_T_CLIDISC,  "
+&amp; "    PLY.PLY_T_GSTPREM, " 
+&amp; "    PLY.PLY_T_DUEBYCLIENT,  "
+&amp; "    PLY.PLY_PAYMENTDETAIL, "
+&amp; "    CAC.CAC_COMPANY AS COMPANY, " 
+&amp; "    CAC.CAC_BRANCH AS BRANCH,  "
+&amp; "    CLI.CLI_GROUPCODE AS GROUPCODE, "
+&amp; "    (SELECT TBL.TBL_FULLNAME FROM REPORT_AU.TBL_TABLES TBL WHERE TBL.TBL_TYPE='GRP' AND TBL.TBL_CODE = CLI_GROUPCODE) AS GROUPNAME,  "
+&amp; "    CAC.CAC_CLIENTNUMBER AS CLIENTNUMBER, "
+&amp; "    CLI.CLI_NAME AS CLIENTNAME, "
+&amp; "    CLI.CLI_SALUTATION AS SALUTATION,  "
+&amp; "    CLI.CLI_EMAILADDRESS AS EMAILADDRESS , "  
+&amp; "    CAC.CAC_COVERNUMBER AS COVERNUMBER, " 
+&amp; "    CAC.CAC_VERNO AS VERNO, "
+&amp; "    CAC.CAC_EFFDATE, "
+&amp; "    USR1.USR_NAME,  "
+&amp; "    PLY.PLY_USERIDSERV AS POLSERVICERID,  "
+&amp; "    PLY.PLY_DEPARTMENT AS PLYDEPARTMENT, "
+&amp; "    USR.USR_NAME AS CLISERVICER, " 
+&amp; "    CLI.CLI_USERIDSERV AS CLISERVICERID,  "
+&amp; "    CLI.CLI_DEPARTMENT AS CLIDEPARTMENT, "
+&amp; "    PLY.PLY_TRANIDENT || PLY.PLY_INVOICENO AS PLY_INVOICENO, "
+&amp; "    CAC.CAC_TRANIDENT || CAC.CAC_INVOICENO AS INVOICENO, "
+&amp; "    CAC.CAC_INVOICEDATE AS INVOICEDATE, "
+&amp; "    CAC.CAC_COVERNUMBER || '/' || CAC.CAC_VERNO AS CAC_Cover_Ver, "
+&amp; "    CAC.CAC_TOTALDUE AS TOTALDUE, "
+&amp; "    CAC.CAC_EFFDATE AS EFFDATE, " 
+&amp; "    CAC.CAC_PAYMENTDATE AS PAYMENTDATE, "
+&amp; "    CAC.CAC_PIFSTATUS AS PIFSTATUS, " 
+&amp; "    CAC.CAC_CURRENCYCODE AS CURRENCY, "
+&amp; "    CAC.CAC_TOTALDUE AS TOTALDUE, "
+&amp; "    CAC.CAC_TOTALDUE + CAC.CAC_PAIDTODATE AS BALANCE, "
+&amp; "    TRUNC(SYSDATE) - CAC.CAC_INVOICEDATE AS AGE_BYINVOICE, "
+&amp; "    CAC.CAC_COMMENTS AS COMMENTS , " 
+&amp; "    CASE  "
+&amp; "        WHEN (TRUNC(SYSDATE) - CAC.CAC_EFFDATE)=31 THEN 30 " 
+&amp; "        ELSE TRUNC(SYSDATE) - CAC.CAC_EFFDATE  "
+&amp; "    END AS AGE_BYEFFDATE, "
+&amp; "    '' AS TPBCODE, "
+&amp; "    '' AS TPBFULLNAME, "
+&amp; "    USR.USR_BRANCH, "
+&amp; "    USR.USR_DEPARTMENT, "
+&amp; "    TRUNC(SYSDATE) - ( "
+&amp; "        CASE  "
+&amp; "            WHEN CAC.CAC_EFFDATE &gt; CAC.CAC_INVOICEDATE THEN CAC.CAC_EFFDATE "  
+&amp; "            WHEN CAC.CAC_INVOICEDATE &gt; CAC.CAC_EFFDATE THEN CAC.CAC_INVOICEDATE  "
+&amp; "            WHEN CAC.CAC_EFFDATE IS NULL THEN CAC.CAC_INVOICEDATE " 
+&amp; "            WHEN CAC.CAC_INVOICEDATE IS NULL THEN CAC.CAC_EFFDATE  " 
+&amp; "            WHEN CAC.CAC_INVOICEDATE = CAC.CAC_EFFDATE THEN CAC.CAC_INVOICEDATE " 
+&amp; "        END  "
+&amp; "    ) AS AGE_BYINCOMEDATE, "
+&amp; "    ( "
+&amp; "        CASE  "
+&amp; "            WHEN CAC.CAC_EFFDATE &gt; CAC.CAC_INVOICEDATE THEN CAC.CAC_EFFDATE  "   
+&amp; "            WHEN CAC.CAC_INVOICEDATE &gt; CAC.CAC_EFFDATE THEN CAC.CAC_INVOICEDATE  "
+&amp; "           WHEN CAC.CAC_EFFDATE IS NULL THEN CAC.CAC_INVOICEDATE  " 
+&amp; "            WHEN CAC.CAC_INVOICEDATE IS NULL THEN CAC.CAC_EFFDATE  " 
+&amp; "            WHEN CAC.CAC_INVOICEDATE = CAC.CAC_EFFDATE THEN CAC.CAC_INVOICEDATE  "  
+&amp; "        END " 
+&amp; "    ) AS INCOMEDATE,  "
+&amp; "    PLY.PLY_RISKCODE,  "
+&amp; "    Replace(TO_CHAR(SYSDATE, 'dd-Month-yy') ,' -','-')  AS As_At  "
+&amp; "FROM REPORT_AU.CAC_CLIENT_ACCOUNTING_FILE CAC "
+&amp; "JOIN REPORT_AU.CLI_CLIENT CLI  "
+&amp; "    ON CAC.CAC_CLIENTNUMBER = CLI.CLI_CLIENTNUMBER " 
+&amp; "    AND CAC.CAC_COMPANY = CLI.CLI_COMPANY "
+&amp; "    AND CAC.CAC_BRANCH = CLI.CLI_BRANCH "
+&amp; "LEFT JOIN REPORT_AU.USR_USER USR  "
+&amp; "    ON CLI.CLI_USERIDSERV = USR.USR_USERID "
+&amp; "LEFT JOIN REPORT_AU.PLY_POLICY PLY  "
+&amp; "    ON CAC.CAC_TRANIDENT = PLY.PLY_TRANIDENT " 
+&amp; "    AND CAC.CAC_INVOICENO = PLY.PLY_INVOICENO "
+&amp; "LEFT JOIN REPORT_AU.USR_USER USR1  "
+&amp; "    ON PLY.PLY_USERIDSERV = USR1.USR_USERID "
+&amp; "LEFT JOIN REPORT_AU.IAC_INSURERSONPOLICY IAC " 
+&amp; "    ON PLY.PLY_COVERNUMBER = IAC.IAC_COVERNUMBER " 
+&amp; "    AND PLY.PLY_VERNO = IAC.IAC_VERNO AND IAC_INSTYPE=0 " 
+&amp; "LEFT JOIN REPORT_AU.IBO_INSURERBRANCH IBO  "
+&amp; "    ON IAC.IAC_INSCODE = IBO.IBO_CODE  "
+&amp; "    AND IAC.IAC_INSBRANCH = IBO.IBO_BRANCH "
+&amp; "LEFT JOIN REPORT_AU.IHO_INSURER IHO  "
+&amp; "   ON IAC.IAC_INSCODE = IHO.IHO_CODE "
+&amp; "LEFT JOIN REPORT_AU.BCH_BRANCH BCH  "
+&amp; "    ON CLI.CLI_COMPANY = BCH.BCH_COMPANY  "
+&amp; "    AND CLI.CLI_BRANCH = BCH.BCH_CODE "
+&amp; "LEFT JOIN REPORT_AU.RI_RISK RI  "
+&amp; "    ON PLY.PLY_RISKCODE = RI.RI_CODE "
+&amp; "LEFT JOIN REPORT_AU.PAI_ADDITIONALINSUREDS PAI " 
+&amp; "    ON PLY.PLY_COVERNUMBER = PAI.PAI_COVERNUMBER  "
+&amp; "    AND PLY.PLY_VERNO = PAI.PAI_VERNO "
+&amp; "LEFT JOIN REPORT_AU.COY_COMPANY COY  "
+&amp; "    ON PLY.PLY_COMPANY = COY.COY_CODE "
+&amp; iif(Parameters!ClientNo.Value="",""," WHERE CAC.CAC_CLIENTPAYMENTSTATUS IN (3,4) AND USR.USR_NAME &lt;&gt; 'Ford Insure Insurance' AND (PLY.PLY_PIFSTATUS &lt;&gt; 'A' OR PLY.PLY_PIFSTATUS IS NULL) AND PLY.PLY_DEPARTMENT NOT IN ('ANT','MSU','SSU','NMA','NHB') AND CLI.CLI_DEPARTMENT NOT IN ('ANT','MSU','SSU','NMA','NHB') AND CAC.CAC_INVOICETYPE &lt;&gt; 'M' AND NOT EXISTS (SELECT 0 FROM REPORT_AU.TPA_TPBACCOUNTING TPA WHERE TPA.TPA_BRANCH = CAC.CAC_BRANCH AND TPA.TPA_TRANIDENT = CAC.CAC_TRANIDENT AND TPA.TPA_INVOICENO = CAC.CAC_INVOICENO AND TPA.TPA_SEQUENCETYPE = CAC.CAC_SEQUENCETYPE) AND CAC.CAC_COMPANY = 'AU1' AND CAC_CLIENTNUMBER ='" &amp; Parameters!ClientNo.Value &amp; "' ORDER BY COMPANY, BRANCH, CLIENTNUMBER ASC, INVOICENO DESC, INVOICEDATE DESC")</CommandText>
+      </Query>
+      <Fields>
+        <Field Name="BCH_PHONE">
+          <DataField>BCH_PHONE</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="BCH_FULLNAME">
+          <DataField>BCH_FULLNAME</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="BCH_FAX">
+          <DataField>BCH_FAX</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="BCH_OTHERDOCNAME3">
+          <DataField>BCH_OTHERDOCNAME3</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="COY_ICO_NUMBER">
+          <DataField>COY_ICO_NUMBER</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="IBO_NAME">
+          <DataField>IBO_NAME</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="BCH_STREETADDR1">
+          <DataField>BCH_STREETADDR1</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="IBO_ADDR1">
+          <DataField>IBO_ADDR1</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="BCH_STREETADDR2">
+          <DataField>BCH_STREETADDR2</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="IBO_ADDR2">
+          <DataField>IBO_ADDR2</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="BCH_STREETADDR3">
+          <DataField>BCH_STREETADDR3</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="IBO_ADDR3">
+          <DataField>IBO_ADDR3</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="BCH_STREETADDR4">
+          <DataField>BCH_STREETADDR4</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="IBO_ADDR4">
+          <DataField>IBO_ADDR4</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="BCH_STREETPOSTALCODE">
+          <DataField>BCH_STREETPOSTALCODE</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="BCH_STREETSTATE">
+          <DataField>BCH_STREETSTATE</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="IBO_POSTALCODE">
+          <DataField>IBO_POSTALCODE</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="PLY_COMPANY">
+          <DataField>PLY_COMPANY</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="PLY_BRANCH">
+          <DataField>PLY_BRANCH</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="PLY_CLIENTNUMBER">
+          <DataField>PLY_CLIENTNUMBER</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="PLY_COVERNUMBER">
+          <DataField>PLY_COVERNUMBER</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="PLY_VERNO">
+          <DataField>PLY_VERNO</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="Client_No">
+          <DataField>Client_No</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="Cover_Ver">
+          <DataField>Cover_Ver</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="PLY_TRANIDENT">
+          <DataField>PLY_TRANIDENT</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="INVOICENO">
+          <DataField>INVOICENO</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="PLY_INVOICEDATE">
+          <DataField>PLY_INVOICEDATE</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="PLY_BILLINGCURRRATE">
+          <DataField>PLY_BILLINGCURRRATE</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="IBO_GSTREGNO">
+          <DataField>IBO_GSTREGNO</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="PLY_BRIEFTRANSDESC">
+          <DataField>PLY_BRIEFTRANSDESC</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="CLI_NAME">
+          <DataField>CLI_NAME</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="CLI_STREETLINE1">
+          <DataField>CLI_STREETLINE1</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="CLI_STREETLINE2">
+          <DataField>CLI_STREETLINE2</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="CLI_STREETLINE3">
+          <DataField>CLI_STREETLINE3</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="CLI_STREETLINE4">
+          <DataField>CLI_STREETLINE4</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="CLI_STREETPOSTCODE">
+          <DataField>CLI_STREETPOSTCODE</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="CLI_COMPANYREGNO">
+          <DataField>CLI_COMPANYREGNO</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="IHO_ADDR1">
+          <DataField>IHO_ADDR1</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="IHO_ADDR2">
+          <DataField>IHO_ADDR2</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="IHO_ADDR3">
+          <DataField>IHO_ADDR3</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="IHO_ADDR4">
+          <DataField>IHO_ADDR4</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="IHO_POSTALCODE">
+          <DataField>IHO_POSTALCODE</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="IHO_STATE">
+          <DataField>IHO_STATE</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="PLY_LastRenDate">
+          <DataField>PLY_LastRenDate</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="PLY_EXPIRYDATE">
+          <DataField>PLY_EXPIRYDATE</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="IAC_NOMINALPROPORTION">
+          <DataField>IAC_NOMINALPROPORTION</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="IAC_REINSURANCEORDER">
+          <DataField>IAC_REINSURANCEORDER</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="IAC_TERMSOFTRADEDATE">
+          <DataField>IAC_TERMSOFTRADEDATE</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="PLY_BillingCurr">
+          <DataField>PLY_BillingCurr</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="PLY_TOTGROSSPREM">
+          <DataField>PLY_TOTGROSSPREM</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="PLY_T_COYPREM">
+          <DataField>PLY_T_COYPREM</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="PLY_T_CEQUAKE">
+          <DataField>PLY_T_CEQUAKE</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="PLY_T_LEVIESB">
+          <DataField>PLY_T_LEVIESB</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="PLY_T_LEVIESA">
+          <DataField>PLY_T_LEVIESA</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="PLY_T_CLIDISC">
+          <DataField>PLY_T_CLIDISC</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="PLY_T_GSTPREM">
+          <DataField>PLY_T_GSTPREM</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="PLY_T_DUEBYCLIENT">
+          <DataField>PLY_T_DUEBYCLIENT</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="PLY_PAYMENTDETAIL">
+          <DataField>PLY_PAYMENTDETAIL</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="USR_NAME">
+          <DataField>USR_NAME</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="CAC_COMMENTS">
+          <DataField>CAC_COMMENTS</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="PLY_STATEMENTDESC">
+          <DataField>PLY_STATEMENTDESC</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="CLI_ADDRESSEE">
+          <DataField>CLI_ADDRESSEE</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="CLI_POSTALLINE1">
+          <DataField>CLI_POSTALLINE1</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="CLI_POSTALLINE2">
+          <DataField>CLI_POSTALLINE2</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="CLI_POSTALLINE3">
+          <DataField>CLI_POSTALLINE3</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="CLI_POSTALLINE4">
+          <DataField>CLI_POSTALLINE4</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="CLI_POSTALSTATE">
+          <DataField>CLI_POSTALSTATE</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="CLI_POSTALPOSTCODE">
+          <DataField>CLI_POSTALPOSTCODE</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="As_AT">
+          <DataField>As_AT</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="Transaction_Description">
+          <DataField>Transaction_Description</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="CAC_EFFDATE">
+          <DataField>CAC_EFFDATE</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="CLISERVICER">
+          <DataField>CLISERVICER</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="TOTALDUE">
+          <DataField>TOTALDUE</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="CAC_Cover_Ver">
+          <DataField>CAC_Cover_Ver</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+        <Field Name="INVOICEDATE">
+          <DataField>INVOICEDATE</DataField>
+          <rd:UserDefined>true</rd:UserDefined>
+        </Field>
+      </Fields>
+    </DataSet>
+  </DataSets>
+  <ReportSections>
+    <ReportSection>
+      <Body>
+        <ReportItems>
+          <Tablix Name="Tablix1">
+            <TablixBody>
+              <TablixColumns>
+                <TablixColumn>
+                  <Width>0.71862in</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>0.71514in</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>0.71514in</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>1in</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>2.16999in</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>1.13527in</Width>
+                </TablixColumn>
+              </TablixColumns>
+              <TablixRows>
+                <TablixRow>
+                  <Height>0.48611in</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox5">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style>
+                                    <FontFamily>Arial</FontFamily>
+                                    <FontSize>9.5pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style>
+                                    <FontFamily>Arial</FontFamily>
+                                    <FontSize>9.5pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!BCH_FULLNAME.Value</Value>
+                                  <Style>
+                                    <FontFamily>Arial</FontFamily>
+                                    <FontSize>9.5pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox5</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>5pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                        <ColSpan>4</ColSpan>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell />
+                    <TablixCell />
+                    <TablixCell />
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox16">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox16</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Image Name="WTWCoLogo3">
+                          <Source>Embedded</Source>
+                          <Value>NewWTWLogoX50pc1</Value>
+                          <Sizing>FitProportional</Sizing>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                          </Style>
+                        </Image>
+                      </CellContents>
+                    </TablixCell>
+                  </TablixCells>
+                </TablixRow>
+                <TablixRow>
+                  <Height>0.25in</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox342">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!COY_ICO_NUMBER.Value + Microsoft.VisualBasic.Constants.VbCrLf + Fields!BCH_STREETADDR1.Value + " " + Fields!BCH_STREETADDR2.Value + Microsoft.VisualBasic.Constants.VbCrLf + Fields!BCH_STREETADDR3.Value + Microsoft.VisualBasic.Constants.VbCrLf + Fields!BCH_STREETADDR4.Value + " " + Fields!BCH_STREETPOSTALCODE.Value + Microsoft.VisualBasic.Constants.VbCrLf + Fields!BCH_STREETSTATE.Value</Value>
+                                  <Style>
+                                    <FontFamily>Arial</FontFamily>
+                                    <FontSize>7.5pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox341</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                        <ColSpan>4</ColSpan>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell />
+                    <TablixCell />
+                    <TablixCell />
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox56">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>= "Telephone :" + Constants.VbCrLf + Constants.VbCrLf + "Website :" + Constants.VbCrLf + Constants.VbCrLf + "Contact :"</Value>
+                                  <Style>
+                                    <FontFamily>Arial MT</FontFamily>
+                                    <FontSize>6.5pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Right</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox52</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox57">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!BCH_PHONE.Value + Microsoft.VisualBasic.Constants.VbCrLf + Microsoft.VisualBasic.Constants.VbCrLf + Fields!BCH_OTHERDOCNAME3.Value + Microsoft.VisualBasic.Constants.VbCrLf + Microsoft.VisualBasic.Constants.VbCrLf + Fields!CLISERVICER.Value</Value>
+                                  <Style>
+                                    <FontFamily>Arial MT</FontFamily>
+                                    <FontSize>6.5pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Right</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox54</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                  </TablixCells>
+                </TablixRow>
+                <TablixRow>
+                  <Height>0.25in</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox72">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style>
+                                    <FontFamily>Arial</FontFamily>
+                                    <FontSize>7.5pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox72</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                        <ColSpan>4</ColSpan>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell />
+                    <TablixCell />
+                    <TablixCell />
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox345">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style>
+                                    <FontFamily>Arial</FontFamily>
+                                    <FontSize>9.5pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Right</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox345</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox346">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style>
+                                    <FontFamily>Arial</FontFamily>
+                                    <FontSize>9pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Right</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox346</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                  </TablixCells>
+                </TablixRow>
+                <TablixRow>
+                  <Height>0.31944in</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox35">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!CLI_ADDRESSEE.Value + Microsoft.VisualBasic.Constants.VbCrLf + Fields!CLI_NAME.Value + Microsoft.VisualBasic.Constants.VbCrLf + Fields!CLI_POSTALLINE1.Value + Microsoft.VisualBasic.Constants.VbCrLf + Fields!CLI_POSTALLINE2.Value + Microsoft.VisualBasic.Constants.VbCrLf + Fields!CLI_POSTALLINE3.Value &amp; " " &amp; Fields!CLI_POSTALSTATE.Value &amp; " " &amp; Fields!CLI_POSTALPOSTCODE.Value + Microsoft.VisualBasic.Constants.VbCrLf + Fields!CLI_POSTALLINE4.Value</Value>
+                                  <Style>
+                                    <FontFamily>Arial MT</FontFamily>
+                                    <FontSize>9.5pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox16</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                        <ColSpan>4</ColSpan>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell />
+                    <TablixCell />
+                    <TablixCell />
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox77">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>ACCOUNT SUMMARY</Value>
+                                  <Style>
+                                    <FontStyle>Normal</FontStyle>
+                                    <FontFamily>Arial</FontFamily>
+                                    <FontSize>18pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                    <TextDecoration>None</TextDecoration>
+                                    <Color>#000000</Color>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Right</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox76</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                        <ColSpan>2</ColSpan>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell />
+                  </TablixCells>
+                </TablixRow>
+                <TablixRow>
+                  <Height>0.25in</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox20">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style>
+                                    <FontFamily>Arial MT</FontFamily>
+                                    <FontSize>9.5pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox20</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <PaddingLeft>35pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox21">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style>
+                                    <FontFamily>Arial MT</FontFamily>
+                                    <FontSize>9.5pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox21</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <PaddingLeft>35pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox22">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style>
+                                    <FontFamily>Arial MT</FontFamily>
+                                    <FontSize>9.5pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox22</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <PaddingLeft>35pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox23">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style>
+                                    <FontFamily>Arial MT</FontFamily>
+                                    <FontSize>9.5pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox23</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <PaddingLeft>35pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox24">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>Client No :</Value>
+                                  <Style>
+                                    <FontFamily>Arial</FontFamily>
+                                    <FontSize>9pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Right</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox24</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox25">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!Client_No.Value</Value>
+                                  <Style>
+                                    <FontFamily>Arial</FontFamily>
+                                    <FontSize>9pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Right</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox25</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                  </TablixCells>
+                </TablixRow>
+                <TablixRow>
+                  <Height>0.25in</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox1">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style>
+                                    <FontFamily>Arial MT</FontFamily>
+                                    <FontSize>9.5pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox1</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <PaddingLeft>35pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox8">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style>
+                                    <FontFamily>Arial MT</FontFamily>
+                                    <FontSize>9.5pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox8</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <PaddingLeft>35pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox9">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style>
+                                    <FontFamily>Arial MT</FontFamily>
+                                    <FontSize>9.5pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox9</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <PaddingLeft>35pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox10">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style>
+                                    <FontFamily>Arial MT</FontFamily>
+                                    <FontSize>9.5pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox10</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <PaddingLeft>35pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox11">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>As at :</Value>
+                                  <Style>
+                                    <FontFamily>Arial</FontFamily>
+                                    <FontSize>9pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Right</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox11</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox12">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Replace(Fields!As_AT.Value," -","-")</Value>
+                                  <Style>
+                                    <FontFamily>Arial</FontFamily>
+                                    <FontSize>9pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Right</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox12</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                  </TablixCells>
+                </TablixRow>
+                <TablixRow>
+                  <Height>0.25in</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox13">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style>
+                                    <FontFamily>Arial MT</FontFamily>
+                                    <FontSize>9.5pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox13</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <PaddingLeft>35pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox14">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style>
+                                    <FontFamily>Arial MT</FontFamily>
+                                    <FontSize>9.5pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox14</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <PaddingLeft>35pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox15">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style>
+                                    <FontFamily>Arial MT</FontFamily>
+                                    <FontSize>9.5pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox15</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <PaddingLeft>35pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox17">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style>
+                                    <FontFamily>Arial MT</FontFamily>
+                                    <FontSize>9.5pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox17</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <PaddingLeft>35pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox18">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>Total Due:</Value>
+                                  <Style>
+                                    <FontFamily>Arial</FontFamily>
+                                    <FontSize>9pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Right</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox18</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox19">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Replace(IIf(Sum(Fields!TOTALDUE.Value) &lt; 0, Format(Sum(Fields!TOTALDUE.Value), "$(#,##0.00)"), Format(Sum(Fields!TOTALDUE.Value), "$#,##0.00")),"-$(","($")</Value>
+                                  <Style>
+                                    <FontFamily>Arial</FontFamily>
+                                    <FontSize>9pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                    <Format>#,0.00;(#,0.00)</Format>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Right</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox19</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                  </TablixCells>
+                </TablixRow>
+                <TablixRow>
+                  <Height>0.09028in</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox185">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style>
+                                    <FontFamily>Arial</FontFamily>
+                                    <FontSize>9pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox185</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox186">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style>
+                                    <FontStyle>Normal</FontStyle>
+                                    <FontFamily>Arial</FontFamily>
+                                    <FontSize>9pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                    <TextDecoration>None</TextDecoration>
+                                    <Color>#000000</Color>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox186</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox187">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style>
+                                    <FontStyle>Normal</FontStyle>
+                                    <FontFamily>Arial</FontFamily>
+                                    <FontSize>9pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                    <TextDecoration>None</TextDecoration>
+                                    <Color>#000000</Color>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox187</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox196">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style>
+                                    <FontStyle>Normal</FontStyle>
+                                    <FontFamily>Arial</FontFamily>
+                                    <FontSize>9pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                    <TextDecoration>None</TextDecoration>
+                                    <Color>#000000</Color>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox196</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox197">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style>
+                                    <FontStyle>Normal</FontStyle>
+                                    <FontSize>9pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                    <TextDecoration>None</TextDecoration>
+                                    <Color>#000000</Color>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox197</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox63">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style>
+                                    <FontFamily>Arial</FontFamily>
+                                    <FontSize>7pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Right</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox49</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                  </TablixCells>
+                </TablixRow>
+                <TablixRow>
+                  <Height>0.25in</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox167">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style>
+                                    <FontFamily>Arial</FontFamily>
+                                    <FontSize>9pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox167</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox169">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style>
+                                    <FontStyle>Normal</FontStyle>
+                                    <FontFamily>Arial</FontFamily>
+                                    <FontSize>9pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                    <TextDecoration>None</TextDecoration>
+                                    <Color>#000000</Color>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox169</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox170">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style>
+                                    <FontStyle>Normal</FontStyle>
+                                    <FontFamily>Arial</FontFamily>
+                                    <FontSize>9pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                    <TextDecoration>None</TextDecoration>
+                                    <Color>#000000</Color>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox170</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox171">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style>
+                                    <FontStyle>Normal</FontStyle>
+                                    <FontFamily>Arial</FontFamily>
+                                    <FontSize>9pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                    <TextDecoration>None</TextDecoration>
+                                    <Color>#000000</Color>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox171</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox172">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style>
+                                    <FontStyle>Normal</FontStyle>
+                                    <FontSize>9pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                    <TextDecoration>None</TextDecoration>
+                                    <Color>#000000</Color>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox172</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox68">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>Australian Dollars</Value>
+                                  <Style>
+                                    <FontStyle>Normal</FontStyle>
+                                    <FontFamily>Arial</FontFamily>
+                                    <FontSize>7.5pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                    <TextDecoration>None</TextDecoration>
+                                    <Color>#000000</Color>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Right</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox55</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <BottomBorder>
+                              <Style>Solid</Style>
+                            </BottomBorder>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                  </TablixCells>
+                </TablixRow>
+                <TablixRow>
+                  <Height>0.25in</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox195">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>Invoiced</Value>
+                                  <Style>
+                                    <FontFamily>Arial</FontFamily>
+                                    <FontSize>9pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox194</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <TopBorder>
+                              <Color>Black</Color>
+                              <Style>Solid</Style>
+                              <Width>1pt</Width>
+                            </TopBorder>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox192">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>Eff. Date</Value>
+                                  <Style>
+                                    <FontStyle>Normal</FontStyle>
+                                    <FontFamily>Arial</FontFamily>
+                                    <FontSize>9pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                    <TextDecoration>None</TextDecoration>
+                                    <Color>#000000</Color>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox190</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <TopBorder>
+                              <Color>Black</Color>
+                              <Style>Solid</Style>
+                              <Width>1pt</Width>
+                            </TopBorder>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox193">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>Invoice No</Value>
+                                  <Style>
+                                    <FontStyle>Normal</FontStyle>
+                                    <FontFamily>Arial</FontFamily>
+                                    <FontSize>9pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                    <TextDecoration>None</TextDecoration>
+                                    <Color>#000000</Color>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox191</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <TopBorder>
+                              <Color>Black</Color>
+                              <Style>Solid</Style>
+                              <Width>1pt</Width>
+                            </TopBorder>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox218">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>Cover/Version</Value>
+                                  <Style>
+                                    <FontStyle>Normal</FontStyle>
+                                    <FontFamily>Arial</FontFamily>
+                                    <FontSize>9pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                    <TextDecoration>None</TextDecoration>
+                                    <Color>#000000</Color>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox205</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <TopBorder>
+                              <Color>Black</Color>
+                              <Style>Solid</Style>
+                              <Width>1pt</Width>
+                            </TopBorder>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox189">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>Transaction Description</Value>
+                                  <Style>
+                                    <FontStyle>Normal</FontStyle>
+                                    <FontFamily>Arial</FontFamily>
+                                    <FontSize>9pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                    <TextDecoration>None</TextDecoration>
+                                    <Color>#000000</Color>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox188</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <TopBorder>
+                              <Color>Black</Color>
+                              <Style>Solid</Style>
+                              <Width>1pt</Width>
+                            </TopBorder>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox141">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>Amount</Value>
+                                  <Style>
+                                    <FontFamily>Arial</FontFamily>
+                                    <FontSize>9pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Right</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox140</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <TopBorder>
+                              <Color>Black</Color>
+                              <Style>Solid</Style>
+                              <Width>1pt</Width>
+                            </TopBorder>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                  </TablixCells>
+                </TablixRow>
+                <TablixRow>
+                  <Height>0.25in</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="PLY_INVOICEDATE2">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=format(Fields!INVOICEDATE.Value, "dd/MM/yyyy")</Value>
+                                  <Style>
+                                    <FontFamily>Arial MT</FontFamily>
+                                    <FontSize>9pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>PLY_INVOICEDATE</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="PLY_LastRenDate2">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=IIF(IsNothing(Fields!CAC_EFFDATE.Value) OR Trim(Fields!CAC_EFFDATE.Value) = "", "-", format(Fields!CAC_EFFDATE.Value,"dd/MM/yyyy"))</Value>
+                                  <Style>
+                                    <FontFamily>Arial MT</FontFamily>
+                                    <FontSize>9pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>PLY_LastRenDate</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="INVOICENO2">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!INVOICENO.Value</Value>
+                                  <Style>
+                                    <FontFamily>Arial MT</FontFamily>
+                                    <FontSize>9pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>INVOICENO</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Cover_Ver2">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=IIF(IsNothing(Fields!CAC_Cover_Ver.Value) OR Trim(Fields!CAC_Cover_Ver.Value) = "/", "-", Fields!CAC_Cover_Ver.Value)</Value>
+                                  <Style>
+                                    <FontFamily>Arial MT</FontFamily>
+                                    <FontSize>9pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Cover_Ver</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="CAC_COMMENTS2">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Trim(Fields!Transaction_Description.Value)</Value>
+                                  <Style>
+                                    <FontFamily>Arial MT</FontFamily>
+                                    <FontSize>9pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>CAC_COMMENTS</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <TopBorder>
+                              <Color>Black</Color>
+                              <Width>1pt</Width>
+                            </TopBorder>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                        <rd:Selected>true</rd:Selected>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="PLY_T_DUEBYCLIENT2">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!TOTALDUE.Value</Value>
+                                  <Style>
+                                    <FontFamily>Arial MT</FontFamily>
+                                    <FontSize>9pt</FontSize>
+                                    <Format>#,0.00</Format>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Right</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>PLY_T_DUEBYCLIENT</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                  </TablixCells>
+                </TablixRow>
+              </TablixRows>
+            </TablixBody>
+            <TablixColumnHierarchy>
+              <TablixMembers>
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+              </TablixMembers>
+            </TablixColumnHierarchy>
+            <TablixRowHierarchy>
+              <TablixMembers>
+                <TablixMember>
+                  <KeepWithGroup>After</KeepWithGroup>
+                </TablixMember>
+                <TablixMember>
+                  <KeepWithGroup>After</KeepWithGroup>
+                </TablixMember>
+                <TablixMember>
+                  <KeepWithGroup>After</KeepWithGroup>
+                </TablixMember>
+                <TablixMember>
+                  <KeepWithGroup>After</KeepWithGroup>
+                </TablixMember>
+                <TablixMember>
+                  <KeepWithGroup>After</KeepWithGroup>
+                </TablixMember>
+                <TablixMember>
+                  <KeepWithGroup>After</KeepWithGroup>
+                </TablixMember>
+                <TablixMember>
+                  <KeepWithGroup>After</KeepWithGroup>
+                </TablixMember>
+                <TablixMember>
+                  <KeepWithGroup>After</KeepWithGroup>
+                </TablixMember>
+                <TablixMember>
+                  <KeepWithGroup>After</KeepWithGroup>
+                </TablixMember>
+                <TablixMember>
+                  <KeepWithGroup>After</KeepWithGroup>
+                </TablixMember>
+                <TablixMember>
+                  <Group Name="Details" />
+                </TablixMember>
+              </TablixMembers>
+            </TablixRowHierarchy>
+            <DataSetName>Dataset</DataSetName>
+            <Top>0.03347in</Top>
+            <Height>2.89583in</Height>
+            <Width>6.45416in</Width>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+            </Style>
+          </Tablix>
+        </ReportItems>
+        <Height>3.27652in</Height>
+        <Style>
+          <Border>
+            <Style>None</Style>
+          </Border>
+        </Style>
+      </Body>
+      <Width>6.45416in</Width>
+      <Page>
+        <PageFooter>
+          <Height>0.84375in</Height>
+          <PrintOnFirstPage>true</PrintOnFirstPage>
+          <PrintOnLastPage>true</PrintOnLastPage>
+          <ReportItems>
+            <Textbox Name="Textbox2">
+              <CanGrow>true</CanGrow>
+              <KeepTogether>true</KeepTogether>
+              <Paragraphs>
+                <Paragraph>
+                  <TextRuns>
+                    <TextRun>
+                      <Value>IMPORTANT: Payment for the policies listed below is outstanding. Insurers may disallow claims that occur after inception or renewal date where premiums remain unpaid. If the premium for the overdue policies is not received, we are required to notify your insurer, who will then be entitled to cancel the policy.</Value>
+                      <Style>
+                        <FontSize>7.5pt</FontSize>
+                        <FontWeight>Bold</FontWeight>
+                      </Style>
+                    </TextRun>
+                  </TextRuns>
+                  <Style />
+                </Paragraph>
+              </Paragraphs>
+              <rd:DefaultName>Textbox2</rd:DefaultName>
+              <Top>0.13888in</Top>
+              <Height>0.61334in</Height>
+              <Width>5.64806in</Width>
+              <Style>
+                <Border>
+                  <Style>None</Style>
+                </Border>
+                <PaddingLeft>2pt</PaddingLeft>
+                <PaddingRight>2pt</PaddingRight>
+                <PaddingTop>2pt</PaddingTop>
+                <PaddingBottom>2pt</PaddingBottom>
+              </Style>
+            </Textbox>
+            <Line Name="Line1">
+              <Top>0.06944in</Top>
+              <Height>0in</Height>
+              <Width>6.45416in</Width>
+              <ZIndex>1</ZIndex>
+              <Style>
+                <Border>
+                  <Style>Solid</Style>
+                </Border>
+              </Style>
+            </Line>
+            <Textbox Name="Textbox3">
+              <CanGrow>true</CanGrow>
+              <KeepTogether>true</KeepTogether>
+              <Paragraphs>
+                <Paragraph>
+                  <TextRuns>
+                    <TextRun>
+                      <Value>="P " &amp; Globals.PageNumber</Value>
+                      <Style>
+                        <FontSize>9pt</FontSize>
+                      </Style>
+                    </TextRun>
+                  </TextRuns>
+                  <Style>
+                    <TextAlign>Right</TextAlign>
+                  </Style>
+                </Paragraph>
+              </Paragraphs>
+              <rd:DefaultName>Textbox3</rd:DefaultName>
+              <Top>0.50222in</Top>
+              <Left>5.7175in</Left>
+              <Height>0.25in</Height>
+              <Width>0.73666in</Width>
+              <ZIndex>2</ZIndex>
+              <Style>
+                <Border>
+                  <Style>None</Style>
+                </Border>
+                <PaddingLeft>2pt</PaddingLeft>
+                <PaddingRight>2pt</PaddingRight>
+                <PaddingTop>2pt</PaddingTop>
+                <PaddingBottom>2pt</PaddingBottom>
+              </Style>
+            </Textbox>
+          </ReportItems>
+          <Style>
+            <Border>
+              <Style>None</Style>
+            </Border>
+          </Style>
+        </PageFooter>
+        <InteractiveHeight>11in</InteractiveHeight>
+        <InteractiveWidth>8.5in</InteractiveWidth>
+        <LeftMargin>1in</LeftMargin>
+        <RightMargin>1in</RightMargin>
+        <TopMargin>0.25in</TopMargin>
+        <BottomMargin>0.25in</BottomMargin>
+        <Style />
+      </Page>
+    </ReportSection>
+  </ReportSections>
+  <ReportParameters>
+    <ReportParameter Name="ClientNo">
+      <DataType>String</DataType>
+      <Prompt>ClientNo</Prompt>
+    </ReportParameter>
+  </ReportParameters>
+  <ReportParametersLayout>
+    <GridLayoutDefinition>
+      <NumberOfColumns>4</NumberOfColumns>
+      <NumberOfRows>2</NumberOfRows>
+      <CellDefinitions>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>0</RowIndex>
+          <ParameterName>ClientNo</ParameterName>
+        </CellDefinition>
+      </CellDefinitions>
+    </GridLayoutDefinition>
+  </ReportParametersLayout>
+  <EmbeddedImages>
+    <EmbeddedImage Name="NewWTWLogoX50pc1">
+      <MIMEType>image/bmp</MIMEType>
+      <ImageData>Qk12TQAAAAAAADYAAAAoAAAAiQAAADAAAAABABgAAAAAAEBNAADEDgAAxA4AAAAAAAAAAAAA////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////AP////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////Db6OW81OW709iZvuCvzOa91enF2vDZ5/35+///////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wD////////////////////////////////////////////////////////////////////EY5zBX5nCYJrCYJrCYJrCYJrCYJrCYJrCYJrAXJjNfaz////////////////////////////////////////////qx9u+VpTCYJrCYJrCYJrCYJrCYJrCYJrCYJrCYJq8UpH47/T////////////////////////////////////////////////////////////qyNy+VpOpHnCrJHSsJnWsJnWsJ3asJ3asJnWsJXWrJHSqIXKvLHm+VZPRhrL////////////////////dpsa/WZbCYJrCYJrCYJrCYJrCYJrCYJrCYJrCYJq8UJD///////////////////////////////////////////////+8UJDCYJrCYJrCYJrCYJrCYJrCYJrCYJrCYJq/WJXfq8r///////////////////////////////////////////////////////////////////8A////////////////////////////////////////////////////////////////9ujwpxhtry56ry56ry56ry56ry56ry56ry56ry56ry16phZr////////////////////////////////////////////xGSdrCZ1ry56ry56ry56ry56ry56ry56ry56ry56qiFy15W8////////////////////////////////////////////////////////0YKwqBxvry56sTR+sTR+
+sTR+sTR+sjV/sTR+sTR+sTR+sTR+sTR+sTN9rip4tTyD////////////////////sC97rit4ry56ry56ry56ry56ry56ry56ry56ry56qR5w5LvT////////////////////////////////////////47fRqR5wry56ry56ry56ry56ry56ry56ry56ry56rSp4szmB////////////////////////////////////////////////////////////////////AP///////////////////////////////////////////////////////////////9GFsq0qeLI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f6sldOS40f///////////////////////////////////////6ofcbE0frI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7AyfbEzff///////////////////////////////////////////////////9CDsKogcrE0frI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f68tesJhm/////////////////HY5qkfcbE0frI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f68tesVnnv///////////////////////////////////////8RjnK8terI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7E0fqkecPPg6////////////////////////////////////////////////////////////////wD///////////////////////////////////////////////////////////////+uKnexMn2yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+vLXrEZJz////////////////////////////////////nv9arI3SyNX+yNX+yNX+yNX+yNX+y
+NX+yNX+yNX+yNX+xNH6pH3Hy2+j////////////////////////////////////////////15u+oHG+xNH6yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+uK3jOf67////////////////Kd6iuK3myNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+xNH6qIHH///////////////////////////////////////+pHnCxNH6yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+uKnjPg7D///////////////////////////////////////////////////////////////8A////////////////////////////////////////////////////////////68rdqiFysjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sTR+qR5w////////////////////////////////////xmmgri16sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/rit4zHyr////////////////////////////////////////////w2Kbrix5sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/rSh315i9////////////////qiJzsTN+sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/qyNz6cTZ////////////////////////////////5bvTqyR0sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sTN9rSh3////////////////////////////////////////////////////////////////AP///////////////////////////////////////////////////////////8ZpoK4sebI1f7I1f7I1f7I1
+f7I1f7I1f7I1f7I1f7I1f7I1f7I1f6sjdOfA1////////////////////////////////6ofcLE0frI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7EzfqsldP///////////////////////////////////////////6kecLE0frI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f6wldeK0z////////////+W81KsjdLI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f64seclwpP///////////////////////////////8Jfma8uerI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f6ohcuvL3f///////////////////////////////////////////////////////////wD///////////////////////////////////////////////////////////+qIHGxNH6yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+uLHnHbaL////////////////////////////lvNSrJHSyNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+rI3Powdf////////////////////////////////////15O6pIHGyNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+xM36wMHyxMn2yNX+rI3Psz+D////////////AXJevLnqyNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+xM36rJHT///////////////////////////////+oHXCxNH6yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+uLXnGaZ//////////////////////////////////////////////
+//////////////8A////////////////////////////////////////////////////////4bDMqyV1sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sTN+qyR0////////////////////////////xWeery16sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/ry16w2Kb////////////////////////////////////6MLXqyR0sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/ry16rSd2vFCQszeAqR1wpBJp9urx////////////qBxvsTR+sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/qiJz7M3f////////////////////////5LjSqyR0sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sTR+qB1w////////////////////////////////////////////////////////////AP///////////////////////////////////////////////////////7pNjq8ve7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f6oic+vK3f///////////////////////6ogcbE0frI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7E0fqkecP///////////////////////////////////92lxqwndrI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f68ue75Vk/////////////ju9NWTuv78/f///////9ugw6wndrI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f64recx4qf///////////////////////8Nhm68terI1
+f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f6wldeGxzf///////////////////////////////////////////////////////wD////////////////////////////////////////////////////79PioHW+xNH6yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+uK3nKd6n////////////////////mv9arI3SyNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+sJnXeqcn////////////////////////////////Zmr+tKHayNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+rInPw2Ob///////////////////////////////+2QIawMHyyNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+xM32uKnj///////////////////////+pHnCxNH6yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+vL3u7To7///////////////////////////////////////////////////////8A////////////////////////////////////////////////////15e8rSh3sjV/sjV/sjV/sjV/sjV/sjV/sjV/sTN9sjV/sjV/sjV/sjV/sjV/sjV/sTN9rSl3////////////////////xmqgrix5sjV/sjV/sjV/sjV/sjV/sjV/sjV/sTJ9sjV/sjV/sjV/sjV/sjV/sjV/sDB7uUeK////////////////////////////////0463rSl3sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/qR9x+/X4////////////////////////////9ujwqR5w
+sTR+sjV/sjV/sjV/sjV/sjV/sjV/sTN9sjV/sjV/sjV/sjV/sjV/sjV/sjV/qiBy79bl////////////////5bvUqyR0sjV/sjV/sjV/sjV/sjV/sjV/sjV/sTJ9sjV/sjV/sjV/sjV/sjV/sjV/sTR+qB1v/Pf6////////////////////////////////////////////////////AP///////////////////////////////////////////////////7I3gLAxfLI1f7I1f7I1f7I1f7I1f7I1f7Awe7ZAhrEzfbI1f7I1f7I1f7I1f7I1f7I1f6ohcu3R4f///////////////6sicrEzfrI1f7I1f7I1f7I1f7I1f7I1f68ve7dCh7EyfbI1f7I1f7I1f7I1f7I1f7E0fqkdcPju9P///////////////////////////9KKtK0peLI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f6kdcP///////////////////////////////9GHsq0qeLI1f7I1f7I1f7I1f7I1f7I1f7EzfbU9hLEzfbI1f7I1f7I1f7I1f7I1f7I1f64qeM6Arv///////////////8Rkna8terI1f7I1f7I1f7I1f7I1f7I1f7EyfbY+hLEyfbI1f7I1f7I1f7I1f7I1f7I1f60od9eYvf///////////////////////////////////////////////////wD////////////////////////////////////////////////w2uepH3GxNH6yNX+yNX+yNX+yNX+yNX+wMX25RorZnMCtKniyNX+yNX+yNX+yNX+yNX+yNX+uKnjOgK7////////////nwtirI3OyNX+yNX+yNX+yNX+yNX+yNX+wMXy6S43ZnsGtKniyNX+yNX+yNX+yNX+yNX+yNX+tKXfVkLj/////////////////
+///////////Si7WtKXiyNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+pHXD///////////////////////////////+vLHmxMn2yNX+yNX+yNX+yNX+yNX+yNX+sJXXnv9arJXWyNX+yNX+yNX+yNX+yNX+yNX+wMn2wMXz///////////////+pIHGxNH6yNX+yNX+yNX+yNX+yNX+yNX+qInPqyNusJXWyNX+yNX+yNX+yNX+yNX+yNX+wMXy0O4L///////////////////////////////////////////////////8A////////////////////////////////////////////////znysrit4sjV/sjV/sjV/sjV/sjV/sjV/rit5zn+t9ufwqiBxsjV/sjV/sjV/sjV/sjV/sjV/sTJ9sC97////////////x22irix5sjV/sjV/sjV/sjV/sjV/sjV/rSl32Jq+79XkqyNzsjV/sjV/sjV/sjV/sjV/sjV/sDJ9sTN9////////////////////////////0ou1rSl4sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/qR1w////////////////////////////7M/gqiFysjV/sjV/sjV/sjV/sjV/sjV/sTN9rip4////ryx4sTJ9sjV/sjV/sjV/sjV/sjV/sjV/qR9x89/q////////5r7WqyR0sjV/sjV/sjV/sjV/sjV/sjV/sDB8t0KH////qiBysTR+sjV/sjV/sjV/sjV/sjV/sTR+qR5x8t/q////////////////////////////////////////////////AP///////////////////////////////////////////////6wmdbEzfbI1f7I1f7I1f7I1f7I1f7I1f6wldeS30f///64qeLEzfbI1f7I1f7I1f7I1f7I1f7I1f6kfcfHb6P//////
+/6ogcrE0frI1f7I1f7I1f7I1f7I1f7I1f6gdcPbq8f///6gcb7E0frI1f7I1f7I1f7I1f7I1f7I1f6kfcfDY5v///////////////////////9KLta0peLI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f6kdcP///////////////////////////8dtoq4sebI1f7I1f7I1f7I1f7I1f7I1f68tesVnnv///8x4qa4rebI1f7I1f7I1f7I1f7I1f7I1f60peNKJtP///////8Nim68terI1f7I1f7I1f7I1f7I1f7I1f60od9eVvP///79XlK8ue7I1f7I1f7I1f7I1f7I1f7I1f64qeM+Cr////////////////////////////////////////////////wD////////////////////////////////////////////nwNerI3OyNX+yNX+yNX+yNX+yNX+yNX+yNX+oHG/8+Pr////Ne6uuK3iyNX+yNX+yNX+yNX+yNX+yNX+tKXjSibT////nv9arI3SyNX+yNX+yNX+yNX+yNX+yNX+wMXy0OoL///////+7TI2wL3uyNX+yNX+yNX+yNX+yNX+yNX+uK3nLdqj////////////////////////Si7WtKXiyNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+pHXD///////////////////////////+qIXKxNH6yNX+yNX+yNX+yNX+yNX+yNX+sJ3bdpsb////ry96qInOyNX+yNX+yNX+yNX+yNX+yNX+wMXyzOYH///////+pIHGxNH6yNX+yNX+yNX+yNX+yNX+yNX+oHG/47fP////ancGsKHayNX+yNX+yNX+yNX+yNX+yNX+xM32tKXf///////////////////////////////////////////////8A////////////////////////////////////////
+////wl6Zry56sjV/sjV/sjV/sjV/sjV/sjV/sDJ9sjV/////////7M3fqiFysjV/sjV/sjV/sjV/sjV/sjV/sDF9sjV/////xmmgri15sjV/sjV/sjV/sjV/sjV/sjV/rSl31I+4////////1I63rSl3sjV/sjV/sjV/sjV/sjV/sjV/sTN+rCV0////////////////////////0ou1rSl4sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/qR1w////////////////////////4bDNqyV0sjV/sjV/sjV/sjV/sjV/sjV/sjV/qR5x9ebv////////qyR0sTN+sjV/sjV/sjV/sjV/sjV/sTR+qR5w+e/158DWqyR0sjV/sjV/sjV/sjV/sjV/sjV/sDF8tT+F////////897qqiBysjV/sjV/sjV/sjV/sjV/sjV/sjV/qiJz6cfb////////////////////////////////////////////AP///////////////////////////////////////////6kecLE0frI1f7I1f7I1f7I1f7I1f7I1f64recx6qv///////////6wmdbEzfrI1f7I1f7I1f7I1f7I1f7I1f6kfcfv0+KwndrEzfrI1f7I1f7I1f7I1f7I1f7I1f6kdcPXl7v///////+zM36sic7I1f7I1f7I1f7I1f7I1f7I1f7I1f6sjc+a+1f///////////////////9KLta0peLI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f6kdcP///////////////////////71Qj68ve7I1f7I1f7I1f7I1f7I1f7I1f7Eyfa8sef///////////8dto64sebI1f7I1f7I1f7I1f7I1f7I1f60od92mx8lypa8terI1f7I1f7I1f7I1f7I1f7I1f60pd9aTuv///////////6sjc7EzfrI1f7I1f7I1f7I1f7I1
+f7I1f68tesVon////////////////////////////////////////////wD////////////////////////////////////////ep8esJnWyNX+yNX+yNX+yNX+yNX+yNX+yNX+rJHTmvdT////////////HbqOuLHmyNX+yNX+yNX+yNX+yNX+yNX+wMHy/WJWvL3uyNX+yNX+yNX+yNX+yNX+yNX+wMXyzOIH///////////////+pHnCxNH6yNX+yNX+yNX+yNX+yNX+yNX+vLnrBXJf////////////////////Si7WtKXiyNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+pHXD////////////////////89vmpHnCxNH6yNX+yNX+yNX+yNX+yNX+yNX+uLHnHbKL////////////nv9arI3SyNX+yNX+yNX+yNX+yNX+yNX+wMXy9UpGyNX+xNH6yNX+yNX+yNX+yNX+yNX+yNX+oHG/36/L////////////AXJevLnqyNX+yNX+yNX+yNX+yNX+yNX+xNH6pH3H///////////////////////////////////////////8A////////////////////////////////////////uEWJsDB8sjV/sjV/sjV/sjV/sjV/sjV/sTR+qBxv/vz9////////////6MLYqyN0sjV/sjV/sjV/sjV/sjV/sjV/sjV/sDB8sjV/sjV/sjV/sjV/sjV/sjV/sjV/rSl304y2////////////////ukuNsC97sjV/sjV/sjV/sjV/sjV/sjV/sTR+qR5w////////////////////0ou1rSl4sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/qR1w////////////////////15e9rSh2sjV/sjV/sjV/sjV/sjV/sjV/sjV/rCZ136vK////////////////qiFysTR+sjV/sjV/
+sjV/sjV/sjV/sjV/sDF8sTR+sjV/sjV/sjV/sjV/sjV/sjV/sDF8tDyD////////////////2pzArSh2sjV/sjV/sjV/sjV/sjV/sjV/sjV/rCV14K/M////////////////////////////////////////AP////////////////////////////////////fq8qgdb7E0frI1f7I1f7I1f7I1f7I1f7I1f7AxfLQ7gv///////////////////6ogcbE0frI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f6kecPTi7P///////////////9WSuq0pd7I1f7I1f7I1f7I1f7I1f7I1f7I1f6wmdtylxf///////////////9KLta0peLI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f6kdcP///////////////////7M5gbAxfLI1f7I1f7I1f7I1f7I1f7I1f7I1f6kecPfs8v///////////////8Jgmq8terI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f60pd9WQuP////////////////Tj7akfcbI1f7I1f7I1f7I1f7I1f7I1f7I1f68ve7tPj////////////////////////////////////////wD////////////////////////////////////SirStKXeyNX+yNX+yNX+yNX+yNX+yNX+yNX+uK3jMeqv////////////////////EZZ2vLXqyNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+wMX2yNn/////////////////////u0+KqInOyNX+yNX+yNX+yNX+yNX+yNX+yNX+wMHy4RIj////////////////Wk7qtKXiyNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+p
+HXD////////////////04+2pHnCyNX+yNX+yNX+yNX+yNX+yNX+yNX+xMn2uLHn////////////////////jttCrJXSyNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+pHXD26PD///////////////////+sJnWxM36yNX+yNX+yNX+yNX+yNX+yNX+xNH6pHXD79fj///////////////////////////////////8A////////////////////////////////////sDF8sDJ9sjV/sjV/sjV/sjV/sjV/sjV/sjV/qyR05bnS////////////////////47XQqyV0sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/rSl40om0////////////////////////qR5wsTR+sjV/sjV/sjV/sjV/sjV/sjV/sTR+rSp4yG6iwFqWwFuXwl+ZuEWJsDJ9sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/ry57wV6ZwFuXwFuXwV6ZuUeKsDF8sjV/sjV/sjV/sjV/sjV/sjV/sjV/ri16xmmg////////////////////////qR1wsTR+sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sDF8tDqB////////////////////////w2Kbry16sjV/sjV/sjV/sjV/sjV/sjV/sjV/rSh31pa8////////////////////////////////////AP///////////////////////////////+7R4qogcbI1f7I1f7I1f7I1f7I1f7I1f7I1f7E0fqkdb/79/f///////////////////////6kecLE0frI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f6kecPLf6////////////////////////71R
+kK8ve7I1f7I1f7I1f7I1f7I1f7I1f7I1f7E0frEwe68ueq8ueq8uerAyfbI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f68ue68ueq8ueq8uerAxfLI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f6wmdeCtyv///////////////////////75WlK8ue7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f60pd9ONtv///////////////////////9uhw6wndrI1f7I1f7I1f7I1f7I1f7I1f7I1f7AxfLQ7gv///////////////////////////////////wD////////////////////////////////Ib6OuLHmyNX+yNX+yNX+yNX+yNX+yNX+yNX+wMXy2P4X///////////////////////////+/V5SvLnuyNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+wMXyzOID////////////////////////////VkrmtKXeyNX+yNX+yNX+yNX+yNX+yNX+yNX+xNX+zNH6xNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+oHXD68vb////////////////////////eqcisJnWyNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+xNH6pHnD36PD////////////////////////04uypH3GyNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+pHnDz3+r///////////////////////////////8A////////////////////////////////qiFysTN+sjV/sjV/sjV/sjV/sjV/sjV/sjV/rip4zoCu////////////////////
+////////4KzKrCZ1sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/rSl304y1////////////////////////////8NjmqiFysjV/sjV/sjV/sjV/sjV/sjV/sjV/sTV/szV/sTV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sTJ9sDB7/////////////////////////////vv8qR5wsTR+sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sDF8tDuC////////////////////////////////rip4sTN9sjV/sjV/sjV/sjV/sjV/sjV/sjV/rit4zn2s////////////////////////////////AP///////////////////////////+O30askdLI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f6skdOa/1v////////////////////////////77/KkdcLE0frI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f6kecPTj7f///////////////////////////////6ogcrE0frI1f7I1f7I1f7I1f7I1f7I1f7E1f7M1f7E1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f64sechwo////////////////////////////////7pJjLAwe7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f60pd9WRuf///////////////////////////////8Vnnq8terI1f7I1f7I1f7I1f7I1f7I1f7I1f7Ezfa4qd///////////////////////////////
+/wD///////////////////////////++VpOvLnuyNX+yNX+yNX+yNX+yNX+yNX+yNX+xNH6oHW/+/v7///////////////////////////////+8To6vL3uyNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+wMX2yNX////////////////////////////////////++VpOvLnuyNX+yNX+yNX+yNX+yNX+yNX+xNX+zNX+xNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+sJnXgrsv////////////////////////////////aoMKsJ3ayNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+xNH6pHnD25u/////////////////////////////////dpsasJ3ayNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+qInPpxdr///////////////////////////8A/////////////////////////Pn6qR1wsTR+sjV/sjV/sjV/sjV/sjV/sjV/sjV/sDF8tDyD////////////////////////////////////2p/CrCd2sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/rSl40om0////////////////////////////////////15W8rSh3sjV/sjV/sjV/sjV/sjV/sjV/sTV/szV/sTV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/qB1w+e/0////////////////////////////////+fD1qR1wsTR+sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sDF8sziB////////////
+////////////////////////9ebvqR9xsjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/ry16xWad////////////////////////////AP///////////////////////9eWvKsjdLAxfLAxfLAxfLAxfLAxfLAxfLAxfLAxfKwmdc+Cr/////////////////////////////////////vz96gabrAwfLAxfLAxfLAxfLAxfLAxfLAxfLAxfLAxfKgbb/Pg6////////////////////////////////////+/W5KkdcLAxfLAxfLAxfLAxfLAxfLAxfLAxfLExfLAxfLAxfLAxfLEzfbI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7AxfLAxfLAxfLAxfLAxfLAxfLAxfLAxfLAxfLAxfLAxfK8uerAxfP///////////////////////////////////////7ZAha4sebAxfLAxfLAxfLAxfLAxfLAxfLAxfLAxfKwlddOOt////////////////////////////////////////6wnda8ve7AxfLAxfLAxfLAxfLAxfLAxfLAxfLAwe6gbb////////////////////////////wD///////////////////////+9UJC2P4W3Q4i3Q4i3Q4i3Q4i3Q4i3Q4i3Q4i3Q4iyNn/pxtv///////////////////////////////////////+8To62QIa3Q4i3Q4i3Q4i3Q4i3Q4i3Q4i3Q4i2QYe3Qof///////////////////////////////////////////+yNH63Q4i3Q4i3Q4i3Q4i3Q4i3Q4i3Q4i4Q4i3Q4i3Q4i4RYm0OoKxM32yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+wMXy4Rom3Q4i3Q4i3Q4i3Q4i3Q4i3Q4i3Q4i3Q4i3Q4i3Q4i0PIPOfq3/
+///////////////////////////////////////Zmr6zOoK3Q4i3Q4i3Q4i3Q4i3Q4i3Q4i3Q4i3Q4ixM3704Ov////////////////////////////////////////LeKm1PYS3Q4i3Q4i3Q4i3Q4i3Q4i3Q4i3Q4i3Q4iyNX/itc////////////////////////8A////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////1pS6rSl4sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/qR1w////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////AP///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////9KL
+ta0peLI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f6kdcP///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wD////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////Si7WtKXiyNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+yNX+pHXD///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8A////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////0ou1rSl4sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/sjV/qR1w////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////AP///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////9GGsq0odrI1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f7I1f6kdcP///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wD/////////////////////////////////////////////////////
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////itM6rJHStKXexM36yNX+yNX+yNX+yNX+yNX+yNX+yNX+pHXD///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8A/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////fv8zX6trCV1rSp4sTN+sjV/sjV/sjV/sjV/sjV/qR1w////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////AP////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////v3+cp0p6sjdK4reLE0frI1f7I1f7I1f6kdcP///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wD////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////47vTIb6SqInOuLHmxNH6yNX+pHXD/////////////////////////////////////////////////////////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8A////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////9ebvxGOcqiFyry16qBxv////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////AP////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////Th7L9YlaEJY///////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wD////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////qyd3+/v7///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8A////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////AP///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wD/////////////////////////////////////////////////////////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8A</ImageData>
+    </EmbeddedImage>
+  </EmbeddedImages>
+  <rd:ReportUnitType>Inch</rd:ReportUnitType>
+  <rd:ReportID>20f5b7c2-243f-40a5-a5ae-ded29dcd6704</rd:ReportID>
+</Report>
